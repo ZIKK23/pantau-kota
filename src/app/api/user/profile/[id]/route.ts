@@ -72,8 +72,21 @@ export async function DELETE(
   }
 
   try {
-    await prisma.user.delete({
-      where: { id },
+    // Relasi di DB bersifat RESTRICT, jadi data milik user dihapus lebih dulu
+    await prisma.$transaction(async (tx) => {
+      const laporan = await tx.laporan.findMany({ where: { userId: id }, select: { id: true } });
+      const laporanIds = laporan.map((l) => l.id);
+      const milikUser = { OR: [{ userId: id }, { laporanId: { in: laporanIds } }] };
+
+      await tx.laporan.updateMany({
+        where: { votes: { some: { userId: id } } },
+        data: { voteCount: { decrement: 1 } },
+      });
+      await tx.vote.deleteMany({ where: milikUser });
+      await tx.komentar.deleteMany({ where: milikUser });
+      await tx.notifikasi.deleteMany({ where: milikUser });
+      await tx.laporan.deleteMany({ where: { userId: id } });
+      await tx.user.delete({ where: { id } });
     });
 
     return NextResponse.json({ message: "User berhasil dihapus" });
