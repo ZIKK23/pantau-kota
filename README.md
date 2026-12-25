@@ -4,6 +4,8 @@ City infrastructure reporting for Bandung. Residents report potholes, broken str
 
 **Live site:** https://pantau-kota.vercel.app
 
+No account needed: pick **Warga** (resident) or **Admin** on the login page to look around in read-only demo mode.
+
 ![PantauKota landing page with report pins over an illustrated Bandung](docs/screenshots/landing.webp)
 
 ## What it does
@@ -65,3 +67,7 @@ Open http://localhost:3000.
 Then run `prisma/supabase-security.sql` in the Supabase SQL editor. It sets up row-level security, realtime and the photo bucket.
 
 `npm run seed` adds demo reports and accounts. **It first deletes every report, vote, comment and notification in the target database**, so only run it on a database you can reset.
+
+`npm run seed:demo` adds only the read-only demo accounts and their reports. It deletes nothing, so it is safe on a live database.
+
+On Vercel, the schedule in `vercel.json` calls `/api/cron` four times a day. It keeps a free Supabase project from pausing after a quiet week and keeps the demo dates recent.
