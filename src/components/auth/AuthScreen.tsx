@@ -137,8 +137,8 @@ export default function AuthScreen({ defaultIsLogin = true, initialError = '', i
       <div className="hidden lg:flex flex-1 relative items-center justify-center p-12 overflow-hidden bg-surface-container-low">
         <div className="absolute inset-0 z-0">
           <Image
-            src="https://images.unsplash.com/photo-1514565131-fce0801e5785?q=80&w=2000&auto=format&fit=crop"
-            alt="Pemandangan Kota"
+            src="https://images.unsplash.com/photo-1613057263089-7a8c82f2825d?auto=format&fit=crop&q=80&w=1600"
+            alt="Jembatan Pasupati, Bandung"
             fill
             className="object-cover"
             priority
@@ -150,7 +150,7 @@ export default function AuthScreen({ defaultIsLogin = true, initialError = '', i
           <h1 className="text-5xl font-display font-semibold mb-6 leading-[1.1] text-surface-container-lowest">
             PantauKota. Lapor Cepat, Tindak Tepat.
           </h1>
-          <p className="text-lg text-white/80 leading-relaxed font-sans font-light">
+          <p className="text-lg text-white/80 leading-relaxed font-sans">
             Mari wujudkan lingkungan perkotaan yang lebih tertata dan transparan. Suara dari Anda adalah awal dari infrastruktur yang lebih baik.
           </p>
         </div>
@@ -166,7 +166,7 @@ export default function AuthScreen({ defaultIsLogin = true, initialError = '', i
             </h2>
             <p className="text-muted-foreground text-sm leading-relaxed">
               {isLogin
-                ? 'Masuk ke Papan Kendali untuk terus memantau status laporan di sekitar Anda.'
+                ? 'Masuk untuk memantau laporan Anda dan mendukung laporan warga lain.'
                 : 'Bergabunglah untuk mulai membagikan bukti dan melaporkan masalah infrastruktur di kota Anda.'}
             </p>
           </div>
@@ -243,7 +243,8 @@ export default function AuthScreen({ defaultIsLogin = true, initialError = '', i
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 flex items-center pr-4 text-[#8a969c] hover:text-on-surface transition-colors focus:outline-none"
+                  aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
+                  className="absolute inset-y-0 right-0 flex items-center pr-4 text-muted-foreground hover:text-on-surface transition-colors"
                 >
                   {showPassword
                     ? <EyeOff className="w-5 h-5" strokeWidth={1.5} />
@@ -251,15 +252,6 @@ export default function AuthScreen({ defaultIsLogin = true, initialError = '', i
                 </button>
               </div>
             </div>
-
-            {isLogin && (
-              <div className="flex items-center justify-between pt-2">
-                <label className="flex items-center cursor-pointer group">
-                  <input type="checkbox" className="w-4 h-4 text-primary bg-surface-container-low border-transparent rounded focus:ring-primary" />
-                  <span className="ml-3 text-sm text-[#677177] group-hover:text-on-surface transition-colors">Tetap masuk</span>
-                </label>
-              </div>
-            )}
 
             <button
               type="submit"

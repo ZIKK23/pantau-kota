@@ -87,7 +87,7 @@ function AdminLaporanCard({
 
           <div className="flex items-center justify-between">
             <StatusBadge status={item.status} />
-            <span className="flex items-center gap-1 text-xs text-[#8a969c]">
+            <span className="flex items-center gap-1 text-xs text-muted-foreground">
               <ThumbsUp className="w-3 h-3" strokeWidth={1.5} />
               {item.voteCount}
             </span>
@@ -135,6 +135,10 @@ export default function AdminPetaPage() {
 
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [isPanelOpen, setIsPanelOpen] = useState(true);
+  // Di ponsel panel menutupi hampir seluruh peta, jadi mulai tertutup
+  useEffect(() => {
+    if (window.innerWidth < 640) setIsPanelOpen(false);
+  }, []);
   const [statusOverrides, setStatusOverrides] = useState<Record<string, LaporanAdminMapItem['status']>>({});
 
   const handleStatusUpdate = useCallback(
@@ -207,7 +211,7 @@ export default function AdminPetaPage() {
 
           {/* ── Search ── */}
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8a969c]" strokeWidth={1.5} />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" strokeWidth={1.5} />
             <input
               type="text"
               placeholder="Cari judul atau pelapor..."
@@ -218,7 +222,7 @@ export default function AdminPetaPage() {
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#8a969c] hover:text-on-surface"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-on-surface"
                 aria-label="Hapus pencarian"
                 title="Hapus pencarian"
               >
@@ -229,7 +233,7 @@ export default function AdminPetaPage() {
 
           {/* ── Filter Kategori ── */}
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-widest text-[#677177] mb-1.5">Kategori</p>
+            <p className="text-[11px] font-bold uppercase tracking-widest text-[#677177] mb-1.5">Kategori</p>
             {isKategoriLoading ? (
               <p className="text-xs text-[#677177]">Memuat kategori...</p>
             ) : (
@@ -278,7 +282,7 @@ export default function AdminPetaPage() {
 
                 {/* Tombol Geser Kanan */}
                 <button
-                  onClick={() => kategoriScrollRef.current?.scrollBy({ left: 120, behavior: 'smooth' })}
+                  onClick={() => kategoriScrollRef.current?.scrollBy({ left: 120, behavior: 'smooth' })} aria-label="Geser kategori ke kanan"
                   className="shrink-0 w-6 h-6 flex items-center justify-center rounded-full bg-surface-container-low hover:bg-surface-container-high text-[#677177] hover:text-on-surface transition-colors"
                 >
                   <ChevronRightIcon className="w-3.5 h-3.5" strokeWidth={2} />
@@ -289,7 +293,7 @@ export default function AdminPetaPage() {
 
           {/* ── Filter Status ── */}
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-widest text-[#677177] mb-1.5">Status</p>
+            <p className="text-[11px] font-bold uppercase tracking-widest text-[#677177] mb-1.5">Status</p>
             <div className="grid grid-cols-3 gap-2">
               {([['MENUNGGU', stats.menunggu], ['DIPROSES', stats.diproses], ['SELESAI', stats.selesai]] as const).map(([status, count]) => {
                 const cfg = STATUS_CONFIG[status];
@@ -307,7 +311,7 @@ export default function AdminPetaPage() {
                     <p className="text-lg font-display font-bold leading-none" style={{ color: cfg.color }}>
                       {count}
                     </p>
-                    <p className="text-[10px] text-[#677177] mt-1 font-medium uppercase tracking-wide">
+                    <p className="text-[11px] text-[#677177] mt-1 font-medium uppercase tracking-wide">
                       {cfg.label}
                     </p>
                   </button>
@@ -373,8 +377,7 @@ export default function AdminPetaPage() {
       {/* ── Toggle Panel ──────────────────────────────────────────────── */}
       <button
         onClick={() => setIsPanelOpen(!isPanelOpen)}
-        className="absolute top-1/2 -translate-y-1/2 z-20 bg-surface-container-lowest hover:bg-surface-container-low shadow-ambient border border-[rgba(169,180,185,0.2)] rounded-r-lg p-1.5 transition-all"
-        style={{ left: isPanelOpen ? (typeof window !== 'undefined' && window.innerWidth >= 1280 ? '24rem' : '20rem') : '0' }}
+        className={`absolute top-1/2 -translate-y-1/2 z-20 bg-surface-container-lowest hover:bg-surface-container-low shadow-ambient border border-[rgba(169,180,185,0.2)] rounded-r-lg p-1.5 transition-all duration-300 ${isPanelOpen ? 'left-80 xl:left-96' : 'left-0'}`}
         aria-label={isPanelOpen ? 'Tutup panel daftar laporan' : 'Buka panel daftar laporan'}
         aria-expanded={isPanelOpen}
         title={isPanelOpen ? 'Tutup panel' : 'Buka panel'}
@@ -395,7 +398,7 @@ export default function AdminPetaPage() {
 
         {/* Legenda — z-[5] agar bisa tertutup sidebar jika layar tidak cukup */}
         <div className="absolute top-4 right-4 z-[5] bg-surface-container-lowest border border-[rgba(169,180,185,0.2)] rounded-xl p-3 shadow-ambient space-y-1.5">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-[#677177] mb-2">
+          <p className="text-[11px] font-bold uppercase tracking-widest text-[#677177] mb-2">
             Status Laporan
           </p>
           
@@ -416,7 +419,7 @@ export default function AdminPetaPage() {
           ))}
           
           <div className="border-t border-[rgba(169,180,185,0.1)] mt-2 pt-2">
-            <p className="text-[9px] text-[#8a969c] leading-tight">
+            <p className="text-[11px] text-muted-foreground leading-tight">
               Prioritas: Skor ≥50
             </p>
           </div>

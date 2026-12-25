@@ -46,3 +46,6 @@ next-env.d.ts
 CLAUDE.md
 MAINTENANCE.md
 DESIGN.md
+
+# database lokal
+/.pgdata/

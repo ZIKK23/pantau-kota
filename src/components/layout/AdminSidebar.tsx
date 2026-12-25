@@ -55,7 +55,7 @@ export default function AdminSidebar({ adminName, isOpen = true, onToggle, isLoc
             />
             <div className={`overflow-hidden transition-all duration-300 whitespace-nowrap ${isOpen ? 'opacity-100 w-auto' : 'opacity-0 w-0 hidden'}`}>
               <p className="font-display font-bold text-on-surface text-base leading-none">PantauKota</p>
-              <p className="text-[10px] font-bold uppercase tracking-widest text-[#677177] mt-1">Admin Panel</p>
+              <p className="text-[11px] font-bold uppercase tracking-widest text-[#677177] mt-1">Admin Panel</p>
             </div>
           </div>
 
@@ -117,7 +117,7 @@ export default function AdminSidebar({ adminName, isOpen = true, onToggle, isLoc
               </div>
               <div className={`min-w-0 overflow-hidden transition-all duration-300 whitespace-nowrap ${isOpen ? 'opacity-100 w-auto' : 'opacity-0 w-0'}`}>
                 <p className="text-sm font-bold text-on-surface truncate group-hover:text-primary transition-colors">{adminName}</p>
-                <p className="text-[10px] font-bold text-[#677177] uppercase tracking-wider mt-0.5">Administrator</p>
+                <p className="text-[11px] font-bold text-[#677177] uppercase tracking-wider mt-0.5">Administrator</p>
               </div>
             </div>
             
@@ -157,7 +157,7 @@ export default function AdminSidebar({ adminName, isOpen = true, onToggle, isLoc
             <Link
               key={href}
               href={href}
-              className={`flex flex-col items-center justify-center w-14 h-12 rounded-xl transition-colors ${
+              className={`flex flex-col items-center justify-center w-16 h-12 rounded-xl transition-colors ${
                 isActive
                   ? 'text-primary'
                   : 'text-[#677177] hover:bg-surface-container-low hover:text-on-surface'
@@ -166,8 +166,8 @@ export default function AdminSidebar({ adminName, isOpen = true, onToggle, isLoc
               <div className={`p-1.5 rounded-lg ${isActive ? 'bg-primary/10' : ''}`}>
                 <Icon className="w-5 h-5" strokeWidth={isActive ? 2 : 1.5} />
               </div>
-              <span className="text-[9px] font-bold mt-0.5 max-w-full truncate px-1">
-                {label.split(' ')[0]}
+              <span className="text-[11px] font-bold mt-0.5 max-w-full truncate">
+                {label.replace('Kelola ', '').split(' ')[0]}
               </span>
             </Link>
           );

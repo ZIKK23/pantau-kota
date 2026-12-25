@@ -196,7 +196,7 @@ export default function PetaPage() {
                 {isSearchActive ? (
                   <button 
                     onClick={clearSearch} 
-                    className="px-3 text-[#8a969c] hover:text-error transition-colors"
+                    className="px-3 text-muted-foreground hover:text-error transition-colors"
                     aria-label="Hapus pencarian"
                     title="Hapus pencarian"
                   >
@@ -313,7 +313,7 @@ export default function PetaPage() {
 
         {/* Legenda Status */}
         <div className="absolute bottom-6 right-4 z-[990] bg-surface-container-lowest border border-[rgba(169,180,185,0.2)] rounded-xl p-3 shadow-ambient space-y-1.5 pointer-events-auto hidden sm:block">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-[#677177] mb-2">
+          <p className="text-[11px] font-bold uppercase tracking-widest text-[#677177] mb-2">
             Status
           </p>
           
@@ -339,7 +339,7 @@ export default function PetaPage() {
           )}
           
           <div className="border-t border-[rgba(169,180,185,0.1)] mt-2 pt-2">
-            <p className="text-[9px] text-[#8a969c] leading-tight">
+            <p className="text-[11px] text-muted-foreground leading-tight">
               Prioritas: Skor ≥50
             </p>
           </div>

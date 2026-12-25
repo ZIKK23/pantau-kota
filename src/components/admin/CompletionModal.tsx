@@ -178,7 +178,7 @@ export default function CompletionModal({
               <h2 className="text-lg font-bold text-on-surface">
                 Selesaikan Laporan
               </h2>
-              <p className="text-xs text-on-surface/60 mt-1 truncate">
+              <p className="text-xs text-muted-foreground mt-1 truncate">
                 {laporanJudul}
               </p>
             </div>
@@ -194,7 +194,7 @@ export default function CompletionModal({
 
           <div className="p-5 space-y-4">
             <div className="space-y-2">
-              <label className="block text-[11px] font-bold uppercase tracking-widest text-on-surface/60">
+              <label className="block text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
                 Catatan Admin *
               </label>
               <textarea
@@ -203,12 +203,12 @@ export default function CompletionModal({
                 placeholder="Jelaskan tindakan yang telah dilakukan untuk menyelesaikan laporan ini..."
                 rows={4}
                 disabled={isSubmitting || isUploading}
-                className="w-full px-4 py-3.5 bg-surface-container-low rounded-xl border border-outline-variant/15 focus:border-primary focus:outline-none text-sm text-on-surface placeholder:text-on-surface/40 resize-none disabled:opacity-50"
+                className="w-full px-4 py-3.5 bg-surface-container-low rounded-xl border border-outline-variant/15 focus:border-primary focus:outline-none text-sm text-on-surface placeholder:text-muted-foreground resize-none disabled:opacity-50"
               />
             </div>
 
             <div className="space-y-2">
-              <label className="block text-[11px] font-bold uppercase tracking-widest text-on-surface/60">
+              <label className="block text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
                 Foto Bukti Penyelesaian (Opsional)
               </label>
 
@@ -221,7 +221,7 @@ export default function CompletionModal({
                     className="w-full h-48 object-cover"
                   />
                   <button
-                    onClick={clearSelectedFoto}
+                    onClick={clearSelectedFoto} aria-label="Hapus foto"
                     disabled={isSubmitting}
                     className="absolute top-2 right-2 p-2 bg-black/60 hover:bg-black/80 rounded-lg transition-colors disabled:opacity-50"
                   >
@@ -252,7 +252,7 @@ export default function CompletionModal({
                     </button>
                   </div>
 
-                  <p className="text-xs text-on-surface/60 text-center">
+                  <p className="text-xs text-muted-foreground text-center">
                     Maksimal 5MB • Format: JPG, PNG, WebP
                   </p>
                 </div>

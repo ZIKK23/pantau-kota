@@ -1,100 +1,67 @@
-# 1. Project Name
-**PantauKota**
+# PantauKota
 
----
+City infrastructure reporting for Bandung. Residents report potholes, broken streetlights or piled-up trash with a photo and a map location, other residents back the report, and city admins track it until it is fixed.
 
-# 2. Short Description
-PantauKota is a Progressive Web App (PWA) designed for modern urban infrastructure reporting:
-- **Connects** citizens directly with city administrators.
-- **Empowers** residents to easily report public issues (e.g., potholes, broken streetlights).
-- **Provides** administrators with a powerful dashboard to track, manage, and resolve reports efficiently.
+**Live site:** https://pantau-kota.vercel.app
 
----
+![PantauKota landing page with report pins over a view of Bandung](docs/screenshots/landing.webp)
 
-# 3. Problem Solved
-**The Challenges:**
-- ❌ **Untransparent Process**: Citizens don't know where to report issues or how to track their status.
-- ❌ **Duplicate Reports**: City administrators are overwhelmed by multiple reports of the exact same issue.
-- ❌ **Poor Prioritization**: Lack of a centralized system makes it hard to know which infrastructure problem is the most critical.
+## What it does
 
-**The Solution (PantauKota):**
-- ✅ **Unified Platform**: A single, transparent portal for all infrastructure reports.
-- ✅ **Geo-tagged & Visual**: Reports include exact GPS coordinates and photographic evidence.
-- ✅ **Community Validation**: Citizens can upvote reports to automatically flag them as high priority.
-- ✅ **Real-time Tracking**: Instant status updates and notifications keep the public informed at all times.
+**For residents**
 
----
+- Report an issue with photos, a category and a GPS or map location.
+- See open reports on a map, support them and comment.
+- Get a warning when a similar report from the last 30 days exists within 50 meters.
+- Follow each report from *Menunggu* (waiting) to *Diproses* (in progress) to *Selesai* (done), with notifications along the way.
+- Install it on a phone as a PWA.
 
-# 4. Key Features
-- **Geo-tagged Reporting**: Submit reports with exact GPS locations and photos.
-- **Community Voting & Comments**: Upvote reports to validate urgency and add context via comments.
-- **Automated Prioritization**: Priority scores calculated automatically based on upvotes and report age.
-- **Real-time Synchronization**: WebSockets provide instant UI updates and notifications without page reloads.
-- **Admin Dashboard**: Comprehensive control panel to review reports, update statuses, and manage users.
-- **Progressive Web App (PWA)**: Installable on mobile devices with offline caching support.
+**For city admins**
 
----
+- See totals, status distribution, top categories and a 30-day trend in one dashboard.
+- Update status from the list or the map, and close a report with a note and a photo.
+- Let priority sort itself: `votes × 2 + age in days`, flagged at 50, or flag a report by hand.
+- Manage categories and user accounts.
 
-# 5. Tech Stack & Reasons
+| Admin dashboard | Resident home |
+| :---: | :---: |
+| <img src="public/images/app-admin.webp" alt="Admin dashboard with charts" width="620"> | <img src="public/images/app-warga.webp" alt="Resident home screen on a phone" width="200"> |
 
-| Technology | Purpose | Reason for Choosing |
-| :--- | :--- | :--- |
-| **Next.js 15 (App Router)** | Frontend & API Framework | Robust Server-Side Rendering (SSR) and seamless API Route Handlers. |
-| **TypeScript** | Programming Language | Type safety reduces runtime errors and improves maintainability. |
-| **Tailwind CSS** | Styling | Rapid UI development using a utility-first approach. |
-| **Supabase PostgreSQL** | Database & Auth | Scalable managed PostgreSQL with built-in Authentication and RLS. |
-| **Prisma ORM** | Database Access | Strongly-typed database client for intuitive and safe querying. |
-| **Supabase Realtime** | WebSocket Subscriptions | Enables instant push notifications and live UI updates effortlessly. |
-| **Leaflet & React-Leaflet** | Interactive Maps | Lightweight library for mapping and geolocation data. |
-| **Cloudinary** | Image Storage & CDN | Secure image uploads with on-the-fly transformations. |
+The landing page follows one example report from photo to fix as you scroll:
 
----
+![Report journey on the landing page](docs/screenshots/journey.webp)
 
-# 6. How to Install and Run
+*Screenshots use demo data.*
 
-### Prerequisites
-- **Node.js** (v20 or higher)
-- **Supabase** Project (Database & Auth)
-- **Cloudinary** Account (Images)
+## Tech stack
 
-### Installation Steps
+| Layer | Technology |
+| :--- | :--- |
+| Framework | Next.js 15 (App Router), TypeScript |
+| Styling and motion | Tailwind CSS, GSAP ScrollTrigger |
+| Database | PostgreSQL on Supabase, Prisma 7 |
+| Auth and realtime | Supabase Auth, Supabase Realtime |
+| Maps | Leaflet, React-Leaflet, OpenStreetMap |
+| Images | Cloudinary |
+| Charts | Recharts |
+| PWA | Serwist |
 
-1. **Clone & Install**:
-   ```bash
-   cd PantauKota
-   npm install
-   ```
+## Run it locally
 
-2. **Environment Variables**:
-   Copy `.env.example` to `.env` and fill in:
-   ```env
-   # Database
-   DATABASE_URL="postgresql://...:6543/postgres?pgbouncer=true"
-   DIRECT_URL="postgresql://...:5432/postgres"
-   
-   # Supabase Auth
-   NEXT_PUBLIC_SUPABASE_URL="https://<project-ref>.supabase.co"
-   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY="your-anon-key"
-   SUPABASE_SERVICE_ROLE_KEY="your-service-role-key"
-   
-   # App URL
-   NEXT_PUBLIC_APP_URL="http://localhost:3000"
-   
-   # Cloudinary
-   NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME="your-cloud-name"
-   CLOUDINARY_API_KEY="your-api-key"
-   CLOUDINARY_API_SECRET="your-api-secret"
-   ```
+You need Node.js 20+, a Supabase project and a Cloudinary account.
 
-3. **Database Setup**:
-   ```bash
-   npx prisma migrate deploy
-   npx prisma generate
-   npm run seed  # Optional: Seed dummy data and admin user
-   ```
+```bash
+git clone https://github.com/ZIKK23/pantau-kota.git
+cd pantau-kota
+npm install
+cp .env.example .env   # then fill in the values
+npx prisma generate
+npx prisma db push     # creates the tables in an empty database
+npm run dev
+```
 
-4. **Run Server**:
-   ```bash
-   npm run dev
-   ```
-   Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open http://localhost:3000.
+
+For realtime notifications, run `prisma/supabase-init.sql` in the Supabase SQL editor.
+
+`npm run seed` adds demo reports and accounts. **It first deletes every report, vote, comment and notification in the target database**, so only run it on a database you can reset.

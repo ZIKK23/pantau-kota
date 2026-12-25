@@ -1,4 +1,4 @@
-import { CheckCircle, Clock, Loader2, CalendarCheck, MessageSquareText, ImageIcon } from 'lucide-react';
+import { CheckCircle, Clock, Wrench, CalendarCheck, MessageSquareText, ImageIcon } from 'lucide-react';
 import { CLOUDINARY_DETAIL_IMAGE_OPTIONS, getCloudinaryImageUrl } from '@/lib/cloudinary';
 
 type Status = 'MENUNGGU' | 'DIPROSES' | 'SELESAI';
@@ -66,9 +66,6 @@ export default function StatusTimeline({
     <div className="space-y-6">
       {/* Timeline Steps */}
       <div className="relative">
-        {/* Garis vertikal penghubung */}
-        <div className="absolute left-[18px] top-5 bottom-5 w-0.5 bg-surface-container-high" />
-
         <div className="space-y-0">
           {STEPS.map((step, idx) => {
             const isDone = idx < currentStep;
@@ -93,7 +90,7 @@ export default function StatusTimeline({
               } else if (status === 'DIPROSES') {
                 iconBg = 'bg-blue-100';
                 iconColor = 'text-blue-600';
-                Icon = Loader2;
+                Icon = Wrench;
               } else {
                 iconBg = 'bg-green-100';
                 iconColor = 'text-green-700';
@@ -104,6 +101,18 @@ export default function StatusTimeline({
 
             return (
               <div key={step.key} className="relative flex items-start gap-4 pb-8 last:pb-0">
+                {/* Garis penghubung ke langkah berikutnya */}
+                {idx < STEPS.length - 1 && (
+                  <div className="absolute left-[17px] top-9 bottom-0 w-0.5 bg-surface-container-high">
+                    {isDone && (
+                      <div
+                        className="timeline-fill h-full bg-primary"
+                        style={{ animationDelay: `${idx * 0.3}s` }}
+                      />
+                    )}
+                  </div>
+                )}
+
                 {/* Icon node */}
                 <div
                   className={`
@@ -115,7 +124,7 @@ export default function StatusTimeline({
                   `}
                 >
                   <Icon
-                    className={`w-4 h-4 ${iconColor} ${isActive && status === 'DIPROSES' ? 'animate-spin' : ''}`}
+                    className={`w-4 h-4 ${iconColor}`}
                     strokeWidth={2}
                   />
                 </div>
@@ -187,7 +196,7 @@ export default function StatusTimeline({
       {/* Catatan saat DIPROSES */}
       {status === 'DIPROSES' && (
         <div className="bg-blue-50 border border-blue-100 rounded-xl p-4 flex items-start gap-3">
-          <Loader2 className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0 animate-spin" />
+          <Wrench className="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" />
           <p className="text-sm text-blue-800">
             Laporan Anda sedang ditangani oleh tim terkait. Kami akan memberitahu Anda begitu ada pembaruan.
           </p>

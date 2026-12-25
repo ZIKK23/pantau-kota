@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   MapContainer,
   TileLayer,
@@ -37,8 +37,7 @@ initLeafletIcons();
 // ─── Marker berwarna berdasarkan prioritas & status ───────────────────────────
 // Prioritas (manual flag atau skor ≥30) → Merah
 // Tidak prioritas → Warna sesuai status (Amber/Blue/Green)
-function createAdminMarkerIcon(item: LaporanAdminMapItem) {
-  const color = getMarkerColor(item.status, item.prioritas, item.voteCount, item.createdAt);
+function createAdminMarkerIcon(color: string) {
   const size = 32;
   const height = 42;
 
@@ -51,7 +50,7 @@ function createAdminMarkerIcon(item: LaporanAdminMapItem) {
 
   return L.divIcon({
     html: svg,
-    className: '',
+    className: 'map-pin',
     iconSize: [size, height],
     iconAnchor: [size / 2, height],
     popupAnchor: [0, -(height + 2)],
@@ -112,7 +111,7 @@ function QuickStatusButtons({
             key={status}
             onClick={() => updateStatus(status)}
             disabled={!!loading}
-            className={`flex flex-col items-center gap-0.5 py-1.5 px-1 rounded-lg text-[10px] font-bold transition-all disabled:opacity-60 ${isActive ? activeClass : inactiveClass}`}
+            className={`flex flex-col items-center gap-0.5 py-1.5 px-1 rounded-lg text-[11px] font-bold transition-all disabled:opacity-60 ${isActive ? activeClass : inactiveClass}`}
           >
             {isLoading ? <Loader className="w-3.5 h-3.5 animate-spin" /> : <Icon className="w-3.5 h-3.5" strokeWidth={2} />}
             {label}
@@ -139,6 +138,9 @@ function AdminMarker({
 }) {
   const map = useMap();
   const markerRef = useRef<L.Marker>(null);
+  const color = getMarkerColor(item.status, item.prioritas, item.voteCount, item.createdAt);
+  // Icon baru membuat ulang DOM pin dan mengulang animasinya
+  const icon = useMemo(() => createAdminMarkerIcon(color), [color]);
 
   const formatDate = (dateStr: string) =>
     new Date(dateStr).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
@@ -155,7 +157,7 @@ function AdminMarker({
     <Marker
       ref={markerRef}
       position={[item.latitude, item.longitude]}
-      icon={createAdminMarkerIcon(item)}
+      icon={icon}
       eventHandlers={{
         click: () => {
           onMarkerClick?.(item.id);
@@ -177,7 +179,7 @@ function AdminMarker({
                 className="w-full h-full object-cover"
               />
               {item.foto.length > 1 && (
-                <span className="absolute bottom-1.5 right-1.5 bg-black/60 text-white text-[10px] px-1.5 py-0.5 rounded-full flex items-center gap-1">
+                <span className="absolute bottom-1.5 right-1.5 bg-black/60 text-white text-[11px] px-1.5 py-0.5 rounded-full flex items-center gap-1">
                   <ImageIcon className="w-2.5 h-2.5" />
                   +{item.foto.length - 1}
                 </span>
@@ -197,7 +199,7 @@ function AdminMarker({
                 <div className="font-semibold text-[#2a3439] text-[13px] leading-snug line-clamp-2 !m-0">
                   {item.judul}
                 </div>
-                <div className="text-[11px] font-medium text-[#8a969c] leading-none mt-1 !m-0">
+                <div className="text-[11px] font-medium text-muted-foreground leading-none mt-1 !m-0">
                   {item.kategori.nama}
                 </div>
               </div>
@@ -235,7 +237,7 @@ function AdminMarker({
 
             {/* Aksi Cepat — eksklusif admin */}
             <div>
-              <div className="text-[10px] font-bold uppercase tracking-widest text-[#677177] mb-1 !m-0">Ubah Status</div>
+              <div className="text-[11px] font-bold uppercase tracking-widest text-[#677177] mb-1 !m-0">Ubah Status</div>
               <QuickStatusButtons
                 id={item.id}
                 currentStatus={item.status}

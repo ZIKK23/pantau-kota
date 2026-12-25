@@ -121,7 +121,7 @@ export default function WargaNavbar() {
           {isUserMenuOpen && (
             <div className="absolute right-0 top-[calc(100%+8px)] w-48 bg-surface-container-lowest rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.15)] border border-[rgba(169,180,185,0.15)] overflow-hidden z-[999] animate-in fade-in slide-in-from-top-2 duration-200">
               <div className="px-4 py-3 border-b border-[rgba(169,180,185,0.12)] bg-surface-container-lowest/50">
-                <p className="text-[11px] uppercase tracking-wider font-semibold text-[#8a969c] mb-0.5">Masuk sebagai</p>
+                <p className="text-[11px] uppercase tracking-wider font-semibold text-muted-foreground mb-0.5">Masuk sebagai</p>
                 <p className="text-sm font-semibold text-on-surface truncate">
                   {session?.user?.name}
                 </p>

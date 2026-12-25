@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import {
   MapContainer,
   TileLayer,
@@ -25,8 +25,7 @@ initLeafletIcons();
 // ─── Marker berwarna berdasarkan prioritas & status ───────────────────────────
 // Prioritas (manual flag atau skor ≥30) → Merah
 // Tidak prioritas → Warna sesuai status (Amber/Blue/Green)
-function createStatusIcon(item: LaporanMapItem) {
-  const color = getMarkerColor(item.status, item.prioritas, item.voteCount, item.createdAt);
+function createStatusIcon(color: string) {
   const svg = `
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 42" width="32" height="42">
       <path d="M16 0C7.163 0 0 7.163 0 16c0 9.941 14.282 24.614 15.29 25.643a1 1 0 0 0 1.42 0C17.718 40.614 32 25.941 32 16 32 7.163 24.837 0 16 0z"
@@ -35,7 +34,7 @@ function createStatusIcon(item: LaporanMapItem) {
     </svg>`;
   return L.divIcon({
     html: svg,
-    className: '',
+    className: 'map-pin',
     iconSize: [32, 42],
     iconAnchor: [16, 42],
     popupAnchor: [0, -44],
@@ -55,6 +54,9 @@ function LaporanMarker({
 }) {
   const map = useMap();
   const markerRef = useRef<L.Marker>(null);
+  const color = getMarkerColor(item.status, item.prioritas, item.voteCount, item.createdAt);
+  // Icon baru membuat ulang DOM pin dan mengulang animasinya
+  const icon = useMemo(() => createStatusIcon(color), [color]);
 
   // Saat laporan ini dipilih dari sidebar → fly to & buka popup
   useEffect(() => {
@@ -70,7 +72,7 @@ function LaporanMarker({
     <Marker
       ref={markerRef}
       position={[item.latitude, item.longitude]}
-      icon={createStatusIcon(item)}
+      icon={icon}
       eventHandlers={{
         click: () => {
           onMarkerClick?.(item.id);
@@ -100,7 +102,7 @@ function LaporanMarker({
                 className="w-full h-full object-cover"
               />
               {item.foto.length > 1 && (
-                <span className="absolute bottom-1.5 right-1.5 bg-black/60 text-white text-[10px] px-1.5 py-0.5 rounded-full flex items-center gap-1">
+                <span className="absolute bottom-1.5 right-1.5 bg-black/60 text-white text-[11px] px-1.5 py-0.5 rounded-full flex items-center gap-1">
                   <ImageIcon className="w-2.5 h-2.5" />
                   +{item.foto.length - 1}
                 </span>
@@ -121,7 +123,7 @@ function LaporanMarker({
                 <div className="font-semibold text-[#2a3439] text-[13px] leading-snug line-clamp-2 !m-0">
                   {item.judul}
                 </div>
-                <div className="text-[11px] font-medium text-[#8a969c] leading-none mt-1 !m-0">
+                <div className="text-[11px] font-medium text-muted-foreground leading-none mt-1 !m-0">
                   {item.kategori.nama}
                 </div>
               </div>

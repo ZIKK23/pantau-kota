@@ -43,7 +43,7 @@ export default function AdminMobileHeader({ adminName }: { adminName: string }) 
         {/* Avatar + Dropdown */}
         <div className="relative" ref={menuRef}>
           <button
-            onClick={() => setIsOpen(!isOpen)}
+            onClick={() => setIsOpen(!isOpen)} aria-label="Menu akun"
             className="w-10 h-10 rounded-full bg-surface-container-lowest border border-[rgba(169,180,185,0.2)] flex items-center justify-center shadow-sm hover:border-primary/30 transition-colors"
           >
             <UserCircle2 className="w-6 h-6 text-primary" strokeWidth={1.5} />
@@ -58,7 +58,7 @@ export default function AdminMobileHeader({ adminName }: { adminName: string }) 
               >
                 <UserCircle2 className="w-5 h-5 text-primary shrink-0" strokeWidth={1.5} />
                 <div className="min-w-0">
-                  <p className="text-[10px] uppercase tracking-wider font-bold text-[#677177]">Admin</p>
+                  <p className="text-[11px] uppercase tracking-wider font-bold text-[#677177]">Admin</p>
                   <p className="text-sm font-bold text-on-surface truncate">{adminName}</p>
                 </div>
               </Link>

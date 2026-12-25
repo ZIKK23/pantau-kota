@@ -11,7 +11,7 @@ import CameraModal from '@/components/ui/CameraModal';
 import DuplikasiModal from '@/components/laporan/DuplikasiModal';
 import { useToast } from '@/hooks/useToast';
 import { uploadCompressedImage } from '@/lib/client-image';
-import type { KategoriItem } from '@/types/laporan';
+import type { KategoriItem, LaporanStatus } from '@/types/laporan';
 
 const LocationPicker = dynamic(() => import('@/components/map/LocationPicker'), {
   ssr: false,
@@ -47,7 +47,7 @@ export default function BuatLaporanPage() {
     laporan: Array<{
       id: string;
       judul: string;
-      status: string;
+      status: LaporanStatus;
       alamat?: string;
       pelapor: string;
       tanggal: string;
@@ -197,7 +197,7 @@ export default function BuatLaporanPage() {
                       }`}
                     >
                       <DynamicIcon iconName={k.icon ?? 'AlertCircle'} className="w-4 h-4 shrink-0" strokeWidth={1.5} />
-                      <span className="truncate text-xs">{k.nama}</span>
+                      <span className="text-xs leading-snug">{k.nama}</span>
                     </button>
                   ))}
                 </div>
@@ -244,12 +244,13 @@ export default function BuatLaporanPage() {
 
             <div className="flex gap-3 flex-wrap pt-2">
               {fotoPreviews.map((url, i) => (
-                <div key={i} className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden bg-surface-container-low shrink-0 shadow-sm">
+                <div key={i} className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden bg-surface-container-low shrink-0 shadow-sm animate-in fade-in zoom-in-95 duration-200 motion-reduce:animate-none">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={url} alt={`Foto ${i + 1}`} className="w-full h-full object-cover" />
                   <button
                     type="button"
                     onClick={() => removeFoto(i)}
+                    aria-label={`Hapus foto ${i + 1}`}
                     className="absolute top-1.5 right-1.5 w-6 h-6 bg-black/60 hover:bg-error text-white rounded-full flex items-center justify-center transition-colors backdrop-blur-sm"
                   >
                     <X className="w-3.5 h-3.5" strokeWidth={2.5} />

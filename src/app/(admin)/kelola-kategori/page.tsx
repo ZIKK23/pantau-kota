@@ -83,7 +83,7 @@ function KategoriForm({
           placeholder="Contoh: Jalan Rusak"
           maxLength={60}
           autoFocus
-          className="w-full bg-surface-container-low border border-outline-variant/15 focus:border-primary px-4 py-3 rounded-xl text-sm text-on-surface placeholder:text-on-surface/40 outline-none transition-colors"
+          className="w-full bg-surface-container-low border border-outline-variant/15 focus:border-primary px-4 py-3 rounded-xl text-sm text-on-surface placeholder:text-muted-foreground outline-none transition-colors"
         />
       </div>
 
@@ -169,7 +169,7 @@ function ConfirmDeleteModal({
           </div>
           <div className="text-center space-y-1.5">
             <h3 className="text-base font-semibold text-on-surface">Hapus Kategori?</h3>
-            <p className="text-sm text-on-surface/60">
+            <p className="text-sm text-muted-foreground">
               Kategori{' '}
               <span className="font-semibold text-on-surface">&ldquo;{kategori.nama}&rdquo;</span>{' '}
               akan dihapus permanen. Tindakan ini tidak dapat dibatalkan.
@@ -348,7 +348,7 @@ export default function KelolaKategoriPage() {
             <h1 className="text-2xl sm:text-3xl font-bold text-on-surface mb-1">
               Kelola Kategori
             </h1>
-            <p className="text-sm text-on-surface/60">
+            <p className="text-sm text-muted-foreground">
               Atur kategori laporan yang tersedia di peta dan form pelaporan warga
             </p>
           </div>
@@ -366,14 +366,14 @@ export default function KelolaKategoriPage() {
           {[
             { label: 'Total Kategori',  value: kategoriList.length, color: 'text-on-surface' },
             { label: 'Aktif',           value: aktifCount,           color: 'text-[#006d4a]' },
-            { label: 'Nonaktif',        value: nonaktifCount,        color: 'text-on-surface/40' },
+            { label: 'Nonaktif',        value: nonaktifCount,        color: 'text-muted-foreground' },
           ].map((s) => (
             <div
               key={s.label}
               className="bg-surface-container-lowest rounded-2xl shadow-ambient p-4 text-center"
             >
               <p className={`text-2xl font-display font-bold ${s.color}`}>{s.value}</p>
-              <p className="text-xs text-on-surface/50 mt-0.5 font-medium">{s.label}</p>
+              <p className="text-xs text-muted-foreground mt-0.5 font-medium">{s.label}</p>
             </div>
           ))}
         </div>
@@ -386,8 +386,8 @@ export default function KelolaKategoriPage() {
                 Tambah Kategori Baru
               </h2>
               <button
-                onClick={() => setShowForm(false)}
-                className="p-1.5 rounded-xl hover:bg-surface-container-low text-on-surface/50 hover:text-on-surface transition-colors"
+                onClick={() => setShowForm(false)} aria-label="Tutup formulir"
+                className="p-1.5 rounded-xl hover:bg-surface-container-low text-muted-foreground hover:text-on-surface transition-colors"
               >
                 <X className="w-4 h-4" strokeWidth={2} />
               </button>
@@ -414,7 +414,7 @@ export default function KelolaKategoriPage() {
               <Tag className="w-8 h-8 text-on-surface/30" strokeWidth={1} />
             </div>
             <h3 className="text-lg font-semibold text-on-surface mb-2">Belum ada kategori</h3>
-            <p className="text-sm text-on-surface/50">
+            <p className="text-sm text-muted-foreground">
               Tambah kategori pertama untuk mulai menerima laporan dari warga.
             </p>
           </div>
@@ -433,8 +433,8 @@ export default function KelolaKategoriPage() {
                         Edit Kategori
                       </h2>
                       <button
-                        onClick={() => setEditTarget(null)}
-                        className="p-1.5 rounded-xl hover:bg-surface-container-low text-on-surface/50 hover:text-on-surface transition-colors"
+                        onClick={() => setEditTarget(null)} aria-label="Tutup formulir edit"
+                        className="p-1.5 rounded-xl hover:bg-surface-container-low text-muted-foreground hover:text-on-surface transition-colors"
                       >
                         <X className="w-4 h-4" strokeWidth={2} />
                       </button>
@@ -472,12 +472,12 @@ export default function KelolaKategoriPage() {
                             {kat.nama}
                           </span>
                           {!kat.isActive && (
-                            <span className="px-2 py-0.5 bg-surface-container-high text-on-surface/50 rounded-full text-[10px] font-bold uppercase tracking-wider">
+                            <span className="px-2 py-0.5 bg-surface-container-high text-muted-foreground rounded-full text-[11px] font-bold uppercase tracking-wider">
                               Nonaktif
                             </span>
                           )}
                         </div>
-                        <p className="text-xs text-on-surface/50 mt-0.5">
+                        <p className="text-xs text-muted-foreground mt-0.5">
                           {kat._count.laporan} laporan
                         </p>
                       </div>
@@ -489,7 +489,7 @@ export default function KelolaKategoriPage() {
                           onClick={() => handleToggle(kat)}
                           disabled={toggling === kat.id}
                           title={kat.isActive ? 'Nonaktifkan' : 'Aktifkan'}
-                          className="p-2 rounded-xl hover:bg-surface-container-low text-on-surface/50 hover:text-on-surface transition-colors disabled:opacity-40"
+                          className="p-2 rounded-xl hover:bg-surface-container-low text-muted-foreground hover:text-on-surface transition-colors disabled:opacity-40"
                         >
                           {toggling === kat.id ? (
                             <Loader2 className="w-5 h-5 animate-spin" />
@@ -504,7 +504,7 @@ export default function KelolaKategoriPage() {
                         <button
                           onClick={() => { setShowForm(false); setEditTarget(kat); }}
                           title="Edit"
-                          className="p-2 rounded-xl hover:bg-surface-container-low text-on-surface/50 hover:text-on-surface transition-colors"
+                          className="p-2 rounded-xl hover:bg-surface-container-low text-muted-foreground hover:text-on-surface transition-colors"
                         >
                           <Pencil className="w-4 h-4" strokeWidth={1.5} />
                         </button>
@@ -518,7 +518,7 @@ export default function KelolaKategoriPage() {
                               : 'Hapus'
                           }
                           disabled={kat._count.laporan > 0}
-                          className="p-2 rounded-xl hover:bg-red-50 text-on-surface/50 hover:text-error transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+                          className="p-2 rounded-xl hover:bg-red-50 text-muted-foreground hover:text-error transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
                         >
                           <Trash2 className="w-4 h-4" strokeWidth={1.5} />
                         </button>
@@ -533,7 +533,7 @@ export default function KelolaKategoriPage() {
 
         {/* ── Keterangan Sinkronisasi ───────────────────────────────────── */}
         {!isPageLoading && kategoriList.length > 0 && (
-          <p className="text-xs text-on-surface/40 text-center mt-6 leading-relaxed">
+          <p className="text-xs text-muted-foreground text-center mt-6 leading-relaxed">
             Kategori yang <span className="font-semibold">Aktif</span> akan otomatis
             tampil sebagai filter di peta warga, peta admin, dan form buat laporan.
           </p>

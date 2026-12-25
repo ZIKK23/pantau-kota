@@ -16,6 +16,8 @@ const noticeMessages: Record<string, string> = {
   'email-confirmed': 'Email berhasil dikonfirmasi. Silakan masuk.',
 };
 
+export const metadata = { title: 'Masuk' };
+
 export default async function LoginPage({ searchParams }: LoginPageProps) {
   const params = await searchParams;
   return (

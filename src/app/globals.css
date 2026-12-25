@@ -21,6 +21,52 @@
     }
   }
 
+  /* Landing: pin laporan jatuh ke foto kota, sekali saat halaman dibuka */
+  @keyframes pin-drop {
+    from {
+      opacity: 0;
+      transform: translateY(var(--drop, -64px));
+    }
+  }
+
+  @keyframes vote-roll {
+    from {
+      opacity: 0;
+      transform: translateY(60%);
+    }
+  }
+
+  @keyframes timeline-fill {
+    from {
+      transform: scaleY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .landing-pin {
+      animation: pin-drop 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+
+    .map-pin svg {
+      --drop: -28px;
+      animation: pin-drop 0.35s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+
+    .vote-roll {
+      display: inline-block;
+      animation: vote-roll 0.18s ease-out;
+    }
+
+    .timeline-fill {
+      transform-origin: top;
+      animation: timeline-fill 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+
+    .landing-card {
+      animation: fade-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+  }
+
   .animate-fade-in {
     animation: fade-in 0.2s ease-out;
   }
@@ -30,7 +76,8 @@
   /* Prevent horizontal scroll globally */
   html,
   body {
-    overflow-x: hidden;
+    /* clip, bukan hidden: hidden mematikan position: sticky */
+    overflow-x: clip;
     max-width: 100vw;
   }
 
@@ -43,6 +90,7 @@
     --surface-container-low: #f0f4f7;
     --surface-container-lowest: #ffffff;
     --surface-container-high: #e1e9ee;
+    --surface-container-highest: #d5e0e6;
     --outline-variant: #a9b4b9;
     --primary-color: #426464;
     --on-primary: #ffffff;
@@ -82,6 +130,7 @@
     --surface-container-low: #192023;
     --surface-container-lowest: #141a1c;
     --surface-container-high: #263136;
+    --surface-container-highest: #303c42;
     --outline-variant: #495459;
     --primary-color: #6da2a2;
     --on-primary: #0f1c1c;
@@ -116,6 +165,8 @@
   }
   body {
     @apply bg-background text-foreground;
+    /* Spasi bawaan Plus Jakarta Sans agak rapat */
+    word-spacing: 0.06em;
   }
   html {
     @apply font-sans;

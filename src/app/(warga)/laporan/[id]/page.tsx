@@ -200,7 +200,7 @@ export default async function DetailLaporanPage({ params }: Props) {
                     }]}
                   />
                 </div>
-                <p className="text-[10px] font-mono tracking-wider text-muted-foreground text-right">
+                <p className="text-[11px] font-mono tracking-wider text-muted-foreground text-right">
                   {laporan.latitude.toFixed(6)}, {laporan.longitude.toFixed(6)}
                 </p>
               </div>

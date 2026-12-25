@@ -110,7 +110,7 @@ export default function NotificationBell() {
                     <button
                       onClick={(e) => { e.stopPropagation(); hapusNotifikasi(n.id); }}
                       title="Hapus notifikasi"
-                      className="opacity-0 group-hover:opacity-100 transition-opacity shrink-0 self-center mr-3 p-1 rounded-lg text-[#8a969c] hover:text-error hover:bg-error/10"
+                      className="sm:opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity shrink-0 self-center mr-3 p-1 rounded-lg text-muted-foreground hover:text-error hover:bg-error/10"
                     >
                       <X className="w-3.5 h-3.5" strokeWidth={2} />
                     </button>

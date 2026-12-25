@@ -1,29 +1,38 @@
 import type { Metadata } from "next";
-import { Inter, Manrope } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import Providers from "@/components/Providers";
 
 
-const inter = Inter({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-jakarta",
   display: "swap",
 });
 
-const manrope = Manrope({
-  subsets: ["latin"],
-  variable: "--font-manrope",
-  display: "swap",
-});
+const description =
+  "Laporkan jalan berlubang, lampu mati, atau sampah menumpuk di kota Anda. Kumpulkan dukungan warga dan pantau sampai selesai.";
 
 export const viewport: import("next").Viewport = {
   themeColor: "#426464",
 };
 
 export const metadata: Metadata = {
-  title: "LaporLingkungan - PantauKota",
-  description: "Aplikasi Lapor Lingkungan / PantauKota",
+  metadataBase: new URL("https://pantau-kota.vercel.app"),
+  title: {
+    default: "PantauKota: Laporkan masalah di kota Anda",
+    template: "%s | PantauKota",
+  },
+  description,
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    siteName: "PantauKota",
+    title: "PantauKota: Laporkan masalah di kota Anda",
+    description,
+  },
+  twitter: { card: "summary_large_image" },
   manifest: "/manifest.json",
   icons: {
     icon: "/icons/icon-192x192.png",
@@ -38,8 +47,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className={cn("font-sans overflow-x-hidden", inter.variable, manrope.variable)}>
-      <body className={`${inter.variable} ${manrope.variable} antialiased text-on-surface bg-surface overflow-x-hidden`}>
+    <html lang="id" className={cn("font-sans", jakarta.variable)}>
+      <body className="antialiased text-on-surface bg-surface">
         <Providers>{children}</Providers>
 
       </body>

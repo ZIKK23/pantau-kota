@@ -232,10 +232,12 @@ async function main() {
   await resetDummyData();
 
   const now = new Date();
+  const hariLalu = (n: number) => new Date(now.getTime() - n * 24 * 60 * 60 * 1000);
   const selesaiAt = new Date(now.getTime() - 2 * 60 * 60 * 1000);
 
   const laporanData = [
     {
+      createdAt: hariLalu(21),
       judul: 'Jalan berlubang besar di depan Pasar Kosambi',
       deskripsi:
         'Terdapat lubang besar di tengah jalan yang sangat berbahaya bagi pengendara, terutama saat malam hari. Sudah beberapa motor yang hampir jatuh dan satu kejadian jatuh ringan.',
@@ -248,11 +250,12 @@ async function main() {
       voteCount: 0,
       prioritas: true,
       foto: [
-        'https://images.unsplash.com/photo-1617726284999-d37c830b9756?w=800',
-        'https://images.unsplash.com/photo-1528297506728-9533d2ac3fa4?w=800',
+        'https://images.unsplash.com/photo-1793626601469-fb9a21017d36?w=800',
+        'https://images.unsplash.com/photo-1742036953114-86479b041e81?w=800',
       ],
     },
     {
+      createdAt: hariLalu(8),
       judul: 'Tumpukan sampah seminggu tidak diangkut di Braga',
       deskripsi:
         'Sampah menumpuk di TPS sepanjang 10 meter di kawasan wisata Braga. Bau sangat menyengat dan mulai mengganggu wisatawan dan warga sekitar.',
@@ -264,11 +267,12 @@ async function main() {
       status: Status.DIPROSES,
       voteCount: 0,
       foto: [
-        'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800',
-        'https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=800',
+        'https://images.unsplash.com/photo-1796408883024-2c4f81f81221?w=800',
+        'https://images.unsplash.com/photo-1762187547870-83fbeef1afcf?w=800',
       ],
     },
     {
+      createdAt: hariLalu(12),
       judul: 'Selokan tersumbat menyebabkan banjir di Cihampelas',
       deskripsi:
         'Saluran air di depan pusat perbelanjaan Cihampelas Walk tersumbat sampah dan tanah. Setiap hujan deras air meluap ke jalan dan mengganggu lalu lintas.',
@@ -279,9 +283,10 @@ async function main() {
       alamat: 'Jl. Cihampelas No. 160, Kota Bandung',
       status: Status.MENUNGGU,
       voteCount: 0,
-      foto: ['https://images.unsplash.com/photo-1547683905-f686c993aae5?w=800'],
+      foto: ['https://images.unsplash.com/photo-1789018944652-ff9d5583e173?w=800'],
     },
     {
+      createdAt: hariLalu(16),
       judul: 'Bangku taman roboh di Taman Balai Kota',
       deskripsi:
         'Bangku taman di Taman Balai Kota Bandung sudah lapuk dan roboh. Berbahaya terutama untuk anak-anak dan lansia yang sering beristirahat di sini.',
@@ -294,10 +299,11 @@ async function main() {
       voteCount: 0,
       selesaiAt,
       catatanAdmin: 'Perbaikan bangku taman telah selesai dilakukan oleh petugas.',
-      fotoPenyelesaian: 'https://images.unsplash.com/photo-1519331379826-f10be5486c6f?w=800',
-      foto: ['https://images.unsplash.com/photo-1519331379826-f10be5486c6f?w=800'],
+      fotoPenyelesaian: 'https://images.unsplash.com/photo-1690253525298-d35a3afb0f40?w=800',
+      foto: ['https://images.unsplash.com/photo-1670219286484-179d3dd3d047?w=800'],
     },
     {
+      createdAt: hariLalu(3),
       judul: 'Aspal jalan mengelupas di Jl. Soekarno-Hatta pasca hujan',
       deskripsi:
         'Lapisan aspal di Jl. Soekarno-Hatta mengelupas parah setelah hujan deras. Terdapat retakan besar sepanjang sekitar 30 meter yang berbahaya bagi pengendara sepeda motor.',
@@ -308,9 +314,10 @@ async function main() {
       alamat: 'Jl. Soekarno-Hatta, Kota Bandung',
       status: Status.MENUNGGU,
       voteCount: 0,
-      foto: ['https://images.unsplash.com/photo-1612143332782-04e50f99f849?w=800'],
+      foto: ['https://images.unsplash.com/photo-1741996950906-5faf36413669?w=800'],
     },
     {
+      createdAt: hariLalu(1),
       judul: 'Tempat sampah di depan Alun-alun Bandung rusak',
       deskripsi:
         'Tempat sampah di depan Alun-alun Bandung sudah patah tutupnya. Sampah bertebaran kena angin dan mengganggu wisatawan serta warga yang melintas di Jl. Asia Afrika.',
@@ -321,7 +328,49 @@ async function main() {
       alamat: 'Jl. Asia Afrika, depan Alun-alun, Kota Bandung',
       status: Status.MENUNGGU,
       voteCount: 0,
-      foto: ['https://images.unsplash.com/photo-1558618047-f4e60d90e429?w=800'],
+      foto: ['https://images.unsplash.com/photo-1763401929411-3c748203751a?w=800'],
+    },
+    {
+      createdAt: hariLalu(5),
+      judul: 'Lampu jalan mati di Jl. Dipatiukur',
+      deskripsi:
+        'Lampu jalan di dekat kampus sudah mati beberapa malam. Trotoar menjadi gelap dan rawan bagi mahasiswa yang pulang malam.',
+      kategoriId: kategoriList[2].id,
+      userId: warga3.id,
+      latitude: -6.8926,
+      longitude: 107.6169,
+      alamat: 'Jl. Dipatiukur, Kota Bandung',
+      status: Status.DIPROSES,
+      voteCount: 0,
+      foto: ['https://images.unsplash.com/photo-1782821826858-9cf8296f3ca2?w=800'],
+    },
+    {
+      createdAt: hariLalu(2),
+      judul: 'Pohon tumbang menutup trotoar di Jl. Ir. H. Juanda',
+      deskripsi:
+        'Pohon besar tumbang setelah hujan angin dan menutup trotoar. Pejalan kaki terpaksa turun ke badan jalan yang ramai kendaraan.',
+      kategoriId: kategoriList[5].id,
+      userId: warga3.id,
+      latitude: -6.8853,
+      longitude: 107.6137,
+      alamat: 'Jl. Ir. H. Juanda (Dago), Kota Bandung',
+      status: Status.MENUNGGU,
+      voteCount: 0,
+      foto: ['https://images.unsplash.com/photo-1767416129512-2012f3156f5b?w=800'],
+    },
+    {
+      createdAt: hariLalu(5),
+      judul: 'Trotoar rusak dan berlubang di Jl. Riau',
+      deskripsi:
+        'Ubin trotoar terangkat dan banyak yang hilang. Jalur pemandu tunanetra terputus sehingga menyulitkan penyandang disabilitas.',
+      kategoriId: kategoriList[4].id,
+      userId: warga3.id,
+      latitude: -6.9075,
+      longitude: 107.6189,
+      alamat: 'Jl. L. L. R.E. Martadinata (Riau), Kota Bandung',
+      status: Status.MENUNGGU,
+      voteCount: 0,
+      foto: ['https://images.unsplash.com/photo-1779179015285-120aaa822b1b?w=800'],
     },
   ];
 
@@ -339,6 +388,12 @@ async function main() {
     { userId: warga2.id, laporanId: laporanList[2].id },
     { userId: warga1.id, laporanId: laporanList[3].id },
     { userId: warga3.id, laporanId: laporanList[4].id },
+    { userId: warga1.id, laporanId: laporanList[6].id },
+    { userId: warga2.id, laporanId: laporanList[6].id },
+    { userId: warga1.id, laporanId: laporanList[7].id },
+    { userId: warga1.id, laporanId: laporanList[8].id },
+    { userId: warga2.id, laporanId: laporanList[8].id },
+    { userId: admin.id, laporanId: laporanList[8].id },
   ];
 
   await prisma.vote.createMany({ data: voteData, skipDuplicates: true });

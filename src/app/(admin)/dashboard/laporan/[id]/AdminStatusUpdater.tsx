@@ -84,7 +84,7 @@ export default function AdminStatusUpdater({ laporanId, initialStatus, judul }: 
   return (
     <>
       <div className="mt-6 pt-5">
-        <div className="text-[11px] font-bold uppercase tracking-widest text-on-surface/60 mb-3">
+        <div className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mb-3">
           Ubah Status Laporan
         </div>
         <div className="grid grid-cols-3 gap-2">

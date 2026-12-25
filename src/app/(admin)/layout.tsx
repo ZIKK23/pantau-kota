@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation';
 import AdminLayoutClient from '@/components/layout/AdminLayoutClient';
 
 export const dynamic = 'force-dynamic';
+export const metadata = { title: 'Admin' };
 
 export default async function AdminLayout({
   children,

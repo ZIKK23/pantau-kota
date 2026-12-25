@@ -86,7 +86,7 @@ export default function KelolaUserPage() {
           <h1 className="text-2xl sm:text-3xl font-bold text-on-surface mb-2">
             Kelola User
           </h1>
-          <p className="text-sm sm:text-base text-on-surface/60">
+          <p className="text-sm sm:text-base text-muted-foreground">
             Kelola akun warga dan admin yang terdaftar di PantauKota
           </p>
         </div>
@@ -95,7 +95,7 @@ export default function KelolaUserPage() {
         <div className="bg-surface-container-lowest rounded-3xl shadow-[0_2px_8px_rgba(42,52,57,0.08)] p-4 sm:p-6 mb-6">
           <div className="relative">
             <Search
-              className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-on-surface/40"
+              className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground"
               strokeWidth={1.5}
             />
             <input
@@ -103,7 +103,7 @@ export default function KelolaUserPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari nama atau email..."
-              className="w-full pl-12 pr-4 py-3.5 bg-surface-container-low rounded-xl border border-outline-variant/15 focus:border-primary focus:outline-none text-sm text-on-surface placeholder:text-on-surface/40"
+              className="w-full pl-12 pr-4 py-3.5 bg-surface-container-low rounded-xl border border-outline-variant/15 focus:border-primary focus:outline-none text-sm text-on-surface placeholder:text-muted-foreground"
             />
           </div>
         </div>
@@ -119,12 +119,12 @@ export default function KelolaUserPage() {
         {!loading && filteredUsers.length === 0 && (
           <div className="bg-surface-container-lowest rounded-3xl shadow-[0_2px_8px_rgba(42,52,57,0.08)] p-12 text-center">
             <div className="w-16 h-16 mx-auto mb-4 bg-surface-container-low rounded-full flex items-center justify-center">
-              <Users className="w-8 h-8 text-on-surface/40" strokeWidth={1.5} />
+              <Users className="w-8 h-8 text-muted-foreground" strokeWidth={1.5} />
             </div>
             <h3 className="text-lg font-semibold text-on-surface mb-2">
               User Tidak Ditemukan
             </h3>
-            <p className="text-sm text-on-surface/60">
+            <p className="text-sm text-muted-foreground">
               Tidak ada pengguna yang cocok dengan kata kunci pencarian.
             </p>
           </div>
@@ -153,12 +153,12 @@ export default function KelolaUserPage() {
                         {user.name}
                       </h3>
                       <div className="flex flex-wrap gap-2 mt-2">
-                        <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
-                          user.role === "ADMIN" ? "bg-primary/10 text-primary" : "bg-surface-container-low text-on-surface/60"
+                        <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider ${
+                          user.role === "ADMIN" ? "bg-primary/10 text-primary" : "bg-surface-container-low text-muted-foreground"
                         }`}>
                           {user.role}
                         </span>
-                        <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                        <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider ${
                           user.isActive ? "bg-[#006d4a]/10 text-[#006d4a]" : "bg-error/10 text-error"
                         }`}>
                           {user.isActive ? "AKTIF" : "NONAKTIF"}
@@ -170,11 +170,11 @@ export default function KelolaUserPage() {
                   {/* Info Row */}
                   <div className="bg-surface-container-low rounded-xl p-3 space-y-2">
                     <div className="flex items-center gap-2 text-sm text-on-surface/80">
-                      <Mail className="w-4 h-4 text-on-surface/40 shrink-0" strokeWidth={1.5} />
+                      <Mail className="w-4 h-4 text-muted-foreground shrink-0" strokeWidth={1.5} />
                       <span className="truncate">{user.email}</span>
                     </div>
                     <div className="flex items-center gap-2 text-sm text-on-surface/80">
-                      <FileText className="w-4 h-4 text-on-surface/40 shrink-0" strokeWidth={1.5} />
+                      <FileText className="w-4 h-4 text-muted-foreground shrink-0" strokeWidth={1.5} />
                       <span>{user._count?.laporan || 0} Laporan Dibuat</span>
                     </div>
                   </div>

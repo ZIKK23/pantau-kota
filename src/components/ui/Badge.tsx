@@ -34,7 +34,7 @@ export default function StatusBadge({ status, showDot = true }: StatusBadgeProps
   }
 
   return (
-    <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide ${cfg.bgClass}`}>
+    <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wide ${cfg.bgClass}`}>
       {showDot && <span className={`w-1.5 h-1.5 rounded-full ${cfg.dotClass}`} />}
       {cfg.label}
     </span>

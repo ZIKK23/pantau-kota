@@ -1,11 +1,13 @@
 'use client';
 
 import { X, AlertTriangle, MapPin, Clock, ChevronRight } from 'lucide-react';
+import StatusBadge from '@/components/ui/Badge';
+import type { LaporanStatus } from '@/types/laporan';
 
 interface LaporanDuplikat {
   id: string;
   judul: string;
-  status: string;
+  status: LaporanStatus;
   alamat?: string;
   pelapor: string;
   tanggal: string;
@@ -30,12 +32,6 @@ export default function DuplikasiModal({
 }: DuplikasiModalProps) {
   if (!isOpen) return null;
 
-  const statusLabel = (s: string) => {
-    if (s === 'MENUNGGU') return { text: 'Menunggu', cls: 'bg-amber-500/15 text-amber-600' };
-    if (s === 'DIPROSES') return { text: 'Diproses', cls: 'bg-blue-500/15 text-blue-600' };
-    return { text: s, cls: 'bg-surface-container-high text-on-surface' };
-  };
-
   const formatTanggal = (t: string) => {
     return new Date(t).toLocaleDateString('id-ID', {
       day: 'numeric',
@@ -58,7 +54,8 @@ export default function DuplikasiModal({
         <div className="relative bg-gradient-to-r from-amber-500/10 to-orange-500/10 px-6 py-5 border-b border-outline-variant/15">
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full hover:bg-black/10 text-on-surface/60 hover:text-on-surface transition-colors"
+            aria-label="Tutup"
+            className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full hover:bg-black/10 text-muted-foreground hover:text-on-surface transition-colors"
           >
             <X className="w-4 h-4" strokeWidth={2.5} />
           </button>
@@ -84,7 +81,6 @@ export default function DuplikasiModal({
             Laporan yang sudah ada
           </p>
           {laporan.map((l) => {
-            const st = statusLabel(l.status);
             return (
               <a
                 key={l.id}
@@ -106,9 +102,7 @@ export default function DuplikasiModal({
                   )}
 
                   <div className="flex items-center gap-3 mt-2">
-                    <span className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${st.cls}`}>
-                      {st.text}
-                    </span>
+                    <StatusBadge status={l.status} />
                     <span className="text-[11px] text-muted-foreground flex items-center gap-1">
                       <Clock className="w-3 h-3" strokeWidth={2} />
                       {formatTanggal(l.tanggal)}

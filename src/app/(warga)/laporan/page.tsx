@@ -1,5 +1,5 @@
-export default function Component() {
-  return (
-    <div>page (src/app/(warga)/laporan/page.tsx)</div>
-  );
+import { redirect } from 'next/navigation';
+
+export default function LaporanPage() {
+  redirect('/laporan-saya');
 }

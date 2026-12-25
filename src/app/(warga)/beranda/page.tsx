@@ -5,7 +5,7 @@ import DashboardClient from './DashboardClient';
 import type { LaporanSaya } from '@/types/laporan';
 
 export const metadata = {
-  title: 'Dashboard Saya — PantauKota',
+  title: 'Dashboard Saya',
   description: 'Pantau status semua laporan yang telah Anda ajukan.',
 };
 
@@ -46,6 +46,23 @@ export default async function RiwayatPage() {
     orderBy: { createdAt: 'desc' },
   });
 
+  // Laporan warga lain yang masih terbuka, paling banyak didukung lebih dulu
+  const laporanWarga = await prisma.laporan.findMany({
+    where: { userId: { not: session.user.id }, status: { not: 'SELESAI' } },
+    select: {
+      id: true,
+      judul: true,
+      alamat: true,
+      status: true,
+      voteCount: true,
+      foto: true,
+      kategori: { select: { nama: true, icon: true } },
+      votes: { where: { userId: session.user.id }, select: { id: true } },
+    },
+    orderBy: [{ voteCount: 'desc' }, { createdAt: 'desc' }],
+    take: 6,
+  });
+
   // Serialisasi Date → string agar aman dikirim ke Client Component
   const laporan: LaporanSaya[] = rawLaporan.map((l) => ({
     ...l,
@@ -58,6 +75,7 @@ export default async function RiwayatPage() {
   return (
     <DashboardClient
       laporan={laporan}
+      laporanWarga={laporanWarga.map(({ votes, ...l }) => ({ ...l, hasVoted: votes.length > 0 }))}
       userName={session.user.name ?? 'Warga'}
     />
   );

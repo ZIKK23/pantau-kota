@@ -97,7 +97,7 @@ export default async function AdminDetailLaporanPage({ params }: Props) {
             </h1>
 
             {/* Meta: Pelapor, Tanggal, Vote, Komentar */}
-            <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-sm text-on-surface/60 pt-4 border-t border-outline-variant/15">
+            <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-sm text-muted-foreground pt-4 border-t border-outline-variant/15">
               <div className="flex items-center gap-2">
                 <User className="w-4 h-4" strokeWidth={1.5} />
                 <span className="font-medium text-on-surface">{laporan.user.name}</span>
@@ -165,14 +165,14 @@ export default async function AdminDetailLaporanPage({ params }: Props) {
                   <div className="w-12 h-12 rounded-2xl bg-surface-container flex items-center justify-center">
                     <DynamicIcon iconName={laporan.kategori.icon} className="w-6 h-6 text-on-surface/30" strokeWidth={1.5} />
                   </div>
-                  <p className="text-sm text-on-surface/40 font-medium">Tidak ada foto laporan</p>
+                  <p className="text-sm text-muted-foreground font-medium">Tidak ada foto laporan</p>
                 </div>
               )}
             </div>
 
             {/* Card: Deskripsi */}
             <div className="bg-surface-container-lowest rounded-2xl shadow-ambient p-6 sm:p-8 flex flex-col min-h-[200px]">
-              <h3 className="text-[11px] uppercase tracking-widest text-on-surface/60 font-bold pb-3 mb-4 border-b border-outline-variant/15">
+              <h3 className="text-[11px] uppercase tracking-widest text-muted-foreground font-bold pb-3 mb-4 border-b border-outline-variant/15">
                 Detail Laporan
               </h3>
               <p className="text-on-surface/90 leading-[1.6] whitespace-pre-wrap flex-1">
@@ -193,7 +193,7 @@ export default async function AdminDetailLaporanPage({ params }: Props) {
 
               {/* Card: Lokasi & Peta */}
               <div className="bg-surface-container-lowest rounded-2xl shadow-ambient p-6 sm:p-8 space-y-4">
-                <h3 className="text-[11px] uppercase tracking-widest text-on-surface/60 font-bold pb-3 border-b border-outline-variant/15">
+                <h3 className="text-[11px] uppercase tracking-widest text-muted-foreground font-bold pb-3 border-b border-outline-variant/15">
                   Lokasi Kejadian
                 </h3>
                 {laporan.alamat && (
@@ -205,14 +205,14 @@ export default async function AdminDetailLaporanPage({ params }: Props) {
                 <div className="h-52 w-full rounded-xl overflow-hidden">
                   <AdminMapView laporan={laporanMapData} />
                 </div>
-                <p className="text-[10px] font-mono tracking-wider text-on-surface/60 text-right">
+                <p className="text-[11px] font-mono tracking-wider text-muted-foreground text-right">
                   {laporan.latitude.toFixed(6)}, {laporan.longitude.toFixed(6)}
                 </p>
               </div>
 
               {/* Card: Status Timeline + Ubah Status */}
               <div className="bg-surface-container-lowest rounded-2xl shadow-ambient p-6 sm:p-8 space-y-4 min-h-[500px] flex flex-col">
-                <h3 className="text-[11px] uppercase tracking-widest text-on-surface/60 font-bold pb-3 border-b border-outline-variant/15">
+                <h3 className="text-[11px] uppercase tracking-widest text-muted-foreground font-bold pb-3 border-b border-outline-variant/15">
                   Status Laporan
                 </h3>
                 <div className="flex-1">

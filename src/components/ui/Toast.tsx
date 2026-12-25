@@ -61,9 +61,10 @@ export default function Toast({ message, type = 'success', duration = 3000, onCl
             setIsVisible(false);
             setTimeout(onClose, 300);
           }}
+          aria-label="Tutup pesan"
           className="ml-2 p-1 rounded-lg hover:bg-surface-container-low transition-colors"
         >
-          <X className="w-4 h-4 text-on-surface/60" strokeWidth={2} />
+          <X className="w-4 h-4 text-muted-foreground" strokeWidth={2} />
         </button>
       </div>
     </div>

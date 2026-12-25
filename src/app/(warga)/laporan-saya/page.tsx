@@ -5,7 +5,7 @@ import LaporanSayaClient from './LaporanSayaClient';
 import type { LaporanSaya } from '@/types/laporan';
 
 export const metadata = {
-  title: 'Laporan Saya — PantauKota',
+  title: 'Laporan Saya',
   description: 'Daftar lengkap semua laporan yang telah Anda ajukan.',
 };
 

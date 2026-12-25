@@ -83,7 +83,8 @@ export default function CameraModal({ isOpen, onClose, onCapture }: CameraModalP
         <div className="flex items-center justify-between p-4 border-b border-outline-variant/15">
           <h3 className="font-semibold font-display text-on-surface text-lg">Kamera</h3>
           <button 
-            onClick={onClose} 
+            onClick={onClose}
+            aria-label="Tutup kamera"
             className="w-8 h-8 flex items-center justify-center text-muted-foreground hover:bg-surface-container-low hover:text-on-surface rounded-full transition-colors"
           >
             <X className="w-5 h-5" strokeWidth={2} />

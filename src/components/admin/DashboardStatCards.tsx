@@ -10,6 +10,7 @@ import {
   TrendingUp,
   Users,
 } from 'lucide-react';
+import { STATUS_CONFIG } from '@/types/laporan';
 
 interface DashboardStatCardsProps {
   totalLaporan: number;
@@ -103,19 +104,19 @@ export default function DashboardStatCards({
       label: 'Menunggu',
       value: menunggu,
       icon: Clock,
-      color: 'bg-error/10 text-error',
+      color: STATUS_CONFIG.MENUNGGU.bgClass,
     },
     {
       label: 'Diproses',
       value: diproses,
       icon: Loader,
-      color: 'bg-primary-dim/10 text-primary-dim',
+      color: STATUS_CONFIG.DIPROSES.bgClass,
     },
     {
       label: 'Selesai',
       value: selesai,
       icon: CheckCircle,
-      color: 'bg-tertiary/10 text-tertiary',
+      color: STATUS_CONFIG.SELESAI.bgClass,
     },
     {
       label: 'Total Warga',
@@ -161,7 +162,7 @@ export default function DashboardStatCards({
                 </p>
               </div>
               <div
-                className={`w-10 h-10 rounded-lg flex items-center justify-center ${card.color}`}
+                className={`w-10 h-10 rounded-lg hidden sm:flex items-center justify-center ${card.color}`}
               >
                 <Icon className="w-5 h-5" strokeWidth={1.5} />
               </div>

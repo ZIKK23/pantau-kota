@@ -119,7 +119,7 @@ export default function KelolaLaporanPage() {
           <h1 className="text-2xl sm:text-3xl font-bold text-on-surface mb-2">
             Kelola Laporan
           </h1>
-          <p className="text-sm sm:text-base text-on-surface/60">
+          <p className="text-sm sm:text-base text-muted-foreground">
             Tinjau dan kelola semua laporan masuk dari warga
           </p>
         </div>
@@ -130,7 +130,7 @@ export default function KelolaLaporanPage() {
           {/* Search Bar */}
           <div className="relative">
             <Search
-              className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-on-surface/40"
+              className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground"
               strokeWidth={1.5}
             />
             <input
@@ -138,12 +138,12 @@ export default function KelolaLaporanPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari laporan..."
-              className="w-full pl-12 pr-12 py-3.5 bg-surface-container-low rounded-xl border border-outline-variant/15 focus:border-primary focus:outline-none text-sm text-on-surface placeholder:text-on-surface/40"
+              className="w-full pl-12 pr-12 py-3.5 bg-surface-container-low rounded-xl border border-outline-variant/15 focus:border-primary focus:outline-none text-sm text-on-surface placeholder:text-muted-foreground"
             />
             {isSearchActive && (
               <button
-                onClick={clearSearch}
-                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-on-surface/40 hover:text-error transition-colors"
+                onClick={clearSearch} aria-label="Hapus pencarian"
+                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-muted-foreground hover:text-error transition-colors"
               >
                 <X className="w-5 h-5" strokeWidth={2} />
               </button>
@@ -205,8 +205,8 @@ export default function KelolaLaporanPage() {
               <div className="flex items-center justify-between p-5 bg-surface-container-low">
                 <h3 className="font-display font-semibold text-on-surface text-lg">Pilih Status</h3>
                 <button
-                  onClick={() => setIsStatusModalOpen(false)}
-                  className="p-1.5 rounded-xl text-on-surface/60 hover:bg-surface-container-low hover:text-on-surface transition-colors"
+                  onClick={() => setIsStatusModalOpen(false)} aria-label="Tutup"
+                  className="p-1.5 rounded-xl text-muted-foreground hover:bg-surface-container-low hover:text-on-surface transition-colors"
                 >
                   <X className="w-5 h-5" strokeWidth={2} />
                 </button>
@@ -238,8 +238,8 @@ export default function KelolaLaporanPage() {
               <div className="flex items-center justify-between p-5 bg-surface-container-low">
                 <h3 className="font-display font-semibold text-on-surface text-lg">Pilih Kategori</h3>
                 <button
-                  onClick={() => setIsKategoriModalOpen(false)}
-                  className="p-1.5 rounded-xl text-on-surface/60 hover:bg-surface-container-low hover:text-on-surface transition-colors"
+                  onClick={() => setIsKategoriModalOpen(false)} aria-label="Tutup"
+                  className="p-1.5 rounded-xl text-muted-foreground hover:bg-surface-container-low hover:text-on-surface transition-colors"
                 >
                   <X className="w-5 h-5" strokeWidth={2} />
                 </button>
@@ -269,7 +269,7 @@ export default function KelolaLaporanPage() {
                   >
                     <DynamicIcon 
                       iconName={kat.icon} 
-                      className={`w-5 h-5 ${selectedKategori === kat.id ? 'text-white' : 'text-on-surface/60'}`} 
+                      className={`w-5 h-5 ${selectedKategori === kat.id ? 'text-white' : 'text-muted-foreground'}`} 
                       strokeWidth={1.5} 
                     />
                     {kat.nama}
@@ -287,8 +287,8 @@ export default function KelolaLaporanPage() {
               <div className="flex items-center justify-between p-5 bg-surface-container-low">
                 <h3 className="font-display font-semibold text-on-surface text-lg">Urutkan Berdasarkan</h3>
                 <button
-                  onClick={() => setIsSortModalOpen(false)}
-                  className="p-1.5 rounded-xl text-on-surface/60 hover:bg-surface-container-low hover:text-on-surface transition-colors"
+                  onClick={() => setIsSortModalOpen(false)} aria-label="Tutup"
+                  className="p-1.5 rounded-xl text-muted-foreground hover:bg-surface-container-low hover:text-on-surface transition-colors"
                 >
                   <X className="w-5 h-5" strokeWidth={2} />
                 </button>
@@ -314,7 +314,7 @@ export default function KelolaLaporanPage() {
         )}
 
         {/* Results Count */}
-        <div className="mb-4 text-sm text-on-surface/60">
+        <div className="mb-4 text-sm text-muted-foreground">
           Menampilkan {sortedLaporan.length} laporan
         </div>
 
@@ -329,12 +329,12 @@ export default function KelolaLaporanPage() {
         {!isLoading && sortedLaporan.length === 0 && (
           <div className="bg-surface-container-lowest rounded-2xl shadow-ambient p-12 text-center">
             <div className="w-16 h-16 mx-auto mb-4 bg-surface-container-low rounded-full flex items-center justify-center">
-              <Search className="w-8 h-8 text-on-surface/40" strokeWidth={1.5} />
+              <Search className="w-8 h-8 text-muted-foreground" strokeWidth={1.5} />
             </div>
             <h3 className="text-lg font-semibold text-on-surface mb-2">
               Tidak ada laporan ditemukan
             </h3>
-            <p className="text-sm text-on-surface/60">
+            <p className="text-sm text-muted-foreground">
               Coba ubah filter atau kata kunci pencarian
             </p>
           </div>
@@ -389,7 +389,7 @@ export default function KelolaLaporanPage() {
                           <h3 className="text-base sm:text-lg font-semibold text-on-surface line-clamp-2 mb-1">
                             {item.judul}
                           </h3>
-                          <div className="flex items-center gap-2 text-xs text-on-surface/60">
+                          <div className="flex items-center gap-2 text-xs text-muted-foreground">
                             <div className="flex items-center gap-1">
                               <DynamicIcon
                                 iconName={item.kategori.icon || 'AlertCircle'}
@@ -403,7 +403,7 @@ export default function KelolaLaporanPage() {
                       </div>
 
                       {/* Meta Info */}
-                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs text-on-surface/60">
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs text-muted-foreground">
                         <div className="flex items-center gap-1.5">
                           <User className="w-3.5 h-3.5 flex-shrink-0" strokeWidth={1.5} />
                           <span className="truncate">{item.user.name}</span>
@@ -424,7 +424,7 @@ export default function KelolaLaporanPage() {
 
                       {/* Location */}
                       {item.alamat && (
-                        <div className="flex items-start gap-1.5 text-xs text-on-surface/60">
+                        <div className="flex items-start gap-1.5 text-xs text-muted-foreground">
                           <MapPin className="w-3.5 h-3.5 flex-shrink-0 mt-0.5" strokeWidth={1.5} />
                           <span className="line-clamp-1">{item.alamat}</span>
                         </div>

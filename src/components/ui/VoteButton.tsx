@@ -78,6 +78,8 @@ export default function VoteButton({
       <button
         onClick={handleClick}
         disabled={!isAuthenticated || isLoading}
+        aria-pressed={voted}
+        aria-label={`Dukung laporan ini, ${voteCount} dukungan`}
         title={
           !isAuthenticated
             ? 'Login untuk vote'
@@ -103,12 +105,17 @@ export default function VoteButton({
           strokeWidth={voted ? 2.5 : 1.5}
           fill={voted ? 'currentColor' : 'none'}
         />
-        <span>{voteCount}</span>
+        <span
+          key={voteCount}
+          className={`tabular-nums ${voteCount !== initialVoteCount ? 'vote-roll' : ''}`}
+        >
+          {voteCount}
+        </span>
       </button>
 
       {/* Error toast */}
       {showError && error && (
-        <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-3 py-1.5 bg-[#2a3439] text-white text-[10px] font-medium rounded-lg whitespace-nowrap shadow-lg z-50 animate-fade-in">
+        <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-3 py-1.5 bg-[#2a3439] text-white text-[11px] font-medium rounded-lg whitespace-nowrap shadow-lg z-50 animate-fade-in">
           {error}
           <div className="absolute top-full left-1/2 -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-[#2a3439]" />
         </div>

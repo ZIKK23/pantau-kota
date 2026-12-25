@@ -32,20 +32,20 @@ export default function LandingHeader() {
         </Link>
 
         <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-muted-foreground">
-          <HeaderLink href="#fitur">Keunggulan</HeaderLink>
-          <HeaderLink href="#cara-penggunaan">Cara Penggunaan</HeaderLink>
+          <HeaderLink href="#cara-kerja">Cara Kerja</HeaderLink>
+          <HeaderLink href="#fitur">Fitur</HeaderLink>
         </nav>
 
         <div className="flex items-center gap-4">
           <Link
             href="/login"
-            className="text-xs font-medium text-foreground hover:text-primary transition-all duration-300 hover:-translate-y-0.5"
+            className="py-2 text-sm font-medium text-foreground hover:text-primary transition-all duration-300 hover:-translate-y-0.5"
           >
             Masuk
           </Link>
           <Link
             href="/register"
-            className="hidden sm:inline-flex bg-primary text-white text-xs font-medium px-4 py-2 rounded-xl hover:bg-primary-dim transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:scale-105"
+            className="hidden sm:inline-flex bg-primary text-white text-sm font-medium px-4 py-2 rounded-xl hover:bg-primary-dim transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:scale-105"
           >
             Daftar
           </Link>

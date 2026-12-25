@@ -11,8 +11,11 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import { DynamicIcon } from '@/components/ui/DynamicIcon';
+import StatusBadge from '@/components/ui/Badge';
+import VoteButton from '@/components/ui/VoteButton';
+import { getCloudinaryImageUrl } from '@/lib/cloudinary';
 import { STATUS_CONFIG } from '@/types/laporan';
-import type { LaporanSaya } from '@/types/laporan';
+import type { LaporanSaya, LaporanStatus } from '@/types/laporan';
 
 const LIMIT = 3;
 
@@ -55,7 +58,7 @@ function LaporanCard({ item }: { item: LaporanSaya }) {
           </p>
           {/* Status Badge */}
           <span
-            className={`flex-shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide ${cfg.bgClass}`}
+            className={`flex-shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wide ${cfg.bgClass}`}
           >
             <span className={`w-1.5 h-1.5 rounded-full ${cfg.dotClass}`} />
             {cfg.label}
@@ -67,14 +70,14 @@ function LaporanCard({ item }: { item: LaporanSaya }) {
           {item.kategori.nama}
         </p>
         {item.alamat && (
-          <p className="text-xs text-[#8a969c] mt-1 flex items-center gap-1 line-clamp-1">
+          <p className="text-xs text-muted-foreground mt-1 flex items-center gap-1 line-clamp-1">
             <MapPin className="w-3 h-3 flex-shrink-0" strokeWidth={1.5} />
             {item.alamat}
           </p>
         )}
 
         {/* Metadata bawah */}
-        <div className="flex items-center gap-3 mt-2 text-xs text-[#8a969c]">
+        <div className="flex items-center gap-3 mt-2 text-xs text-muted-foreground">
           <span className="flex items-center gap-1">
             <ThumbsUp className="w-3 h-3" strokeWidth={1.5} />
             {item.voteCount}
@@ -90,13 +93,68 @@ function LaporanCard({ item }: { item: LaporanSaya }) {
   );
 }
 
+interface LaporanWarga {
+  id: string;
+  judul: string;
+  alamat: string | null;
+  status: LaporanStatus;
+  voteCount: number;
+  foto: string[];
+  kategori: { nama: string; icon: string | null };
+  hasVoted: boolean;
+}
+
+// ─── Kartu laporan warga lain ──────────────────────────────────────────────
+function LaporanWargaCard({ item }: { item: LaporanWarga }) {
+  return (
+    <article className="flex flex-col bg-surface-container-lowest rounded-2xl shadow-ambient overflow-hidden">
+      <Link href={`/laporan/${item.id}`} className="group flex-1">
+        <div className="relative aspect-[16/10] bg-surface-container-high overflow-hidden">
+          {item.foto[0] ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={getCloudinaryImageUrl(item.foto[0], { width: 640, height: 400, crop: 'fill', gravity: 'auto' })}
+              alt=""
+              loading="lazy"
+              className="w-full h-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.03]"
+            />
+          ) : (
+            <div className="w-full h-full flex items-center justify-center text-muted-foreground">
+              <DynamicIcon iconName={item.kategori.icon} className="w-8 h-8" strokeWidth={1.5} />
+            </div>
+          )}
+          <span className="absolute top-3 left-3">
+            <StatusBadge status={item.status} />
+          </span>
+        </div>
+        <div className="p-4 pb-0">
+          <h3 className="text-base font-semibold text-on-surface leading-snug line-clamp-2 group-hover:text-primary transition-colors">
+            {item.judul}
+          </h3>
+          {item.alamat && (
+            <p className="mt-1.5 flex items-center gap-1 text-xs text-muted-foreground">
+              <MapPin className="w-3.5 h-3.5 shrink-0" strokeWidth={1.5} />
+              <span className="truncate">{item.alamat}</span>
+            </p>
+          )}
+        </div>
+      </Link>
+      <div className="flex items-center justify-between gap-3 p-4">
+        <span className="text-xs text-muted-foreground truncate">{item.kategori.nama}</span>
+        <VoteButton laporanId={item.id} initialVoteCount={item.voteCount} initialVoted={item.hasVoted} />
+      </div>
+    </article>
+  );
+}
+
 // ─── Komponen utama (Client) ────────────────────────────────────────────────
 interface DashboardClientProps {
   laporan: LaporanSaya[];
+  laporanWarga: LaporanWarga[];
   userName: string;
 }
 
-export default function DashboardClient({ laporan, userName }: DashboardClientProps) {
+export default function DashboardClient({ laporan, laporanWarga, userName }: DashboardClientProps) {
   // Hitung statistik dari seluruh data
   const stats = useMemo(() => ({
     total: laporan.length,
@@ -113,16 +171,22 @@ export default function DashboardClient({ laporan, userName }: DashboardClientPr
     <div className="min-h-screen bg-surface overflow-x-hidden pb-20 sm:pb-8 pt-24">
       {/* ── Hero Strip ──────────────────────────────────────────────────── */}
       <div className="bg-surface-container-low border-b border-[rgba(169,180,185,0.12)]">
-        <div className="max-w-6xl mx-auto px-6 py-10">
-          <p className="text-xs font-bold uppercase tracking-widest text-[#677177] mb-1">
-            Dashboard Saya
-          </p>
-          <h1 className="text-3xl font-display font-semibold text-on-surface tracking-tight">
-            Halo, {userName.split(' ')[0]}!
-          </h1>
-          <p className="text-sm text-[#677177] mt-1.5">
-            Pantau semua laporan yang telah Anda ajukan di sini.
-          </p>
+        <div className="max-w-6xl mx-auto px-6 py-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
+          <div>
+            <h1 className="text-3xl font-display font-semibold text-on-surface tracking-tight">
+              Halo, {userName.split(' ')[0]}!
+            </h1>
+            <p className="text-sm text-[#677177] mt-1.5">
+              Pantau laporan Anda dan dukung laporan warga lain.
+            </p>
+          </div>
+          <Link
+            href="/laporan/buat"
+            className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-3 bg-primary hover:bg-primary-dim text-white text-sm font-semibold rounded-xl transition-colors shrink-0"
+          >
+            <Plus className="w-4 h-4" strokeWidth={2} />
+            Laporkan Masalah
+          </Link>
         </div>
       </div>
 
@@ -224,17 +288,27 @@ export default function DashboardClient({ laporan, userName }: DashboardClientPr
           </div>
         </div>
 
-        {/* ── CTA: Laporkan Masalah Baru ────────────────────────────────── */}
-        {laporan.length > 0 && (
-          <div className="pb-6">
-            <Link
-              href="/laporan/buat"
-              className="flex items-center justify-center gap-2 w-full py-3 bg-primary hover:bg-primary-dim text-white text-sm font-semibold rounded-xl transition-colors shadow-ambient"
-            >
-              <Plus className="w-4 h-4" strokeWidth={2} />
-              Laporkan Masalah Baru
-            </Link>
-          </div>
+        {/* ── Laporan warga lain ────────────────────────────────────────── */}
+        {laporanWarga.length > 0 && (
+          <section>
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="font-display font-semibold text-on-surface text-base">
+                Butuh Dukungan Anda
+              </h2>
+              <Link
+                href="/peta"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:text-primary-dim transition-colors"
+              >
+                Lihat di Peta
+                <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.5} />
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {laporanWarga.map((item) => (
+                <LaporanWargaCard key={item.id} item={item} />
+              ))}
+            </div>
+          </section>
         )}
       </div>
     </div>

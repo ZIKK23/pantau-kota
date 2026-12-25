@@ -51,7 +51,7 @@ export default function DeleteLaporanButton({
       {/* Tombol Hapus */}
       <button
         onClick={() => setShowConfirm(true)}
-        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold text-error bg-error/8 hover:bg-error/15 transition-colors"
+        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold text-error bg-error/10 hover:bg-error/15 transition-colors"
         aria-label="Hapus laporan"
       >
         <Trash2 className="w-4 h-4" strokeWidth={1.5} />
@@ -87,7 +87,7 @@ export default function DeleteLaporanButton({
               </p>
 
               {error && (
-                <p className="text-xs text-error bg-error/8 px-3 py-2 rounded-lg" role="alert">
+                <p className="text-xs text-error bg-error/10 px-3 py-2 rounded-lg" role="alert">
                   {error}
                 </p>
               )}

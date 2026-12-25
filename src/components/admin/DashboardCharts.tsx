@@ -42,13 +42,13 @@ const TOOLTIP_STYLE = {
   borderRadius: '12px',
   boxShadow: '0 8px 30px rgba(42, 52, 57, 0.12)',
   padding: '10px 14px',
-  fontFamily: 'Inter, sans-serif',
+  fontFamily: 'var(--font-jakarta), sans-serif',
   fontSize: '12px',
   color: '#2A3439',
 };
 
 const LABEL_STYLE = {
-  fontFamily: 'Inter, sans-serif',
+  fontFamily: 'var(--font-jakarta), sans-serif',
   fontSize: 11,
   fill: '#677177',
   fontWeight: 600,
@@ -110,7 +110,7 @@ export default function DashboardCharts({
                   <p className="text-3xl font-display font-bold text-on-surface">
                     {totalLaporan}
                   </p>
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-[#677177] mt-0.5">
+                  <p className="text-[11px] font-bold uppercase tracking-widest text-[#677177] mt-0.5">
                     Total
                   </p>
                 </div>

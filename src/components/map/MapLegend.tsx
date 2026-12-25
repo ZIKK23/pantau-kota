@@ -43,7 +43,7 @@ export default function MapLegend({ className = '' }: MapLegendProps) {
     <div
       className={`bg-surface-container-lowest rounded-2xl shadow-[0_8px_30px_rgba(42,52,57,0.12)] p-4 ${className}`}
     >
-      <h3 className="text-xs font-bold uppercase tracking-widest text-on-surface/60 mb-3">
+      <h3 className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-3">
         Status Laporan
       </h3>
       <div className="space-y-2.5">
@@ -72,7 +72,7 @@ export default function MapLegend({ className = '' }: MapLegendProps) {
               <div className="text-sm font-semibold text-on-surface leading-tight">
                 {item.label}
               </div>
-              <div className="text-xs text-on-surface/60 leading-tight mt-0.5">
+              <div className="text-xs text-muted-foreground leading-tight mt-0.5">
                 {item.description}
               </div>
             </div>

@@ -43,7 +43,7 @@ const nextConfig = {
           {
             // Informasikan browser bahwa ini bukan tracker
             key: "Permissions-Policy",
-            value: "camera=(), microphone=(), geolocation=(self)",
+            value: "camera=(self), microphone=(), geolocation=(self)",
           },
           {
             // Cegah situs lain meng-embed halaman ini via iframe (clickjacking)
