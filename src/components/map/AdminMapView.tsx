@@ -349,8 +349,8 @@ export default function AdminMapView({ laporan, selectedId, onMarkerClick, onSta
   return (
     <>
       <MapContainer
-        center={MAP_DEFAULT_CENTER}
-        zoom={MAP_DEFAULT_ZOOM}
+        center={laporan.length === 1 ? [laporan[0].latitude, laporan[0].longitude] : MAP_DEFAULT_CENTER}
+        zoom={laporan.length === 1 ? 16 : MAP_DEFAULT_ZOOM}
         className="h-full w-full z-0"
         scrollWheelZoom
       >

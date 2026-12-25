@@ -230,8 +230,8 @@ interface MapViewProps {
 export default function MapView({ laporan, selectedId, onMarkerClick }: MapViewProps) {
   return (
     <MapContainer
-      center={MAP_DEFAULT_CENTER}
-      zoom={MAP_DEFAULT_ZOOM}
+      center={laporan.length === 1 ? [laporan[0].latitude, laporan[0].longitude] : MAP_DEFAULT_CENTER}
+      zoom={laporan.length === 1 ? 16 : MAP_DEFAULT_ZOOM}
       className="h-full w-full z-0"
       scrollWheelZoom
       zoomControl={false}
