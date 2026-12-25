@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { isEmailDemo } from '@/lib/demo';
 import { prisma } from '@/lib/prisma';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { z } from 'zod';
@@ -39,7 +40,7 @@ export async function POST(req: NextRequest) {
     const email = result.data.email.toLowerCase();
 
     const existing = await prisma.user.findUnique({ where: { email } });
-    if (existing) {
+    if (existing || isEmailDemo(email)) {
       return NextResponse.json(
         { error: 'Email sudah terdaftar, silakan masuk' },
         { status: 409 }

@@ -1,8 +1,9 @@
 import 'dotenv/config';
-import { PrismaClient, Role, Status } from '@prisma/client';
+import { PrismaClient, Role } from '@prisma/client';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { Pool } from 'pg';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
+import { buatDataContoh, buatKategori } from './data-contoh';
 
 const databaseUrl = process.env.DIRECT_URL ?? process.env.DATABASE_URL;
 
@@ -134,32 +135,8 @@ async function syncSupabaseAuthUsers() {
 async function main() {
   console.log('Memulai seeding database PantauKota...');
 
-  const kategoriData = [
-    { nama: 'Jalan Rusak', icon: 'AlertTriangle', warna: '#e67e22' },
-    { nama: 'Sampah Menumpuk', icon: 'Trash2', warna: '#e74c3c' },
-    { nama: 'Lampu Jalan Mati', icon: 'Lightbulb', warna: '#f39c12' },
-    { nama: 'Saluran Air Tersumbat', icon: 'Droplets', warna: '#3498db' },
-    { nama: 'Fasilitas Umum Rusak', icon: 'Building2', warna: '#9b59b6' },
-    { nama: 'Pohon Tumbang', icon: 'TreePine', warna: '#27ae60' },
-  ];
-
-  const kategoriList = await Promise.all(
-    kategoriData.map((kategori) =>
-      prisma.kategori.upsert({
-        where: { nama: kategori.nama },
-        update: {
-          icon: kategori.icon,
-          warna: kategori.warna,
-          isActive: true,
-        },
-        create: {
-          ...kategori,
-          isActive: true,
-        },
-      })
-    )
-  );
-  console.log(`${kategoriList.length} kategori siap digunakan`);
+  await buatKategori(prisma);
+  console.log('Kategori siap digunakan');
 
   const authSynced = await syncSupabaseAuthUsers();
 
@@ -231,226 +208,8 @@ async function main() {
 
   await resetDummyData();
 
-  const now = new Date();
-  const hariLalu = (n: number) => new Date(now.getTime() - n * 24 * 60 * 60 * 1000);
-  const selesaiAt = new Date(now.getTime() - 2 * 60 * 60 * 1000);
-
-  const laporanData = [
-    {
-      createdAt: hariLalu(21),
-      judul: 'Jalan berlubang besar di depan Pasar Kosambi',
-      deskripsi:
-        'Terdapat lubang besar di tengah jalan yang sangat berbahaya bagi pengendara, terutama saat malam hari. Sudah beberapa motor yang hampir jatuh dan satu kejadian jatuh ringan.',
-      kategoriId: kategoriList[0].id,
-      userId: warga1.id,
-      latitude: -6.9218,
-      longitude: 107.6166,
-      alamat: 'Jl. Dewi Sartika, Pasar Kosambi, Kota Bandung',
-      status: Status.MENUNGGU,
-      voteCount: 0,
-      prioritas: true,
-      foto: [
-        'https://images.unsplash.com/photo-1793626601469-fb9a21017d36?w=800',
-        'https://images.unsplash.com/photo-1742036953114-86479b041e81?w=800',
-      ],
-    },
-    {
-      createdAt: hariLalu(8),
-      judul: 'Tumpukan sampah seminggu tidak diangkut di Braga',
-      deskripsi:
-        'Sampah menumpuk di TPS sepanjang 10 meter di kawasan wisata Braga. Bau sangat menyengat dan mulai mengganggu wisatawan dan warga sekitar.',
-      kategoriId: kategoriList[1].id,
-      userId: warga2.id,
-      latitude: -6.9147,
-      longitude: 107.6082,
-      alamat: 'Jl. Braga No. 45, Kota Bandung',
-      status: Status.DIPROSES,
-      voteCount: 0,
-      foto: [
-        'https://images.unsplash.com/photo-1796408883024-2c4f81f81221?w=800',
-        'https://images.unsplash.com/photo-1762187547870-83fbeef1afcf?w=800',
-      ],
-    },
-    {
-      createdAt: hariLalu(12),
-      judul: 'Selokan tersumbat menyebabkan banjir di Cihampelas',
-      deskripsi:
-        'Saluran air di depan pusat perbelanjaan Cihampelas Walk tersumbat sampah dan tanah. Setiap hujan deras air meluap ke jalan dan mengganggu lalu lintas.',
-      kategoriId: kategoriList[3].id,
-      userId: warga1.id,
-      latitude: -6.9002,
-      longitude: 107.5977,
-      alamat: 'Jl. Cihampelas No. 160, Kota Bandung',
-      status: Status.MENUNGGU,
-      voteCount: 0,
-      foto: ['https://images.unsplash.com/photo-1789018944652-ff9d5583e173?w=800'],
-    },
-    {
-      createdAt: hariLalu(16),
-      judul: 'Bangku taman roboh di Taman Balai Kota',
-      deskripsi:
-        'Bangku taman di Taman Balai Kota Bandung sudah lapuk dan roboh. Berbahaya terutama untuk anak-anak dan lansia yang sering beristirahat di sini.',
-      kategoriId: kategoriList[4].id,
-      userId: warga2.id,
-      latitude: -6.9175,
-      longitude: 107.6191,
-      alamat: 'Taman Balai Kota, Jl. Merdeka, Kota Bandung',
-      status: Status.SELESAI,
-      voteCount: 0,
-      selesaiAt,
-      catatanAdmin: 'Perbaikan bangku taman telah selesai dilakukan oleh petugas.',
-      fotoPenyelesaian: 'https://images.unsplash.com/photo-1690253525298-d35a3afb0f40?w=800',
-      foto: ['https://images.unsplash.com/photo-1670219286484-179d3dd3d047?w=800'],
-    },
-    {
-      createdAt: hariLalu(3),
-      judul: 'Aspal jalan mengelupas di Jl. Soekarno-Hatta pasca hujan',
-      deskripsi:
-        'Lapisan aspal di Jl. Soekarno-Hatta mengelupas parah setelah hujan deras. Terdapat retakan besar sepanjang sekitar 30 meter yang berbahaya bagi pengendara sepeda motor.',
-      kategoriId: kategoriList[0].id,
-      userId: warga1.id,
-      latitude: -6.9482,
-      longitude: 107.6531,
-      alamat: 'Jl. Soekarno-Hatta, Kota Bandung',
-      status: Status.MENUNGGU,
-      voteCount: 0,
-      foto: ['https://images.unsplash.com/photo-1741996950906-5faf36413669?w=800'],
-    },
-    {
-      createdAt: hariLalu(1),
-      judul: 'Tempat sampah di depan Alun-alun Bandung rusak',
-      deskripsi:
-        'Tempat sampah di depan Alun-alun Bandung sudah patah tutupnya. Sampah bertebaran kena angin dan mengganggu wisatawan serta warga yang melintas di Jl. Asia Afrika.',
-      kategoriId: kategoriList[1].id,
-      userId: warga2.id,
-      latitude: -6.9214,
-      longitude: 107.6096,
-      alamat: 'Jl. Asia Afrika, depan Alun-alun, Kota Bandung',
-      status: Status.MENUNGGU,
-      voteCount: 0,
-      foto: ['https://images.unsplash.com/photo-1763401929411-3c748203751a?w=800'],
-    },
-    {
-      createdAt: hariLalu(5),
-      judul: 'Lampu jalan mati di Jl. Dipatiukur',
-      deskripsi:
-        'Lampu jalan di dekat kampus sudah mati beberapa malam. Trotoar menjadi gelap dan rawan bagi mahasiswa yang pulang malam.',
-      kategoriId: kategoriList[2].id,
-      userId: warga3.id,
-      latitude: -6.8926,
-      longitude: 107.6169,
-      alamat: 'Jl. Dipatiukur, Kota Bandung',
-      status: Status.DIPROSES,
-      voteCount: 0,
-      foto: ['https://images.unsplash.com/photo-1782821826858-9cf8296f3ca2?w=800'],
-    },
-    {
-      createdAt: hariLalu(2),
-      judul: 'Pohon tumbang menutup trotoar di Jl. Ir. H. Juanda',
-      deskripsi:
-        'Pohon besar tumbang setelah hujan angin dan menutup trotoar. Pejalan kaki terpaksa turun ke badan jalan yang ramai kendaraan.',
-      kategoriId: kategoriList[5].id,
-      userId: warga3.id,
-      latitude: -6.8853,
-      longitude: 107.6137,
-      alamat: 'Jl. Ir. H. Juanda (Dago), Kota Bandung',
-      status: Status.MENUNGGU,
-      voteCount: 0,
-      foto: ['https://images.unsplash.com/photo-1767416129512-2012f3156f5b?w=800'],
-    },
-    {
-      createdAt: hariLalu(5),
-      judul: 'Trotoar rusak dan berlubang di Jl. Riau',
-      deskripsi:
-        'Ubin trotoar terangkat dan banyak yang hilang. Jalur pemandu tunanetra terputus sehingga menyulitkan penyandang disabilitas.',
-      kategoriId: kategoriList[4].id,
-      userId: warga3.id,
-      latitude: -6.9075,
-      longitude: 107.6189,
-      alamat: 'Jl. L. L. R.E. Martadinata (Riau), Kota Bandung',
-      status: Status.MENUNGGU,
-      voteCount: 0,
-      foto: ['https://images.unsplash.com/photo-1779179015285-120aaa822b1b?w=800'],
-    },
-  ];
-
-  const laporanList = await Promise.all(
-    laporanData.map((laporan) => prisma.laporan.create({ data: laporan }))
-  );
-  console.log(`${laporanList.length} laporan dummy dibuat`);
-
-  const voteData = [
-    { userId: warga2.id, laporanId: laporanList[0].id },
-    { userId: warga3.id, laporanId: laporanList[0].id },
-    { userId: admin.id, laporanId: laporanList[0].id },
-    { userId: warga1.id, laporanId: laporanList[1].id },
-    { userId: warga3.id, laporanId: laporanList[1].id },
-    { userId: warga2.id, laporanId: laporanList[2].id },
-    { userId: warga1.id, laporanId: laporanList[3].id },
-    { userId: warga3.id, laporanId: laporanList[4].id },
-    { userId: warga1.id, laporanId: laporanList[6].id },
-    { userId: warga2.id, laporanId: laporanList[6].id },
-    { userId: warga1.id, laporanId: laporanList[7].id },
-    { userId: warga1.id, laporanId: laporanList[8].id },
-    { userId: warga2.id, laporanId: laporanList[8].id },
-    { userId: admin.id, laporanId: laporanList[8].id },
-  ];
-
-  await prisma.vote.createMany({ data: voteData, skipDuplicates: true });
-
-  const voteCounts = await prisma.vote.groupBy({
-    by: ['laporanId'],
-    _count: { laporanId: true },
-  });
-
-  await Promise.all(
-    voteCounts.map((item) =>
-      prisma.laporan.update({
-        where: { id: item.laporanId },
-        data: { voteCount: item._count.laporanId },
-      })
-    )
-  );
-  console.log(`${voteData.length} vote dummy dibuat`);
-
-  await prisma.komentar.createMany({
-    data: [
-      {
-        userId: warga2.id,
-        laporanId: laporanList[0].id,
-        isi: 'Saya juga sering lewat sini, lubangnya memang berbahaya.',
-      },
-      {
-        userId: admin.id,
-        laporanId: laporanList[1].id,
-        isi: 'Laporan sudah diteruskan ke petugas lapangan.',
-      },
-      {
-        userId: warga1.id,
-        laporanId: laporanList[3].id,
-        isi: 'Terima kasih, fasilitas sudah bisa digunakan kembali.',
-      },
-    ],
-  });
-  console.log('3 komentar dummy dibuat');
-
-  await prisma.notifikasi.createMany({
-    data: [
-      {
-        userId: warga2.id,
-        judul: 'Status laporan diperbarui',
-        pesan: 'Laporan "Tumpukan sampah seminggu tidak diangkut di Braga" kini berstatus: Diproses.',
-        laporanId: laporanList[1].id,
-      },
-      {
-        userId: warga2.id,
-        judul: 'Laporan selesai',
-        pesan: 'Laporan "Bangku taman roboh di Taman Balai Kota" telah diselesaikan.',
-        laporanId: laporanList[3].id,
-      },
-    ],
-  });
-  console.log('2 notifikasi dummy dibuat');
+  await buatDataContoh(prisma, { admin: admin.id, warga: [warga1.id, warga2.id, warga3.id] });
+  console.log('Data contoh dibuat');
 
   console.log('');
   console.log('Seeding selesai.');

@@ -19,6 +19,11 @@ interface Notifikasi {
 // Lonceng dan halaman notifikasi memakai hook ini bersamaan
 const EVENT_BERUBAH = 'notifikasi-berubah';
 
+// Mode demo dijawab 403: perubahannya cukup terlihat di layar pengunjung itu
+function muatUlangSemua(res: Response) {
+  if (res.status !== 403) window.dispatchEvent(new Event(EVENT_BERUBAH));
+}
+
 export function useNotifications() {
   const router = useRouter();
   const { data: session } = useSession();
@@ -93,21 +98,21 @@ export function useNotifications() {
   }, [session?.user?.id, fetchNotifikasi, router]);
 
   const tandaiBacaSemua = useCallback(async () => {
-    await fetch('/api/notifikasi', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({}) });
+    const res = await fetch('/api/notifikasi', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({}) });
     setNotifikasi((prev) => prev.map((n) => ({ ...n, dibaca: true })));
-    window.dispatchEvent(new Event(EVENT_BERUBAH));
+    muatUlangSemua(res);
   }, []);
 
   const tandaiBaca = useCallback(async (id: string) => {
-    await fetch('/api/notifikasi', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) });
+    const res = await fetch('/api/notifikasi', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) });
     setNotifikasi((prev) => prev.map((n) => (n.id === id ? { ...n, dibaca: true } : n)));
-    window.dispatchEvent(new Event(EVENT_BERUBAH));
+    muatUlangSemua(res);
   }, []);
 
   const hapusNotifikasi = useCallback(async (id: string) => {
-    await fetch(`/api/notifikasi?id=${id}`, { method: 'DELETE' });
+    const res = await fetch(`/api/notifikasi?id=${id}`, { method: 'DELETE' });
     setNotifikasi((prev) => prev.filter((n) => n.id !== id));
-    window.dispatchEvent(new Event(EVENT_BERUBAH));
+    muatUlangSemua(res);
   }, []);
 
   return { notifikasi, unreadCount, loading, tandaiBaca, tandaiBacaSemua, hapusNotifikasi };

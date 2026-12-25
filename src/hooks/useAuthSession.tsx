@@ -1,6 +1,7 @@
 'use client';
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { akhiriDemo } from '@/lib/demo';
 import { createSupabaseBrowserClient } from '@/lib/supabase/browser';
 
 type AppUser = {
@@ -71,6 +72,7 @@ export function useSession() {
 }
 
 export async function signOut({ callbackUrl = '/login' }: { callbackUrl?: string } = {}) {
+  akhiriDemo();
   const supabase = createSupabaseBrowserClient();
   await supabase.auth.signOut();
   window.location.href = callbackUrl;

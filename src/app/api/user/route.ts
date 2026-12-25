@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getCurrentSession } from '@/lib/auth';
+import { isEmailDemo } from '@/lib/demo';
 import { prisma } from "@/lib/prisma";
 
 export const dynamic = 'force-dynamic';
@@ -16,6 +17,8 @@ export async function GET() {
 
   try {
     const users = await prisma.user.findMany({
+      // Demo terbuka untuk siapa saja, jadi nama dan email pengguna asli tidak ikut
+      where: isEmailDemo(session.user.email) ? { email: { endsWith: '@demo.invalid' } } : {},
       select: {
         id: true,
         name: true,

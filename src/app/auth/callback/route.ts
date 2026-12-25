@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { DEMO_COOKIE } from '@/lib/demo';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 
 export const dynamic = 'force-dynamic';
@@ -27,5 +28,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.redirect(new URL('/login?error=confirmation-failed', url.origin));
   }
 
-  return NextResponse.redirect(new URL(next, url.origin));
+  const response = NextResponse.redirect(new URL(next, url.origin));
+  response.cookies.delete(DEMO_COOKIE);
+  return response;
 }

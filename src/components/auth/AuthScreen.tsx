@@ -1,10 +1,11 @@
 "use client";
 
 import React, { useState } from 'react';
-import { Eye, EyeOff, ArrowLeft, ArrowRight, Loader2, AlertCircle } from 'lucide-react';
+import { Eye, EyeOff, ArrowLeft, ArrowRight, Loader2, AlertCircle, ShieldCheck, User } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import HeroCity from '@/components/landing/HeroCity';
+import { akhiriDemo, mulaiDemo } from '@/lib/demo';
 import { createSupabaseBrowserClient } from '@/lib/supabase/browser';
 
 interface AuthScreenProps {
@@ -54,6 +55,7 @@ export default function AuthScreen({ defaultIsLogin = true, initialError = '', i
       return;
     }
 
+    akhiriDemo();
     const sessionRes = await fetch('/api/auth/session');
     const session = await sessionRes.json();
 
@@ -112,6 +114,7 @@ export default function AuthScreen({ defaultIsLogin = true, initialError = '', i
       return;
     }
 
+    akhiriDemo();
     router.push('/beranda');
   };
 
@@ -293,6 +296,28 @@ export default function AuthScreen({ defaultIsLogin = true, initialError = '', i
               </button>
             </div>
           </form>
+
+          {isLogin && (
+            <div className="mt-6 [@media(max-height:480px)]:mt-2 [@media(max-height:480px)]:flex [@media(max-height:480px)]:items-center [@media(max-height:480px)]:gap-4">
+              <p className="flex items-center gap-3 shrink-0 text-sm text-[#677177] before:h-px before:flex-1 before:bg-outline-variant/40 after:h-px after:flex-1 after:bg-outline-variant/40">
+                Coba tanpa daftar
+              </p>
+              <div className="mt-3 [@media(max-height:480px)]:mt-0 flex-1 grid grid-cols-2 gap-3">
+                {([['warga', 'Warga', User], ['admin', 'Admin', ShieldCheck]] as const).map(([peran, label, Icon]) => (
+                  <button
+                    key={peran}
+                    type="button"
+                    aria-label={`Coba sebagai ${label}`}
+                    onClick={() => mulaiDemo(peran)}
+                    className="flex h-12 [@media(max-height:480px)]:h-10 items-center justify-center gap-2 rounded-xl bg-primary/10 font-semibold text-primary transition-colors hover:bg-primary/15"
+                  >
+                    <Icon className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </div>

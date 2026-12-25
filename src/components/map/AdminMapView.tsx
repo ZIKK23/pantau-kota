@@ -71,6 +71,7 @@ function QuickStatusButtons({
   onCompletionModalOpen: (id: string, judul: string) => void;
 }) {
   const [loading, setLoading] = useState<string | null>(null);
+  const [gagal, setGagal] = useState('');
 
   const updateStatus = async (newStatus: LaporanAdminMapItem['status']) => {
     if (newStatus === currentStatus) return;
@@ -82,13 +83,21 @@ function QuickStatusButtons({
     }
 
     setLoading(newStatus);
+    setGagal('');
     try {
       const res = await fetch(`/api/laporan/${id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status: newStatus }),
       });
-      if (res.ok) onStatusUpdate(id, newStatus);
+      if (res.ok) {
+        onStatusUpdate(id, newStatus);
+      } else {
+        const data = await res.json().catch(() => null);
+        setGagal(data?.error ?? 'Gagal mengubah status.');
+      }
+    } catch {
+      setGagal('Gagal mengubah status.');
     } finally {
       setLoading(null);
     }
@@ -117,6 +126,7 @@ function QuickStatusButtons({
           </button>
         );
       })}
+      {gagal && <p role="alert" className="col-span-3 !my-1 text-center text-xs font-medium text-error">{gagal}</p>}
     </div>
   );
 }

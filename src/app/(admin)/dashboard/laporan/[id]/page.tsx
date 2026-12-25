@@ -29,7 +29,7 @@ export default async function AdminDetailLaporanPage({ params }: Props) {
     where: { id },
     include: {
       kategori: true,
-      user: { select: { id: true, name: true, email: true } },
+      user: { select: { id: true, name: true } },
       _count: { select: { komentar: true } },
     },
   });

@@ -55,7 +55,7 @@ export default function KelolaUserPage() {
       );
     } catch (err) {
       console.error("Gagal update user:", err);
-      toastError("Status akun gagal diubah.");
+      toastError(err instanceof Error ? err.message : "Status akun gagal diubah.");
     } finally {
       setUpdating(null);
     }
@@ -69,7 +69,7 @@ export default function KelolaUserPage() {
       setUsers((prev) => prev.filter((u) => u.id !== id));
     } catch (err) {
       console.error("Gagal hapus user:", err);
-      toastError("Pengguna gagal dihapus.");
+      toastError(err instanceof Error ? err.message : "Pengguna gagal dihapus.");
     }
   };
 

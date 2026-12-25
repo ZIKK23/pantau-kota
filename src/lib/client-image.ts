@@ -17,7 +17,10 @@ export async function uploadCompressedImage(file: File) {
   formData.append('file', compressedFile);
 
   const res = await fetch('/api/upload', { method: 'POST', body: formData });
-  if (!res.ok) throw new Error('Gagal mengunggah foto.');
+  if (!res.ok) {
+    const data = await res.json().catch(() => null);
+    throw new Error(data?.error ?? 'Gagal mengunggah foto.');
+  }
 
   const { url } = (await res.json()) as { url?: string };
   if (!url) throw new Error('Response upload tidak valid.');

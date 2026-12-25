@@ -1,6 +1,8 @@
 import { getCurrentSession } from '@/lib/auth';
 import { redirect } from 'next/navigation';
 import AdminLayoutClient from '@/components/layout/AdminLayoutClient';
+import DemoBar from '@/components/layout/DemoBar';
+import { isEmailDemo } from '@/lib/demo';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Admin' };
@@ -20,6 +22,7 @@ export default async function AdminLayout({
       <AdminLayoutClient adminName={session.user.name ?? 'Admin'}>
         {children}
       </AdminLayoutClient>
+      {isEmailDemo(session.user.email) && <DemoBar role={session.user.role} />}
     </div>
   );
 }

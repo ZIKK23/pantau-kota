@@ -57,7 +57,8 @@ export default function KomentarSection({ laporanId }: KomentarSectionProps) {
         setKomentar((prev) => [...prev, newKomentar]);
         setIsi('');
       } else {
-        toastError('Gagal mengirim komentar. Coba lagi.');
+        const data = await res.json().catch(() => null);
+        toastError(data?.error ?? 'Gagal mengirim komentar. Coba lagi.');
       }
     } catch {
       toastError('Terjadi kendala pada sistem.');
@@ -72,6 +73,9 @@ export default function KomentarSection({ laporanId }: KomentarSectionProps) {
       const res = await fetch(`/api/komentar/${id}`, { method: 'DELETE' });
       if (res.ok) {
         setKomentar((prev) => prev.filter((k) => k.id !== id));
+      } else {
+        const data = await res.json().catch(() => null);
+        toastError(data?.error ?? 'Gagal menghapus komentar.');
       }
     } finally {
       setDeletingId(null);

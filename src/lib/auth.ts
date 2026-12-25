@@ -1,3 +1,5 @@
+import { cookies } from 'next/headers';
+import { DEMO_COOKIE, emailDemo, isEmailDemo } from '@/lib/demo';
 import { prisma } from '@/lib/prisma';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 
@@ -23,6 +25,14 @@ function getMetadataName(authUser: { email?: string; user_metadata?: Record<stri
 }
 
 export async function getCurrentUser(): Promise<CurrentUser | null> {
+  const demo = emailDemo((await cookies()).get(DEMO_COOKIE)?.value);
+  if (demo) {
+    return prisma.user.findUnique({
+      where: { email: demo, isActive: true },
+      select: { id: true, name: true, email: true, role: true, isActive: true },
+    });
+  }
+
   const supabase = await createSupabaseServerClient();
   const {
     data: { user: authUser },
@@ -30,6 +40,8 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
 
   if (!authUser?.email) return null;
   const email = authUser.email.toLowerCase();
+  // Akun demo hanya boleh lewat cookie di atas, yang tidak bisa mengubah data
+  if (isEmailDemo(email)) return null;
 
   let user = await prisma.user.findUnique({
     where: { email },

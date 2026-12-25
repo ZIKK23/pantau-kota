@@ -302,3 +302,12 @@
     bottom: 7rem;
   }
 }
+
+/* Mode demo: ruang untuk pil di atas menu bawah ponsel */
+@media (max-width: 639px) {
+  body:has(.demo-bar) main::after {
+    content: "";
+    display: block;
+    height: 2.5rem;
+  }
+}
