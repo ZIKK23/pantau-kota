@@ -35,6 +35,31 @@ The landing page follows one example report from photo to fix as you scroll:
 
 *Screenshots use demo data.*
 
+## How it works
+
+```mermaid
+flowchart TB
+  Browser[Browser: resident or admin] -- every change --> API
+  subgraph Vercel
+    API[Next.js: pages and API routes]
+    Cron[Schedule: four times a day] --> API
+  end
+  API -- Prisma --> DB
+  API -- photo re-encoded with sharp --> Storage
+  subgraph Supabase
+    Auth[Auth]
+    DB[(PostgreSQL)] --> Realtime[Realtime]
+    Storage[Storage]
+  end
+  API -- checks the session --> Auth
+  Realtime -- new notifications --> Browser
+```
+
+- **Only the server writes to the database.** Row-level security leaves the browser read access to reports and its own notifications, which is what Realtime needs.
+- **Photos are re-encoded on the server.** That proves the file is an image and strips its metadata, including the GPS position of the phone.
+- **Demo mode is a cookie, not an account.** Pages accept it for reading, and every route that changes data ignores it. A test keeps the two apart.
+- **The schedule keeps the free database awake.** Supabase pauses a free project after a quiet week, so the same job also moves the demo dates forward.
+
 ## Tech stack
 
 | Layer | Technology |
