@@ -16,8 +16,7 @@ export default async function WargaLayout({
   if (!session) {
     redirect('/login');
   }
-  // Catatan: Admin diizinkan mengakses halaman warga (misal /peta)
-  // Pembatasan admin-only sudah ditangani di middleware & layout (admin)
+  // Admin dialihkan oleh layout (khusus-warga), kecuali di /laporan/[id]
 
   return (
     <div className="min-h-screen bg-surface">

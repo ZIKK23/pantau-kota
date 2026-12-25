@@ -127,6 +127,9 @@ export async function POST(req: NextRequest) {
   if (!session?.user?.id) {
     return NextResponse.json({ error: 'Tidak terautentikasi.' }, { status: 401 });
   }
+  if (session.user.role === 'ADMIN') {
+    return NextResponse.json({ error: 'Admin tidak dapat membuat laporan.' }, { status: 403 });
+  }
 
   try {
     const { judul, deskripsi, kategoriId, foto, latitude, longitude, alamat, forceDuplikat } = await req.json();
