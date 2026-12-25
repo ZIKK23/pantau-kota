@@ -42,7 +42,80 @@
     }
   }
 
+  @keyframes line-rise {
+    from {
+      transform: translateY(105%);
+    }
+  }
+
+  @keyframes pin-ring {
+    from {
+      opacity: 0.6;
+      transform: translate(-50%, 50%) scale(0.2);
+    }
+    to {
+      opacity: 0;
+      transform: translate(-50%, 50%) scale(1.6);
+    }
+  }
+
+  @keyframes report-in {
+    from {
+      opacity: 0;
+      transform: translateX(28px);
+    }
+  }
+
+  @keyframes photo-open {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+  }
+
+  @keyframes city-drive {
+    from {
+      transform: translateX(-280px);
+    }
+    to {
+      transform: translateX(1420px);
+    }
+  }
+
+  .city-car {
+    visibility: hidden;
+  }
+
+  .pin-ring {
+    opacity: 0;
+    transform: translate(-50%, 50%);
+  }
+
   @media (prefers-reduced-motion: no-preference) {
+    .hero-line {
+      animation: line-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    }
+
+    .pin-ring {
+      animation: pin-ring 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    .hero-report {
+      animation: report-in 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero-report-photo {
+      animation: photo-open 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .city-car {
+      visibility: visible;
+      animation: city-drive 30s linear infinite paused;
+    }
+
+    .is-live .city-car {
+      animation-play-state: running;
+    }
+
     .landing-pin {
       animation: pin-drop 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
     }

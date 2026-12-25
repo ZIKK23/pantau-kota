@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import animate from "tailwindcss-animate";
 
 // Tailwind 3 tidak bisa memberi opacity (mis. bg-primary/10) ke var() polos.
 const token = (name: string) =>
@@ -68,6 +69,6 @@ const config: Config = {
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [animate],
 };
 export default config;
