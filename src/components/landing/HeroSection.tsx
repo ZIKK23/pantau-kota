@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import DemoButton from "@/components/landing/DemoButton";
 import HeroCity from "@/components/landing/HeroCity";
 import HeroReports from "@/components/landing/HeroReports";
 
@@ -31,11 +32,12 @@ export default function HeroSection() {
             Laporkan Masalah
             <ArrowRight className="w-4 h-4" strokeWidth={2} />
           </Link>
+          <DemoButton />
           <a
             href="#cara-kerja"
-            className="inline-flex items-center bg-surface-container-lowest hover:bg-surface-container-low text-on-surface font-semibold px-6 py-3.5 rounded-xl transition-colors"
+            className="inline-flex items-center bg-surface-container-lowest hover:bg-surface-container-low text-on-surface font-semibold px-5 sm:px-6 py-3.5 rounded-xl transition-colors"
           >
-            Lihat Cara Kerjanya
+            Cara Kerja
           </a>
         </div>
       </div>
