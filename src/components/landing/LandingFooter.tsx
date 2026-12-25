@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import CityMap, { onMap } from "@/components/landing/CityMap";
+import DemoButton from "@/components/landing/DemoButton";
 import MapPinShape from "@/components/landing/MapPinShape";
 import { STATUS_CONFIG } from "@/types/laporan";
 
@@ -38,15 +39,14 @@ export default function LandingFooter() {
             Ada yang rusak di jalan Anda?
           </h2>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <Link
-              href="/register"
+            <DemoButton
               className="inline-flex items-center gap-2 bg-white text-primary hover:bg-surface-container-low font-semibold px-6 py-3.5 rounded-xl transition-colors"
             >
-              Buat Laporan Pertama
-              <ArrowRight className="w-4 h-4" strokeWidth={2} />
-            </Link>
+              Coba Demo
+              <ArrowRight className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
+            </DemoButton>
             <Link href="/login" className="font-semibold underline underline-offset-4 decoration-white/50 hover:decoration-white">
-              Sudah punya akun? Masuk
+              Masuk
             </Link>
           </div>
         </div>

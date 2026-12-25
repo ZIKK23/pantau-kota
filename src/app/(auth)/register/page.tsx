@@ -1,7 +1,6 @@
-import AuthScreen from "@/components/auth/AuthScreen";
+import { redirect } from 'next/navigation';
 
-export const metadata = { title: 'Daftar' };
-
+// Pendaftaran ditutup: situs ini untuk showcase, pengunjung memakai mode demo.
 export default function RegisterPage() {
-  return <AuthScreen defaultIsLogin={false} />;
+  redirect('/login');
 }

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import DemoButton from "@/components/landing/DemoButton";
 import HeroCity from "@/components/landing/HeroCity";
@@ -25,17 +24,13 @@ export default function HeroSection() {
           sampai perbaikannya selesai.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link
-            href="/register"
-            className="inline-flex items-center gap-2 bg-primary hover:bg-primary-dim text-white font-semibold px-6 py-3.5 rounded-xl transition-colors"
-          >
-            Laporkan Masalah
-            <ArrowRight className="w-4 h-4" strokeWidth={2} />
-          </Link>
-          <DemoButton />
+          <DemoButton className="inline-flex items-center gap-2 bg-primary hover:bg-primary-dim text-white font-semibold px-6 py-3.5 rounded-xl transition-colors">
+            Coba Demo
+            <ArrowRight className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
+          </DemoButton>
           <a
             href="#cara-kerja"
-            className="inline-flex items-center bg-surface-container-lowest hover:bg-surface-container-low text-on-surface font-semibold px-5 sm:px-6 py-3.5 rounded-xl transition-colors"
+            className="inline-flex items-center bg-surface-container-lowest hover:bg-surface-container-low text-on-surface font-semibold px-6 py-3.5 rounded-xl transition-colors"
           >
             Cara Kerja
           </a>

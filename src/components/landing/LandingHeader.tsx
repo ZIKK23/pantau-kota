@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import DemoButton from "@/components/landing/DemoButton";
 
 function HeaderLink({ href, children }: { href: string; children: ReactNode }) {
   return (
@@ -43,12 +44,11 @@ export default function LandingHeader() {
           >
             Masuk
           </Link>
-          <Link
-            href="/register"
+          <DemoButton
             className="hidden sm:inline-flex bg-primary text-white text-sm font-medium px-4 py-2 rounded-xl hover:bg-primary-dim transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:scale-105"
           >
-            Daftar
-          </Link>
+            Coba Demo
+          </DemoButton>
         </div>
       </div>
     </header>

@@ -8,8 +8,8 @@ type LoginPageProps = {
 };
 
 const errorMessages: Record<string, string> = {
-  'invalid-confirmation': 'Link konfirmasi tidak valid. Silakan daftar ulang atau minta link baru dari Supabase.',
-  'confirmation-failed': 'Konfirmasi email gagal atau link sudah kedaluwarsa. Silakan coba masuk atau daftar ulang.',
+  'invalid-confirmation': 'Link konfirmasi tidak valid.',
+  'confirmation-failed': 'Konfirmasi email gagal atau link sudah kedaluwarsa. Silakan coba masuk.',
 };
 
 const noticeMessages: Record<string, string> = {
@@ -22,7 +22,6 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
   const params = await searchParams;
   return (
     <AuthScreen
-      defaultIsLogin={true}
       initialError={params?.error ? errorMessages[params.error] ?? '' : ''}
       initialNotice={params?.notice ? noticeMessages[params.notice] ?? '' : ''}
     />
