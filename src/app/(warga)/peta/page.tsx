@@ -161,7 +161,7 @@ export default function PetaPage() {
   const activeKategoriName = kategoriList.find(k => k.id === selectedKategoriId)?.nama || 'Kategori';
 
   return (
-    <div className="flex flex-col h-screen relative overflow-hidden bg-surface">
+    <div className="map-full flex flex-col h-[100dvh] relative overflow-hidden bg-surface">
       <div className="flex-1 relative">
         
         {/* ── Google Maps Style Overlay ────────────────────────────────────── */}
@@ -312,7 +312,7 @@ export default function PetaPage() {
         />
 
         {/* Legenda Status */}
-        <div className="absolute bottom-6 right-4 z-[990] bg-surface-container-lowest border border-[rgba(169,180,185,0.2)] rounded-xl p-3 shadow-ambient space-y-1.5 pointer-events-auto hidden sm:block">
+        <div className="absolute bottom-20 right-4 z-[990] bg-surface-container-lowest border border-[rgba(169,180,185,0.2)] rounded-xl p-3 shadow-ambient space-y-1.5 pointer-events-auto hidden sm:block">
           <p className="text-[11px] font-bold uppercase tracking-widest text-[#677177] mb-2">
             Status
           </p>

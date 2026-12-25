@@ -7,7 +7,6 @@ import StatusBadge from '@/components/ui/Badge';
 import KomentarSection from '@/components/komentar/KomentarSection';
 import StatusTimeline from '@/components/laporan/StatusTimeline';
 import PrioritasScore from '@/components/laporan/PrioritasScore';
-import { CLOUDINARY_DETAIL_IMAGE_OPTIONS, getCloudinaryImageUrl } from '@/lib/cloudinary';
 import Link from 'next/link';
 import AdminStatusUpdater from './AdminStatusUpdater';
 import AdminMapView from '@/components/map/AdminMapViewClient';
@@ -137,7 +136,7 @@ export default async function AdminDetailLaporanPage({ params }: Props) {
                 laporan.foto.length === 1 ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
-                    src={getCloudinaryImageUrl(laporan.foto[0], CLOUDINARY_DETAIL_IMAGE_OPTIONS)}
+                    src={laporan.foto[0]}
                     alt={`Foto ${laporan.judul}`}
                     className="w-full h-full object-cover"
                   />
@@ -148,7 +147,7 @@ export default async function AdminDetailLaporanPage({ params }: Props) {
                       <div key={i} className="relative shrink-0 w-full h-full snap-center">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
-                          src={getCloudinaryImageUrl(url, CLOUDINARY_DETAIL_IMAGE_OPTIONS)}
+                          src={url}
                           alt={`Foto ${laporan.judul} ${i + 1}`}
                           className="w-full h-full object-cover"
                         />

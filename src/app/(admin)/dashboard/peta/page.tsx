@@ -388,7 +388,7 @@ export default function AdminPetaPage() {
       </button>
 
       {/* ── Peta Admin ────────────────────────────────────────────────── */}
-      <div className="flex-1 relative">
+      <div className="map-full flex-1 relative">
         <AdminMapView
           laporan={filteredLaporan}
           selectedId={selectedId}

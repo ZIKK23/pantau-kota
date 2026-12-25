@@ -1,5 +1,4 @@
 import { CheckCircle, Clock, Wrench, CalendarCheck, MessageSquareText, ImageIcon } from 'lucide-react';
-import { CLOUDINARY_DETAIL_IMAGE_OPTIONS, getCloudinaryImageUrl } from '@/lib/cloudinary';
 
 type Status = 'MENUNGGU' | 'DIPROSES' | 'SELESAI';
 
@@ -184,7 +183,7 @@ export default function StatusTimeline({
               </div>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={getCloudinaryImageUrl(fotoPenyelesaian, CLOUDINARY_DETAIL_IMAGE_OPTIONS)}
+                src={fotoPenyelesaian}
                 alt="Bukti penyelesaian laporan"
                 className="w-full max-h-64 object-cover rounded-lg border border-green-200"
               />

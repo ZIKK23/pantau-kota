@@ -7,6 +7,7 @@ import { signOut, useSession } from '@/hooks/useAuthSession';
 import {
   LayoutDashboard,
   Map,
+  Plus,
   LogOut,
   User,
   ChevronDown,
@@ -19,6 +20,13 @@ import NotificationBell from '@/components/NotificationBell';
 const navLinks = [
   { href: '/beranda', label: 'Dashboard',    icon: LayoutDashboard },
   { href: '/peta',    label: 'Peta Laporan', icon: Map },
+];
+
+// Menu bawah di ponsel, dengan aksi utama di tengah
+const mobileLinks = [
+  navLinks[0],
+  { href: '/laporan/buat', label: 'Lapor', icon: Plus },
+  navLinks[1],
 ];
 
 export default function WargaNavbar() {
@@ -42,12 +50,42 @@ export default function WargaNavbar() {
     };
   }, [isUserMenuOpen]);
 
-  // Sembunyikan navbar di halaman peta (karena peta menggunakan floating controls ala Google Maps)
-  if (pathname === '/peta') {
-    return null;
-  }
+  const bottomNav = (
+    <nav
+      aria-label="Menu utama"
+      className="sm:hidden fixed bottom-4 left-4 right-4 h-16 bg-surface-container-lowest rounded-full shadow-[0_8px_30px_rgba(42,52,57,0.12)] border border-[rgba(169,180,185,0.15)] flex items-center justify-around px-2 z-50"
+    >
+      {mobileLinks.map(({ href, label, icon: Icon }) => {
+        const isActive = pathname === href;
+        const isPrimary = href === '/laporan/buat';
+        return (
+          <Link
+            key={href}
+            href={href}
+            aria-current={isActive ? 'page' : undefined}
+            className={`flex flex-col items-center justify-center w-20 h-12 rounded-xl transition-colors ${
+              isActive || isPrimary ? 'text-primary' : 'text-[#677177] hover:text-on-surface'
+            }`}
+          >
+            <span
+              className={`p-1.5 rounded-lg ${
+                isPrimary ? 'bg-primary text-white' : isActive ? 'bg-primary/10' : ''
+              }`}
+            >
+              <Icon className="w-5 h-5" strokeWidth={isActive || isPrimary ? 2 : 1.5} />
+            </span>
+            <span className="text-[11px] font-bold mt-0.5">{label.split(' ')[0]}</span>
+          </Link>
+        );
+      })}
+    </nav>
+  );
+
+  // Halaman peta punya kontrol sendiri di atas, jadi hanya butuh menu bawah
+  if (pathname === '/peta') return bottomNav;
 
   return (
+    <>
     <header className="fixed top-4 left-4 right-4 sm:top-6 sm:left-6 sm:right-6 z-50 pointer-events-none flex justify-center">
       <div className="w-full max-w-screen-2xl flex items-center justify-between gap-2">
         
@@ -63,33 +101,30 @@ export default function WargaNavbar() {
               height={32} 
               className="w-8 h-8 object-contain"
             />
-            <span className="hidden sm:block font-display font-semibold text-on-surface text-base tracking-tight">
+            <span className="font-display font-semibold text-on-surface text-base tracking-tight">
               PantauKota
             </span>
           </Link>
 
           {/* Pemisah Vertikal */}
-          <div className="w-px h-6 bg-[rgba(169,180,185,0.2)]" />
+          <div className="hidden sm:block w-px h-6 bg-[rgba(169,180,185,0.2)]" />
 
           {/* Navigasi Utama */}
-          <nav className="flex items-center gap-1 sm:gap-1.5">
+          <nav className="hidden sm:flex items-center gap-1.5">
             {navLinks.map(({ href, label, icon: Icon }) => {
               const isActive = pathname === href || pathname.startsWith(href);
               return (
                 <Link
                   key={href}
                   href={href}
-                  className={`flex items-center gap-1.5 px-3 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-150 ${
+                  className={`flex items-center gap-1.5 px-3 py-2 rounded-full text-sm font-medium transition-all duration-150 ${
                     isActive
                       ? 'bg-primary/10 text-primary'
                       : 'text-[#677177] hover:bg-surface-container-low hover:text-on-surface'
                   }`}
                 >
                   <Icon className="w-4 h-4" strokeWidth={isActive ? 2 : 1.5} />
-                  {/* Teks hanya muncul jika aktif ATAU di desktop */}
-                  <span className={`${isActive ? 'block' : 'hidden sm:block'}`}>
-                    {label.split(' ')[0]}
-                  </span>
+                  {label.split(' ')[0]}
                 </Link>
               );
             })}
@@ -103,6 +138,7 @@ export default function WargaNavbar() {
 
           <button
             onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
+            aria-label="Menu akun"
             className="flex items-center gap-2 pl-1 pr-2 py-1.5 rounded-full hover:bg-surface-container-low transition-colors text-[#677177] hover:text-on-surface ml-1"
           >
             <div className="w-8 h-8 rounded-full bg-primary/15 flex items-center justify-center shrink-0">
@@ -149,5 +185,7 @@ export default function WargaNavbar() {
 
       </div>
     </header>
+    {bottomNav}
+    </>
   );
 }

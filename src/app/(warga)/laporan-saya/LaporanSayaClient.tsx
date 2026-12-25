@@ -165,7 +165,7 @@ export default function LaporanSayaClient({ laporan, userName }: LaporanSayaClie
   }), [laporan]);
 
   return (
-    <div className="min-h-screen bg-surface overflow-x-hidden pb-20 sm:pb-8 pt-24">
+    <div className="min-h-screen bg-surface overflow-x-hidden pb-28 sm:pb-8 pt-24">
       {/* Hero Strip */}
       <div className="bg-surface-container-low border-b border-[rgba(169,180,185,0.12)]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10">

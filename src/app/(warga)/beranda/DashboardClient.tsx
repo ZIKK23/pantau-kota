@@ -13,7 +13,6 @@ import {
 import { DynamicIcon } from '@/components/ui/DynamicIcon';
 import StatusBadge from '@/components/ui/Badge';
 import VoteButton from '@/components/ui/VoteButton';
-import { getCloudinaryImageUrl } from '@/lib/cloudinary';
 import { STATUS_CONFIG } from '@/types/laporan';
 import type { LaporanSaya, LaporanStatus } from '@/types/laporan';
 
@@ -113,7 +112,7 @@ function LaporanWargaCard({ item }: { item: LaporanWarga }) {
           {item.foto[0] ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
-              src={getCloudinaryImageUrl(item.foto[0], { width: 640, height: 400, crop: 'fill', gravity: 'auto' })}
+              src={item.foto[0]}
               alt=""
               loading="lazy"
               className="w-full h-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.03]"
@@ -168,7 +167,7 @@ export default function DashboardClient({ laporan, laporanWarga, userName }: Das
   const hasMore = laporan.length > LIMIT;
 
   return (
-    <div className="min-h-screen bg-surface overflow-x-hidden pb-20 sm:pb-8 pt-24">
+    <div className="min-h-screen bg-surface overflow-x-hidden pb-28 sm:pb-8 pt-24">
       {/* ── Hero Strip ──────────────────────────────────────────────────── */}
       <div className="bg-surface-container-low border-b border-[rgba(169,180,185,0.12)]">
         <div className="max-w-6xl mx-auto px-6 py-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">

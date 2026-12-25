@@ -145,7 +145,7 @@ export default function BuatLaporanPage() {
   };
 
   return (
-    <div className="pt-24 sm:pt-28 pb-20 px-4 sm:px-6 max-w-6xl mx-auto w-full overflow-x-hidden">
+    <div className="pt-24 sm:pt-28 pb-28 sm:pb-20 px-4 sm:px-6 max-w-6xl mx-auto w-full overflow-x-hidden">
       {toasts.map((t) => (
         <Toast key={t.id} message={t.message} type={t.type} onClose={() => removeToast(t.id)} />
       ))}

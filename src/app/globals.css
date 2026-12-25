@@ -172,3 +172,14 @@
     @apply font-sans;
   }
 }
+
+/* Ponsel: naikkan kontrol peta supaya tidak tertutup menu bawah */
+@media (max-width: 639px) {
+  .map-full .leaflet-bottom {
+    bottom: 5rem;
+  }
+
+  .map-full .map-recenter {
+    bottom: 7rem;
+  }
+}

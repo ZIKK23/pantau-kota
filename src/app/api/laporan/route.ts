@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getCurrentSession } from '@/lib/auth';
+import { isFotoUrl } from '@/lib/storage';
 import { prisma } from '@/lib/prisma';
 import type { Prisma } from '@prisma/client';
 import { kirimNotifikasiAdmin } from '@/lib/notifications';
@@ -132,6 +133,9 @@ export async function POST(req: NextRequest) {
 
     if (!judul?.trim() || !deskripsi?.trim() || !kategoriId || latitude == null || longitude == null) {
       return NextResponse.json({ error: 'Data tidak lengkap.' }, { status: 400 });
+    }
+    if (foto != null && (!Array.isArray(foto) || foto.length > 3 || !foto.every(isFotoUrl))) {
+      return NextResponse.json({ error: 'Foto tidak valid.' }, { status: 400 });
     }
 
     // Server-side duplicate guard (bisa di-bypass dengan forceDuplikat)

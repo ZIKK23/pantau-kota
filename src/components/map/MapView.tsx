@@ -16,7 +16,6 @@ import type { LaporanMapItem } from '@/types/laporan';
 import { STATUS_CONFIG, getMarkerColor } from '@/types/laporan';
 import Link from 'next/link';
 import { DynamicIcon } from '@/components/ui/DynamicIcon';
-import { CLOUDINARY_THUMBNAIL_IMAGE_OPTIONS, getCloudinaryImageUrl } from '@/lib/cloudinary';
 import { initLeafletIcons, OSM_TILE_URL, OSM_ATTRIBUTION, MAP_DEFAULT_CENTER, MAP_DEFAULT_ZOOM } from '@/lib/map';
 
 // Inisialisasi icon Leaflet (mencegah broken image di Next.js)
@@ -97,7 +96,7 @@ function LaporanMarker({
             <div className="relative h-28 w-full overflow-hidden bg-surface-container-low">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={getCloudinaryImageUrl(item.foto[0], CLOUDINARY_THUMBNAIL_IMAGE_OPTIONS)}
+                src={item.foto[0]}
                 alt={item.judul}
                 className="w-full h-full object-cover"
               />
@@ -212,7 +211,7 @@ function RecenterButton({ laporan }: { laporan: LaporanMapItem[] }) {
         e.stopPropagation();
         handleRecenter();
       }}
-      className="absolute bottom-6 right-6 z-[1000] flex items-center justify-center bg-primary text-white p-3 rounded-full shadow-[0_4px_12px_rgba(42,52,57,0.3)] hover:bg-primary-dim transition-transform hover:scale-105 active:scale-95"
+      className="map-recenter absolute bottom-6 right-6 z-[1000] flex items-center justify-center bg-primary text-white p-3 rounded-full shadow-[0_4px_12px_rgba(42,52,57,0.3)] hover:bg-primary-dim transition-transform hover:scale-105 active:scale-95"
       title="Kembali ke Titik Peta"
     >
       <LocateFixed className="w-5 h-5" strokeWidth={2} />

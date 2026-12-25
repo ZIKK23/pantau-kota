@@ -8,7 +8,6 @@ import VoteButton from '@/components/ui/VoteButton';
 import KomentarSection from '@/components/komentar/KomentarSection';
 import StatusTimeline from '@/components/laporan/StatusTimeline';
 import DeleteLaporanButton from '@/components/laporan/DeleteLaporanButton';
-import { CLOUDINARY_DETAIL_IMAGE_OPTIONS, getCloudinaryImageUrl } from '@/lib/cloudinary';
 import Link from 'next/link';
 import MapView from '@/components/map/MapViewClient';
 
@@ -50,7 +49,7 @@ export default async function DetailLaporanPage({ params }: Props) {
 
   return (
     <div className="w-full min-h-screen overflow-x-hidden">
-      <div className="max-w-6xl mx-auto pb-20 pt-24 sm:pt-28 px-4 sm:px-6">
+      <div className="max-w-6xl mx-auto pb-28 sm:pb-20 pt-24 sm:pt-28 px-4 sm:px-6">
 
         {/* ── HEADER (Full Width) ─────────────────────────────────────── */}
         <div className="mb-8 space-y-6">
@@ -119,7 +118,7 @@ export default async function DetailLaporanPage({ params }: Props) {
                 {laporan.foto.length === 1 ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
-                    src={getCloudinaryImageUrl(laporan.foto[0], CLOUDINARY_DETAIL_IMAGE_OPTIONS)}
+                    src={laporan.foto[0]}
                     alt={`Foto ${laporan.judul}`}
                     className="w-full h-full object-cover"
                   />
@@ -129,7 +128,7 @@ export default async function DetailLaporanPage({ params }: Props) {
                       <div key={i} className="relative shrink-0 w-full h-full snap-center">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
-                          src={getCloudinaryImageUrl(url, CLOUDINARY_DETAIL_IMAGE_OPTIONS)}
+                          src={url}
                           alt={`Foto ${laporan.judul} ${i + 1}`}
                           className="w-full h-full object-cover"
                         />

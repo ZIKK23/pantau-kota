@@ -42,13 +42,13 @@ The landing page follows one example report from photo to fix as you scroll:
 | Database | PostgreSQL on Supabase, Prisma 7 |
 | Auth and realtime | Supabase Auth, Supabase Realtime |
 | Maps | Leaflet, React-Leaflet, OpenStreetMap |
-| Images | Cloudinary |
+| Images | Supabase Storage, sharp |
 | Charts | Recharts |
 | PWA | Serwist |
 
 ## Run it locally
 
-You need Node.js 20+, a Supabase project and a Cloudinary account.
+You need Node.js 20+ and a Supabase project.
 
 ```bash
 git clone https://github.com/ZIKK23/pantau-kota.git
@@ -56,12 +56,12 @@ cd pantau-kota
 npm install
 cp .env.example .env   # then fill in the values
 npx prisma generate
-npx prisma db push     # creates the tables in an empty database
+npx prisma migrate deploy
 npm run dev
 ```
 
 Open http://localhost:3000.
 
-For realtime notifications, run `prisma/supabase-init.sql` in the Supabase SQL editor.
+Then run `prisma/supabase-security.sql` in the Supabase SQL editor. It sets up row-level security, realtime and the photo bucket.
 
 `npm run seed` adds demo reports and accounts. **It first deletes every report, vote, comment and notification in the target database**, so only run it on a database you can reset.

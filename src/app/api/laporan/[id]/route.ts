@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getCurrentSession } from '@/lib/auth';
+import { isFotoUrl } from '@/lib/storage';
 import { prisma } from '@/lib/prisma';
 import { kirimNotifikasi } from '@/lib/notifications';
 import { z } from 'zod';
@@ -56,7 +57,7 @@ export async function GET(
 const UpdateSchema = z.object({
   status: z.enum(['MENUNGGU', 'DIPROSES', 'SELESAI']).optional(),
   catatanAdmin: z.string().optional(),
-  fotoPenyelesaian: z.string().nullable().optional(),
+  fotoPenyelesaian: z.string().refine(isFotoUrl, 'Foto tidak valid').nullable().optional(),
 });
 
 const STATUS_LABEL: Record<string, string> = {
