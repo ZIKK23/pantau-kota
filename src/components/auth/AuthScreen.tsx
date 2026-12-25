@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useState } from 'react';
-import { Eye, EyeOff, ArrowRight, Loader2, AlertCircle } from 'lucide-react';
-import Image from 'next/image';
+import { Eye, EyeOff, ArrowLeft, ArrowRight, Loader2, AlertCircle } from 'lucide-react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import HeroCity from '@/components/landing/HeroCity';
 import { createSupabaseBrowserClient } from '@/lib/supabase/browser';
 
 interface AuthScreenProps {
@@ -132,39 +133,44 @@ export default function AuthScreen({ defaultIsLogin = true, initialError = '', i
   };
 
   return (
-    <div className="w-full min-h-screen flex bg-surface font-sans text-on-surface">
-      {/* Kiri - Hero / Slogan */}
-      <div className="hidden lg:flex flex-1 relative items-center justify-center p-12 overflow-hidden bg-surface-container-low">
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="https://images.unsplash.com/photo-1613057263089-7a8c82f2825d?auto=format&fit=crop&q=80&w=1600"
-            alt="Jembatan Pasupati, Bandung"
-            fill
-            className="object-cover"
-            priority
-          />
-          <div className="absolute inset-0 bg-[#426464]/85 mix-blend-multiply" />
-        </div>
+    // Selalu setinggi layar: form hanya bergulir sendiri kalau benar-benar tidak muat
+    <div className="relative w-full h-[100svh] overflow-hidden flex bg-surface-container-lowest font-sans text-on-surface">
+      {/* Kota beranimasi, hanya di layar lebar */}
+      <div className="is-live hidden lg:block relative shrink-0 w-[54%] overflow-hidden bg-gradient-to-b from-[#c4dfec] via-[#e6eef0] to-[#fbe5cb]">
+        <HeroCity className="absolute inset-0 w-full h-full" />
 
-        <div className="relative z-10 text-white max-w-xl p-12 bg-[#2a3439]/90 rounded-2xl shadow-ambient">
-          <h1 className="text-5xl font-display font-semibold mb-6 leading-[1.1] text-surface-container-lowest">
-            PantauKota. Lapor Cepat, Tindak Tepat.
-          </h1>
-          <p className="text-lg text-white/80 leading-relaxed font-sans">
-            Mari wujudkan lingkungan perkotaan yang lebih tertata dan transparan. Suara dari Anda adalah awal dari infrastruktur yang lebih baik.
+        <div className="relative p-10 xl:p-14">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 bg-surface-container-lowest hover:bg-surface-container-low px-4 py-2.5 rounded-xl text-sm font-semibold text-on-surface shadow-ambient transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" strokeWidth={2} />
+            Halaman utama
+          </Link>
+          <p className="mt-8 xl:mt-10 font-display text-4xl xl:text-5xl 2xl:text-6xl font-extrabold leading-[1.05] tracking-[-0.02em]">
+            Lapor Cepat,<br />Tindak Tepat.
           </p>
         </div>
       </div>
 
-      {/* Kanan - Form */}
-      <div className="flex-1 flex items-center justify-center p-6 sm:p-12 bg-surface">
-        <div className="w-full max-w-md">
+      <Link
+        href="/"
+        className="lg:hidden absolute z-10 top-3 left-3 sm:top-5 sm:left-6 inline-flex items-center gap-2 px-2 py-2 rounded-lg text-sm font-semibold text-primary hover:bg-surface-container-low transition-colors"
+      >
+        <ArrowLeft className="w-4 h-4" strokeWidth={2} />
+        Halaman utama
+      </Link>
+
+      {/* Form */}
+      <div className="flex-1 min-w-0 overflow-y-auto flex px-5 sm:px-12 py-14 lg:py-10 [@media(max-height:480px)]:py-12 bg-surface-container-lowest">
+        <div className="w-full max-w-md [@media(max-height:480px)]:max-w-xl m-auto">
+
           {/* Header */}
-          <div className="mb-10">
-            <h2 className="text-4xl font-display font-semibold text-on-surface mb-3 tracking-tight">
+          <div className="mb-7 lg:mb-8 [@media(max-height:480px)]:mb-3">
+            <h1 className="text-3xl sm:text-4xl [@media(max-height:480px)]:!text-2xl font-display font-extrabold text-on-surface tracking-[-0.02em]">
               {isLogin ? 'Selamat Datang' : 'Buat Akun'}
-            </h2>
-            <p className="text-muted-foreground text-sm leading-relaxed">
+            </h1>
+            <p className="mt-2 text-muted-foreground text-base leading-relaxed text-balance [@media(max-height:700px)]:hidden">
               {isLogin
                 ? 'Masuk untuk memantau laporan Anda dan mendukung laporan warga lain.'
                 : 'Bergabunglah untuk mulai membagikan bukti dan melaporkan masalah infrastruktur di kota Anda.'}
@@ -187,19 +193,20 @@ export default function AuthScreen({ defaultIsLogin = true, initialError = '', i
           )}
 
           {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form onSubmit={handleSubmit} className={`grid gap-y-4 lg:gap-y-5 gap-x-3 ${isLogin ? '[@media(max-height:480px)]:grid-cols-2' : '[@media(max-height:480px)]:grid-cols-[1fr_1fr_1.3fr]'}`}>
             {!isLogin && (
               <div>
-                <label htmlFor="name" className="block text-[11px] font-bold uppercase tracking-widest text-[#677177] mb-2">
-                  Nama Lengkap
+                <label htmlFor="name" className="block text-sm font-semibold text-on-surface mb-1.5 [@media(max-height:480px)]:mb-1">
+                  Nama lengkap
                 </label>
                 <input
                   type="text"
                   id="name"
+                  autoComplete="name"
                   name="name"
                   value={formData.name}
                   onChange={handleInputChange}
-                  className="w-full px-4 py-3.5 bg-surface-container-low border border-transparent rounded-[0.375rem] focus:border-primary focus:bg-surface-container-lowest outline-none transition-all placeholder:text-[#a9b4b9] text-on-surface text-sm"
+                  className="w-full px-4 py-3 lg:py-3.5 [@media(max-height:480px)]:!py-2 bg-surface-container-low border border-transparent rounded-xl focus:border-primary focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 outline-none transition-all placeholder:text-[#677177] [@media(max-height:480px)]:placeholder:text-sm text-on-surface text-base"
                   placeholder="Budi Santoso"
                   required={!isLogin}
                   disabled={isLoading}
@@ -208,16 +215,17 @@ export default function AuthScreen({ defaultIsLogin = true, initialError = '', i
             )}
 
             <div>
-              <label htmlFor="email" className="block text-[11px] font-bold uppercase tracking-widest text-[#677177] mb-2">
-                Alamat Email
+              <label htmlFor="email" className="block text-sm font-semibold text-on-surface mb-1.5 [@media(max-height:480px)]:mb-1">
+                Alamat email
               </label>
               <input
                 type="email"
                 id="email"
+                autoComplete="email"
                 name="email"
                 value={formData.email}
                 onChange={handleInputChange}
-                className="w-full px-4 py-3.5 bg-surface-container-low border border-transparent rounded-[0.375rem] focus:border-primary focus:bg-surface-container-lowest outline-none transition-all placeholder:text-[#a9b4b9] text-on-surface text-sm"
+                className="w-full px-4 py-3 lg:py-3.5 [@media(max-height:480px)]:!py-2 bg-surface-container-low border border-transparent rounded-xl focus:border-primary focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 outline-none transition-all placeholder:text-[#677177] [@media(max-height:480px)]:placeholder:text-sm text-on-surface text-base"
                 placeholder="nama@contoh.com"
                 required
                 disabled={isLoading}
@@ -225,17 +233,18 @@ export default function AuthScreen({ defaultIsLogin = true, initialError = '', i
             </div>
 
             <div>
-              <label htmlFor="password" className="block text-[11px] font-bold uppercase tracking-widest text-[#677177] mb-2">
-                {isLogin ? 'Kata Sandi' : 'Buat Kata Sandi'}
+              <label htmlFor="password" className="block text-sm font-semibold text-on-surface mb-1.5 [@media(max-height:480px)]:mb-1">
+                {isLogin ? 'Kata sandi' : 'Buat kata sandi'}
               </label>
               <div className="relative">
                 <input
                   type={showPassword ? "text" : "password"}
                   id="password"
+                  autoComplete={isLogin ? 'current-password' : 'new-password'}
                   name="password"
                   value={formData.password}
                   onChange={handleInputChange}
-                  className="w-full px-4 py-3.5 pr-12 bg-surface-container-low border border-transparent rounded-[0.375rem] focus:border-primary focus:bg-surface-container-lowest outline-none transition-all placeholder:text-[#a9b4b9] text-on-surface text-sm"
+                  className="w-full px-4 py-3 lg:py-3.5 [@media(max-height:480px)]:!py-2 pr-12 bg-surface-container-low border border-transparent rounded-xl focus:border-primary focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 outline-none transition-all placeholder:text-[#677177] [@media(max-height:480px)]:placeholder:text-sm text-on-surface text-base"
                   placeholder={isLogin ? "Masukkan kata sandi Anda" : "Minimal 8 karakter"}
                   required
                   disabled={isLoading}
@@ -256,7 +265,7 @@ export default function AuthScreen({ defaultIsLogin = true, initialError = '', i
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full mt-8 bg-primary hover:bg-primary-dim disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold py-3.5 px-4 rounded-[0.375rem] transition-colors flex items-center justify-center gap-2 shadow-ambient"
+              className="col-span-full w-full mt-2 [@media(max-height:480px)]:mt-1 bg-primary hover:bg-primary-dim disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold py-3.5 [@media(max-height:480px)]:py-2.5 px-4 rounded-xl transition-colors flex items-center justify-center gap-2 shadow-ambient"
             >
               {isLoading ? (
                 <>
@@ -271,7 +280,7 @@ export default function AuthScreen({ defaultIsLogin = true, initialError = '', i
               )}
             </button>
 
-            <div className="pt-8 text-center text-sm">
+            <div className="col-span-full pt-1 [@media(max-height:480px)]:pt-0 text-center text-base [@media(max-height:480px)]:text-sm">
               <span className="text-[#677177]">
                 {isLogin ? "Belum punya akun?" : "Sudah memiliki akun?"}
               </span>{' '}

@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Clock, Loader, CheckCircle } from 'lucide-react';
+import { Clock, Loader, CheckCircle, Wrench } from 'lucide-react';
 import CompletionModal from '@/components/admin/CompletionModal';
 import { useToast } from '@/hooks/useToast';
 import type { STATUS_CONFIG } from '@/types/laporan';
@@ -76,17 +76,15 @@ export default function AdminStatusUpdater({ laporanId, initialStatus, judul }: 
   };
 
   const actions = [
-    { status: 'MENUNGGU' as const, label: 'Menunggu', icon: Clock, activeClass: 'bg-amber-500 text-white', inactiveClass: 'bg-amber-50 text-amber-700 hover:bg-amber-100' },
-    { status: 'DIPROSES' as const, label: 'Diproses', icon: Loader, activeClass: 'bg-blue-500 text-white', inactiveClass: 'bg-blue-50 text-blue-700 hover:bg-blue-100' },
-    { status: 'SELESAI' as const, label: 'Selesai', icon: CheckCircle, activeClass: 'bg-tertiary text-white', inactiveClass: 'bg-tertiary/10 text-tertiary hover:bg-tertiary/15' },
+    { status: 'MENUNGGU' as const, label: 'Menunggu', icon: Clock, activeClass: 'bg-amber-100 text-amber-800 ring-2 ring-amber-500', inactiveClass: 'bg-amber-50 text-amber-700 hover:bg-amber-100' },
+    { status: 'DIPROSES' as const, label: 'Diproses', icon: Wrench, activeClass: 'bg-blue-100 text-blue-800 ring-2 ring-blue-500', inactiveClass: 'bg-blue-50 text-blue-700 hover:bg-blue-100' },
+    { status: 'SELESAI' as const, label: 'Selesai', icon: CheckCircle, activeClass: 'bg-tertiary/15 text-tertiary ring-2 ring-tertiary', inactiveClass: 'bg-tertiary/10 text-tertiary hover:bg-tertiary/15' },
   ];
 
   return (
     <>
-      <div className="mt-6 pt-5">
-        <div className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mb-3">
-          Ubah Status Laporan
-        </div>
+      <div className="border-t border-outline-variant/15 pt-5">
+        <h2 className="mb-3 text-sm font-semibold text-on-surface">Ubah status</h2>
         <div className="grid grid-cols-3 gap-2">
           {actions.map(({ status, label, icon: Icon, activeClass, inactiveClass }) => {
             const isActive = initialStatus === status;
@@ -94,9 +92,11 @@ export default function AdminStatusUpdater({ laporanId, initialStatus, judul }: 
             return (
               <button
                 key={status}
+                type="button"
+                aria-pressed={isActive}
                 onClick={() => updateStatus(status)}
                 disabled={!!loading || isActive}
-                className={`flex flex-col items-center gap-1.5 py-2.5 px-2 rounded-xl text-xs font-bold transition-all disabled:opacity-60 ${isActive ? activeClass + ' cursor-default' : inactiveClass}`}
+                className={`flex flex-col items-center gap-1.5 py-2.5 px-2 rounded-xl text-xs font-bold transition-colors ${isActive ? activeClass + ' cursor-default' : inactiveClass + ' disabled:opacity-60'}`}
               >
                 {isLoading ? <Loader className="w-4 h-4 animate-spin" /> : <Icon className="w-4 h-4" strokeWidth={2} />}
                 {label}

@@ -82,14 +82,15 @@ export default function KomentarSection({ laporanId }: KomentarSectionProps) {
     session?.user?.id === komentarUserId || session?.user?.role === 'ADMIN';
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {toasts.map((t) => (
         <Toast key={t.id} message={t.message} type={t.type} onClose={() => removeToast(t.id)} />
       ))}
-      <h3 className="font-display font-semibold text-on-surface flex items-center gap-2 text-[11px] uppercase tracking-widest text-muted-foreground">
-        <MessageSquare className="w-3.5 h-3.5" strokeWidth={1.5} />
-        Komentar ({komentar.length})
-      </h3>
+      <h2 className="flex items-center gap-2 font-semibold text-on-surface">
+        <MessageSquare className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+        Komentar
+        <span className="text-muted-foreground tabular-nums">{komentar.length}</span>
+      </h2>
 
       {/* List komentar */}
       <div className="space-y-1">
@@ -98,33 +99,31 @@ export default function KomentarSection({ laporanId }: KomentarSectionProps) {
             <Loader2 className="w-5 h-5 animate-spin text-muted-foreground" strokeWidth={1.5} />
           </div>
         ) : komentar.length === 0 ? (
-          <p className="text-sm text-muted-foreground text-center py-6">Belum ada komentar.</p>
+          <p className="text-sm text-muted-foreground text-center py-4">Belum ada komentar</p>
         ) : (
           komentar.map((k) => (
             <div
               key={k.id}
-              className="flex gap-3 group px-4 py-3 rounded-[0.375rem] hover:bg-surface-container-low transition-colors"
+              className="flex gap-3 group py-3"
             >
-              <div className="w-8 h-8 rounded-[0.375rem] bg-surface-container-high flex items-center justify-center text-xs font-semibold text-on-surface shrink-0 font-display">
+              <div className="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center text-sm font-semibold text-primary shrink-0 font-display">
                 {k.user.name?.charAt(0)?.toUpperCase() ?? '?'}
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-sm font-semibold text-on-surface font-sans">{k.user.name}</span>
                   <div className="flex items-center gap-2">
-                    <span className="text-[11px] uppercase tracking-widest text-muted-foreground">
+                    <span className="text-xs text-muted-foreground whitespace-nowrap">
                       {new Date(k.createdAt).toLocaleDateString('id-ID', {
                         day: 'numeric',
                         month: 'short',
-                        hour: '2-digit',
-                        minute: '2-digit',
                       })}
                     </span>
                     {canDelete(k.user.id) && (
                       <button
                         onClick={() => handleDelete(k.id)}
                         disabled={deletingId === k.id}
-                        className="opacity-0 group-hover:opacity-100 text-error hover:text-error/80 transition-opacity"
+                        className="p-3 -my-3 -mr-2 rounded-lg text-muted-foreground hover:text-error [@media(hover:hover)]:opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition"
                         aria-label="Hapus komentar"
                       >
                         {deletingId === k.id ? (
@@ -152,13 +151,15 @@ export default function KomentarSection({ laporanId }: KomentarSectionProps) {
               value={isi}
               onChange={(e) => setIsi(e.target.value)}
               placeholder="Tulis komentar..."
+              aria-label="Tulis komentar"
               maxLength={500}
-              className="flex-1 bg-surface-container-low border border-transparent focus:border-primary px-4 py-2.5 rounded-[0.375rem] text-sm text-on-surface placeholder:text-muted-foreground outline-none transition-colors"
+              className="flex-1 min-w-0 h-11 bg-surface-container-low border border-transparent focus:border-primary px-4 rounded-xl text-sm text-on-surface placeholder:text-muted-foreground outline-none transition-colors"
             />
             <button
               type="submit"
               disabled={submitting || !isi.trim()}
-              className="bg-primary hover:bg-primary-dim text-white px-4 py-2.5 rounded-[0.375rem] disabled:opacity-50 transition-colors flex items-center gap-1.5 text-sm font-semibold shadow-ambient"
+              aria-label="Kirim komentar"
+              className="shrink-0 w-11 h-11 justify-center bg-primary hover:bg-primary-dim text-white rounded-xl disabled:opacity-50 transition-colors flex items-center gap-1.5 text-sm font-semibold shadow-ambient"
             >
               {submitting ? (
                 <Loader2 className="w-4 h-4 animate-spin" strokeWidth={1.5} />

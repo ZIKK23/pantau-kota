@@ -52,5 +52,5 @@ export default async function LaporanSayaPage() {
     votes: undefined,
   })) as LaporanSaya[];
 
-  return <LaporanSayaClient laporan={laporan} userName={session.user.name ?? 'Warga'} />;
+  return <LaporanSayaClient laporan={laporan} />;
 }

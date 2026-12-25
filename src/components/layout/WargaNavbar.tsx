@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { signOut, useSession } from '@/hooks/useAuthSession';
 import {
-  LayoutDashboard,
+  House,
   Map,
   Plus,
   LogOut,
@@ -18,7 +18,7 @@ import NotificationBell from '@/components/NotificationBell';
 
 // Daftar navigasi warga
 const navLinks = [
-  { href: '/beranda', label: 'Dashboard',    icon: LayoutDashboard },
+  { href: '/beranda', label: 'Beranda',      icon: House },
   { href: '/peta',    label: 'Peta Laporan', icon: Map },
 ];
 

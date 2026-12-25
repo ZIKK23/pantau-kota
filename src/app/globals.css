@@ -38,7 +38,7 @@
 
   @keyframes timeline-fill {
     from {
-      transform: scaleY(0);
+      transform: scaleX(0);
     }
   }
 
@@ -50,12 +50,12 @@
 
   @keyframes pin-ring {
     from {
-      opacity: 0.6;
-      transform: translate(-50%, 50%) scale(0.2);
+      opacity: 0.7;
+      transform: scale(0.2);
     }
     to {
       opacity: 0;
-      transform: translate(-50%, 50%) scale(1.6);
+      transform: scale(1.6);
     }
   }
 
@@ -81,13 +81,38 @@
     }
   }
 
-  .city-car {
+  @keyframes hero-drive {
+    from {
+      transform: translateX(-90px);
+    }
+    to {
+      transform: translateX(1690px);
+    }
+  }
+
+  @keyframes hero-rise {
+    from {
+      transform: translateY(140px);
+    }
+  }
+
+  @keyframes window-dim {
+    50% {
+      opacity: 0.15;
+    }
+  }
+
+  .city-car,
+  .hero-car {
     visibility: hidden;
+  }
+
+  .hero-cloud {
+    transform: translateX(1150px);
   }
 
   .pin-ring {
     opacity: 0;
-    transform: translate(-50%, 50%);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -105,6 +130,27 @@
 
     .hero-report-photo {
       animation: photo-open 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero-rise {
+      animation: hero-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    }
+
+    .hero-car {
+      visibility: visible;
+      animation: hero-drive 26s linear infinite paused;
+    }
+
+    .hero-cloud {
+      animation: hero-drive 120s linear infinite paused;
+    }
+
+    .hero-window {
+      animation: window-dim 8s ease-in-out infinite paused;
+    }
+
+    .is-live :is(.hero-car, .hero-cloud, .hero-window) {
+      animation-play-state: running;
     }
 
     .city-car {
@@ -131,7 +177,7 @@
     }
 
     .timeline-fill {
-      transform-origin: top;
+      transform-origin: left;
       animation: timeline-fill 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
     }
 

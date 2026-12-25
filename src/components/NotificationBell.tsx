@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from 'react';
 import { Bell, CheckCheck, Loader2, X } from 'lucide-react';
 import { useNotifications } from '@/hooks/useNotifications';
 import { useSession } from '@/hooks/useAuthSession';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 export default function NotificationBell() {
@@ -39,7 +40,7 @@ export default function NotificationBell() {
     <div className="relative" ref={ref}>
       <button
         onClick={() => setOpen((prev) => !prev)}
-        className="relative p-2 rounded-[0.375rem] hover:bg-surface-container-low transition-colors"
+        className="relative p-2.5 rounded-full hover:bg-surface-container-low transition-colors"
         aria-label="Notifikasi"
       >
         <Bell className="w-5 h-5 text-on-surface" strokeWidth={1.5} />
@@ -51,7 +52,7 @@ export default function NotificationBell() {
       </button>
 
       {open && (
-        <div className="absolute right-0 mt-2 w-[280px] sm:w-80 bg-surface-container-lowest rounded-[0.375rem] shadow-ambient border border-outline-variant/15 z-50 overflow-hidden">
+        <div className="absolute right-0 mt-2 w-[240px] min-[360px]:w-[280px] sm:w-80 bg-surface-container-lowest rounded-2xl shadow-[0_8px_30px_rgba(42,52,57,0.12)] border border-outline-variant/15 z-50 overflow-hidden">
           {/* Header */}
           <div className="flex items-center justify-between px-4 py-3 bg-surface-container-low">
             <span className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground font-sans">
@@ -63,7 +64,7 @@ export default function NotificationBell() {
                 className="text-xs text-primary hover:text-primary-dim font-semibold flex items-center gap-1 transition-colors"
               >
                 <CheckCheck className="w-3.5 h-3.5" strokeWidth={1.5} />
-                Tandai semua dibaca
+                Baca semua
               </button>
             )}
           </div>
@@ -94,9 +95,8 @@ export default function NotificationBell() {
                         <span className="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 shrink-0" />
                       )}
                       <div className={!n.dibaca ? '' : 'ml-[18px]'}>
-                        <p className="text-sm font-semibold text-on-surface font-sans">{n.judul}</p>
-                        <p className="text-xs text-muted-foreground mt-0.5 line-clamp-2 leading-relaxed">{n.pesan}</p>
-                        <p className="text-[11px] uppercase tracking-widest text-muted-foreground mt-1.5">
+                        <p className="text-sm text-on-surface line-clamp-2 leading-snug">{n.pesan}</p>
+                        <p className="text-xs text-muted-foreground mt-1">
                           {new Date(n.createdAt).toLocaleDateString('id-ID', {
                             day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit',
                           })}
@@ -119,6 +119,15 @@ export default function NotificationBell() {
               ))
             )}
           </div>
+          {session?.user?.role === 'WARGA' && (
+            <Link
+              href="/notifikasi"
+              onClick={() => setOpen(false)}
+              className="block py-3 text-center text-sm font-semibold text-primary hover:bg-surface-container-low border-t border-outline-variant/15"
+            >
+              Lihat semua
+            </Link>
+          )}
         </div>
       )}
     </div>

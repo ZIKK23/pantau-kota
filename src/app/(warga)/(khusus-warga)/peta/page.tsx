@@ -7,6 +7,7 @@ import { useSession, signOut } from '@/hooks/useAuthSession';
 import { useLaporanMap } from '@/hooks/useLaporanMap';
 import { STATUS_CONFIG } from '@/types/laporan';
 import type { KategoriItem } from '@/types/laporan';
+import MapLegend from '@/components/map/MapLegend';
 import NotificationBell from '@/components/NotificationBell';
 import {
   Loader2,
@@ -48,13 +49,14 @@ function FilterChip({
   return (
     <button
       onClick={onClick}
-      className={`flex-shrink-0 h-9 px-4 rounded-full text-sm font-medium transition-all duration-150 shadow-sm whitespace-nowrap bg-surface-container-lowest ${
+      className={`flex-shrink-0 inline-flex items-center gap-1.5 h-9 px-3 rounded-full text-sm font-medium transition-all duration-150 shadow-sm whitespace-nowrap bg-surface-container-lowest ${
         isActive
           ? color ? 'border-2' : 'border-2 border-primary text-primary'
           : 'border border-[rgba(169,180,185,0.2)] text-[#677177] hover:bg-surface-container-low hover:text-on-surface'
       }`}
       style={isActive && color ? { borderColor: color, color } : undefined}
     >
+      {color && <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: color }} />}
       {label}
     </button>
   );
@@ -62,7 +64,7 @@ function FilterChip({
 
 // ─── Definisi filter status ──────────────────────────────────────────────────
 const STATUS_FILTERS = [
-  { value: '', label: 'Semua Status' },
+  { value: '', label: 'Semua' },
   { value: 'MENUNGGU', label: 'Menunggu', color: STATUS_CONFIG.MENUNGGU.color },
   { value: 'DIPROSES', label: 'Diproses', color: STATUS_CONFIG.DIPROSES.color },
   { value: 'SELESAI',  label: 'Selesai',  color: STATUS_CONFIG.SELESAI.color },
@@ -168,7 +170,7 @@ export default function PetaPage() {
         <div className="absolute top-4 left-2 right-2 sm:top-6 sm:left-6 sm:right-6 z-[999] flex flex-col sm:flex-row gap-3 pointer-events-none items-start">
           
           {/* ── Left Block: Search & Filters ── */}
-          <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto items-start">
+          <div className="flex flex-col xl:flex-row gap-3 w-full sm:w-auto items-start">
             
             <div className="flex items-center gap-2 w-full sm:w-auto">
               {/* Back Button (Terpisah) */}
@@ -188,7 +190,8 @@ export default function PetaPage() {
                   type="text"
                   value={searchInput}
                   onChange={(e) => setSearchInput(e.target.value)}
-                  placeholder="Cari masalah..."
+                  placeholder="Cari..."
+                  aria-label="Cari laporan"
                   className="w-full bg-transparent text-sm font-medium pl-5 pr-2 text-on-surface placeholder:text-[#a9b4b9] focus:outline-none min-w-0"
                 />
                 
@@ -217,7 +220,7 @@ export default function PetaPage() {
             </div>
 
             {/* Filters Row (Right of search on Desktop, below on Mobile) */}
-            <div className="flex items-center gap-2 overflow-x-auto sm:overflow-visible sm:flex-wrap pb-1 sm:pb-0 sm:pt-1.5 [&::-webkit-scrollbar]:hidden pointer-events-auto w-full sm:w-auto">
+            <div className="flex items-center gap-2 overflow-x-auto sm:overflow-visible sm:flex-wrap pb-1 sm:pb-0 xl:pt-1.5 [&::-webkit-scrollbar]:hidden pointer-events-auto w-full sm:w-auto">
               {/* Status Filters */}
               {STATUS_FILTERS.map((filter) => (
                 <FilterChip
@@ -311,38 +314,8 @@ export default function PetaPage() {
           onMarkerClick={handleMarkerClick}
         />
 
-        {/* Legenda Status */}
-        <div className="absolute bottom-20 right-4 z-[990] bg-surface-container-lowest border border-[rgba(169,180,185,0.2)] rounded-xl p-3 shadow-ambient space-y-1.5 pointer-events-auto hidden sm:block">
-          <p className="text-[11px] font-bold uppercase tracking-widest text-[#677177] mb-2">
-            Status
-          </p>
-          
-          {/* Prioritas Darurat - Ditampilkan pertama */}
-          <div className="flex items-center gap-2">
-            <span className="w-3 h-3 rounded-full flex-shrink-0" style={{ backgroundColor: '#dc2626' }} />
-            <span className="text-xs text-on-surface font-semibold">Prioritas Darurat</span>
-          </div>
-          
-          <div className="border-t border-[rgba(169,180,185,0.1)] my-1.5" />
-          
-          {/* Status Normal */}
-          {(Object.entries(STATUS_CONFIG) as [keyof typeof STATUS_CONFIG, typeof STATUS_CONFIG[keyof typeof STATUS_CONFIG]][]).map(
-            ([key, cfg]) => (
-              <div key={key} className="flex items-center gap-2">
-                <span
-                  className="w-3 h-3 rounded-full flex-shrink-0"
-                  style={{ backgroundColor: cfg.color }}
-                />
-                <span className="text-xs text-on-surface font-medium">{cfg.label}</span>
-              </div>
-            )
-          )}
-          
-          <div className="border-t border-[rgba(169,180,185,0.1)] mt-2 pt-2">
-            <p className="text-[11px] text-muted-foreground leading-tight">
-              Prioritas: Skor ≥50
-            </p>
-          </div>
+        <div className="absolute bottom-20 right-4 z-[990] hidden sm:block">
+          <MapLegend />
         </div>
       </div>
     </div>

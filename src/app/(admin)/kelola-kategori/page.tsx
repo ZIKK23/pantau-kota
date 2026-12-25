@@ -162,7 +162,7 @@ function ConfirmDeleteModal({
 }) {
   return (
     <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 px-4">
-      <div className="bg-surface-container-lowest rounded-3xl shadow-ambient w-full max-w-sm overflow-hidden">
+      <div className="bg-surface-container-lowest rounded-2xl shadow-ambient w-full max-w-sm overflow-hidden">
         <div className="p-6 space-y-4">
           <div className="w-12 h-12 mx-auto bg-error/10 rounded-2xl flex items-center justify-center">
             <AlertTriangle className="w-6 h-6 text-error" strokeWidth={1.5} />
@@ -320,9 +320,6 @@ export default function KelolaKategoriPage() {
     }
   };
 
-  const aktifCount    = kategoriList.filter((k) => k.isActive).length;
-  const nonaktifCount = kategoriList.filter((k) => !k.isActive).length;
-
   return (
     <div className="w-full min-h-screen overflow-x-hidden bg-surface">
       {/* Toast */}
@@ -342,45 +339,20 @@ export default function KelolaKategoriPage() {
 
       <div className="max-w-7xl mx-auto w-full p-4 sm:p-6 lg:p-8">
 
-        {/* ── Header ────────────────────────────────────────────────────── */}
-        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6 sm:mb-8">
-          <div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-on-surface mb-1">
-              Kelola Kategori
-            </h1>
-            <p className="text-sm text-muted-foreground">
-              Atur kategori laporan yang tersedia di peta dan form pelaporan warga
-            </p>
-          </div>
+        <div className="flex items-center justify-between gap-4 mb-6 sm:pr-16">
+          <h1 className="text-2xl sm:text-3xl font-display font-semibold text-on-surface">Kategori</h1>
           <button
             onClick={() => { setEditTarget(null); setShowForm(true); }}
-            className="flex items-center gap-2 px-5 py-3 bg-primary hover:bg-primary-dim text-white rounded-xl text-sm font-semibold transition-colors shadow-ambient self-start"
+            className="flex items-center gap-2 px-4 h-11 bg-primary hover:bg-primary-dim text-white rounded-xl text-sm font-semibold transition-colors"
           >
             <Plus className="w-4 h-4" strokeWidth={2.5} />
-            Tambah Kategori
+            Tambah
           </button>
-        </div>
-
-        {/* ── Stat Strip ────────────────────────────────────────────────── */}
-        <div className="grid grid-cols-3 gap-3 mb-6">
-          {[
-            { label: 'Total Kategori',  value: kategoriList.length, color: 'text-on-surface' },
-            { label: 'Aktif',           value: aktifCount,           color: 'text-[#006d4a]' },
-            { label: 'Nonaktif',        value: nonaktifCount,        color: 'text-muted-foreground' },
-          ].map((s) => (
-            <div
-              key={s.label}
-              className="bg-surface-container-lowest rounded-2xl shadow-ambient p-4 text-center"
-            >
-              <p className={`text-2xl font-display font-bold ${s.color}`}>{s.value}</p>
-              <p className="text-xs text-muted-foreground mt-0.5 font-medium">{s.label}</p>
-            </div>
-          ))}
         </div>
 
         {/* ── Form Tambah (inline, bukan modal) ────────────────────────── */}
         {showForm && !editTarget && (
-          <div className="bg-surface-container-lowest rounded-3xl shadow-ambient p-5 sm:p-6 mb-6">
+          <div className="bg-surface-container-lowest rounded-2xl shadow-ambient p-5 sm:p-6 mb-6">
             <div className="flex items-center justify-between mb-4">
               <h2 className="font-display font-semibold text-on-surface text-base">
                 Tambah Kategori Baru
@@ -409,7 +381,7 @@ export default function KelolaKategoriPage() {
 
         {/* ── Empty State ───────────────────────────────────────────────── */}
         {!isPageLoading && kategoriList.length === 0 && (
-          <div className="bg-surface-container-lowest rounded-3xl shadow-ambient p-12 text-center">
+          <div className="bg-surface-container-lowest rounded-2xl shadow-ambient p-12 text-center">
             <div className="w-16 h-16 mx-auto mb-4 bg-surface-container-low rounded-full flex items-center justify-center">
               <Tag className="w-8 h-8 text-on-surface/30" strokeWidth={1} />
             </div>
@@ -422,12 +394,12 @@ export default function KelolaKategoriPage() {
 
         {/* ── Daftar Kategori ───────────────────────────────────────────── */}
         {!isPageLoading && kategoriList.length > 0 && (
-          <div className="space-y-3">
+          <div className="grid grid-cols-1 xl:grid-cols-2 gap-3">
             {kategoriList.map((kat) => (
-              <div key={kat.id}>
+              <div key={kat.id} className={editTarget?.id === kat.id ? 'xl:col-span-2' : undefined}>
                 {/* Form Edit inline (menggantikan kartu) */}
                 {editTarget?.id === kat.id ? (
-                  <div className="bg-surface-container-lowest rounded-3xl shadow-ambient p-5 sm:p-6">
+                  <div className="bg-surface-container-lowest rounded-2xl shadow-ambient p-5 sm:p-6">
                     <div className="flex items-center justify-between mb-4">
                       <h2 className="font-display font-semibold text-on-surface text-base">
                         Edit Kategori
@@ -449,11 +421,11 @@ export default function KelolaKategoriPage() {
                 ) : (
                   /* ── Kartu Kategori ── */
                   <div
-                    className={`bg-surface-container-lowest rounded-3xl shadow-ambient overflow-hidden transition-all ${
+                    className={`bg-surface-container-lowest rounded-2xl shadow-ambient overflow-hidden transition-all ${
                       !kat.isActive ? 'opacity-60' : ''
                     }`}
                   >
-                    <div className="p-4 sm:p-5 flex items-center gap-4">
+                    <div className="p-3 sm:p-4 flex items-center gap-3 sm:gap-4">
                       {/* Icon */}
                       <div
                         className="w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0 bg-primary/10"
@@ -468,7 +440,7 @@ export default function KelolaKategoriPage() {
                       {/* Info */}
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="font-semibold text-on-surface text-sm sm:text-base truncate">
+                          <span className="font-semibold text-on-surface text-sm sm:text-base leading-snug">
                             {kat.nama}
                           </span>
                           {!kat.isActive && (
@@ -483,20 +455,23 @@ export default function KelolaKategoriPage() {
                       </div>
 
                       {/* Aksi */}
-                      <div className="flex items-center gap-1.5 flex-shrink-0">
+                      <div className="flex items-center flex-shrink-0">
                         {/* Toggle aktif */}
                         <button
                           onClick={() => handleToggle(kat)}
                           disabled={toggling === kat.id}
+                          role="switch"
+                          aria-checked={kat.isActive}
+                          aria-label={`Kategori ${kat.nama} aktif`}
                           title={kat.isActive ? 'Nonaktifkan' : 'Aktifkan'}
                           className="p-2 rounded-xl hover:bg-surface-container-low text-muted-foreground hover:text-on-surface transition-colors disabled:opacity-40"
                         >
                           {toggling === kat.id ? (
                             <Loader2 className="w-5 h-5 animate-spin" />
                           ) : kat.isActive ? (
-                            <ToggleRight className="w-5 h-5 text-[#006d4a]" strokeWidth={1.5} />
+                            <ToggleRight className="w-7 h-7 text-[#006d4a]" strokeWidth={1.5} />
                           ) : (
-                            <ToggleLeft className="w-5 h-5" strokeWidth={1.5} />
+                            <ToggleLeft className="w-7 h-7" strokeWidth={1.5} />
                           )}
                         </button>
 
@@ -504,7 +479,8 @@ export default function KelolaKategoriPage() {
                         <button
                           onClick={() => { setShowForm(false); setEditTarget(kat); }}
                           title="Edit"
-                          className="p-2 rounded-xl hover:bg-surface-container-low text-muted-foreground hover:text-on-surface transition-colors"
+                          aria-label={`Edit ${kat.nama}`}
+                          className="p-2.5 rounded-xl hover:bg-surface-container-low text-muted-foreground hover:text-on-surface transition-colors"
                         >
                           <Pencil className="w-4 h-4" strokeWidth={1.5} />
                         </button>
@@ -512,6 +488,7 @@ export default function KelolaKategoriPage() {
                         {/* Hapus (hanya jika tidak ada laporan) */}
                         <button
                           onClick={() => setDeleteTarget(kat)}
+                          aria-label={`Hapus ${kat.nama}`}
                           title={
                             kat._count.laporan > 0
                               ? `Tidak dapat dihapus (${kat._count.laporan} laporan terkait)`
@@ -531,13 +508,6 @@ export default function KelolaKategoriPage() {
           </div>
         )}
 
-        {/* ── Keterangan Sinkronisasi ───────────────────────────────────── */}
-        {!isPageLoading && kategoriList.length > 0 && (
-          <p className="text-xs text-muted-foreground text-center mt-6 leading-relaxed">
-            Kategori yang <span className="font-semibold">Aktif</span> akan otomatis
-            tampil sebagai filter di peta warga, peta admin, dan form buat laporan.
-          </p>
-        )}
       </div>
     </div>
   );

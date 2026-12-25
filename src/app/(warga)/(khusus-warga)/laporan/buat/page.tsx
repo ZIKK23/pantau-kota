@@ -154,95 +154,29 @@ export default function BuatLaporanPage() {
         <button
           onClick={() => router.back()}
           className="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-lowest hover:bg-surface-container-low text-on-surface transition-colors shadow-ambient"
-          title="Kembali"
+          aria-label="Kembali"
         >
           <ArrowLeft className="w-5 h-5" strokeWidth={2} />
         </button>
-        <div>
-          <p className="text-[11px] uppercase tracking-widest text-muted-foreground font-semibold">
-            Laporan Baru
-          </p>
-          <h1 className="text-2xl sm:text-3xl font-display font-semibold text-on-surface leading-tight">
-            Buat Laporan
-          </h1>
-        </div>
+        <h1 className="text-2xl sm:text-3xl font-display font-semibold text-on-surface leading-tight">
+          Lapor
+        </h1>
       </div>
 
-      <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+      <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
         
         {/* KOLOM KIRI (Info & Foto) */}
-        <div className="lg:col-span-7 space-y-8">
-          {/* Informasi Laporan */}
-          <section className="space-y-5 bg-surface-container-lowest p-5 sm:p-6 rounded-2xl shadow-ambient">
-            <p className="text-[11px] uppercase tracking-widest text-muted-foreground font-bold border-b border-outline-variant/15 pb-3">
-              Informasi Laporan
-            </p>
-
-            {/* Kategori */}
-            <div className="space-y-2.5">
-              <label className="text-sm font-semibold text-on-surface">Kategori</label>
-              {kategoriList.length === 0 ? (
-                <div className="flex justify-center py-4"><Spinner size="sm" /></div>
-              ) : (
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                  {kategoriList.map((k) => (
-                    <button
-                      key={k.id}
-                      type="button"
-                      onClick={() => setKategoriId(k.id)}
-                      className={`flex items-center gap-2 px-3 py-3 rounded-xl text-sm font-medium transition-all text-left ${
-                        kategoriId === k.id
-                          ? 'bg-primary text-white shadow-md'
-                          : 'bg-surface-container-low text-on-surface hover:bg-surface-container-high'
-                      }`}
-                    >
-                      <DynamicIcon iconName={k.icon ?? 'AlertCircle'} className="w-4 h-4 shrink-0" strokeWidth={1.5} />
-                      <span className="text-xs leading-snug">{k.nama}</span>
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* Judul */}
-            <div className="space-y-2.5">
-              <label className="text-sm font-semibold text-on-surface">Judul</label>
-              <input
-                type="text"
-                value={judul}
-                onChange={(e) => setJudul(e.target.value)}
-                placeholder="Contoh: Jalan berlubang di Sudirman..."
-                maxLength={100}
-                className="w-full bg-surface-container-low border border-transparent focus:border-primary px-4 py-3 rounded-xl text-sm text-on-surface placeholder:text-muted-foreground outline-none transition-colors"
-              />
-            </div>
-
-            {/* Deskripsi */}
-            <div className="space-y-2.5">
-              <label className="text-sm font-semibold text-on-surface">Deskripsi</label>
-              <textarea
-                value={deskripsi}
-                onChange={(e) => setDeskripsi(e.target.value)}
-                placeholder="Jelaskan detail masalah yang Anda temukan (lokasi patokan, tingkat bahaya, dll)..."
-                maxLength={1000}
-                rows={5}
-                className="w-full bg-surface-container-low border border-transparent focus:border-primary px-4 py-3 rounded-xl text-sm text-on-surface placeholder:text-muted-foreground outline-none transition-colors resize-none leading-relaxed"
-              />
-            </div>
-          </section>
-
+        <div className="lg:col-span-7 space-y-4 sm:space-y-6">
           {/* Foto */}
           <section className="space-y-4 bg-surface-container-lowest p-5 sm:p-6 rounded-2xl shadow-ambient">
-            <div className="flex items-center justify-between border-b border-outline-variant/15 pb-3">
-              <p className="text-[11px] uppercase tracking-widest text-muted-foreground font-bold">
-                Bukti Foto
-              </p>
+            <div className="flex items-center justify-between">
+              <p className="font-semibold text-on-surface">Foto</p>
               <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface">
                 {fotoFiles.length}/3
               </span>
             </div>
 
-            <div className="flex gap-3 flex-wrap pt-2">
+            <div className="flex gap-3 flex-wrap">
               {fotoPreviews.map((url, i) => (
                 <div key={i} className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden bg-surface-container-low shrink-0 shadow-sm animate-in fade-in zoom-in-95 duration-200 motion-reduce:animate-none">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -263,19 +197,19 @@ export default function BuatLaporanPage() {
                   <button
                     type="button"
                     onClick={() => setIsCameraOpen(true)}
-                    className="w-24 h-24 sm:w-28 sm:h-28 rounded-xl border-2 border-dashed border-outline-variant/30 hover:border-primary/50 bg-surface-container-lowest hover:bg-primary/5 flex flex-col items-center justify-center gap-2 text-muted-foreground hover:text-primary transition-all shrink-0"
+                    className="w-24 h-24 sm:w-28 sm:h-28 rounded-xl border-2 border-dashed border-outline-variant hover:border-primary/50 bg-surface-container-lowest hover:bg-primary/5 flex flex-col items-center justify-center gap-2 text-muted-foreground hover:text-primary transition-all shrink-0"
                   >
                     <Camera className="w-6 h-6" strokeWidth={1.5} />
-                    <span className="text-[11px] font-semibold">Kamera</span>
+                    <span className="text-xs font-semibold">Kamera</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="w-24 h-24 sm:w-28 sm:h-28 rounded-xl border-2 border-dashed border-outline-variant/30 hover:border-primary/50 bg-surface-container-lowest hover:bg-primary/5 flex flex-col items-center justify-center gap-2 text-muted-foreground hover:text-primary transition-all shrink-0"
+                    className="w-24 h-24 sm:w-28 sm:h-28 rounded-xl border-2 border-dashed border-outline-variant hover:border-primary/50 bg-surface-container-lowest hover:bg-primary/5 flex flex-col items-center justify-center gap-2 text-muted-foreground hover:text-primary transition-all shrink-0"
                   >
                     <ImageIcon className="w-6 h-6" strokeWidth={1.5} />
-                    <span className="text-[11px] font-semibold">Galeri</span>
+                    <span className="text-xs font-semibold">Galeri</span>
                   </button>
                 </div>
               )}
@@ -290,18 +224,74 @@ export default function BuatLaporanPage() {
               className="hidden"
             />
           </section>
+
+          {/* Informasi Laporan */}
+          <section className="space-y-5 bg-surface-container-lowest p-5 sm:p-6 rounded-2xl shadow-ambient">
+            {/* Kategori */}
+            <div className="space-y-2.5">
+              <p id="label-kategori" className="font-semibold text-on-surface">Apa masalahnya?</p>
+              {kategoriList.length === 0 ? (
+                <div className="flex justify-center py-4"><Spinner size="sm" /></div>
+              ) : (
+                <div role="group" aria-labelledby="label-kategori" className="grid grid-cols-3 gap-2 sm:gap-3">
+                  {kategoriList.map((k) => (
+                    <button
+                      key={k.id}
+                      type="button"
+                      onClick={() => setKategoriId(k.id)}
+                      aria-pressed={kategoriId === k.id}
+                      className={`flex flex-col items-center justify-center gap-2 px-1.5 py-4 min-h-24 rounded-xl font-medium transition-colors text-center ${
+                        kategoriId === k.id
+                          ? 'bg-primary text-white shadow-md'
+                          : 'bg-surface-container-low text-on-surface hover:bg-surface-container-high'
+                      }`}
+                    >
+                      <DynamicIcon iconName={k.icon ?? 'AlertCircle'} className="w-6 h-6 shrink-0" strokeWidth={1.5} />
+                      <span className="text-xs sm:text-sm leading-tight">{k.nama}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Judul */}
+            <div className="space-y-2.5">
+              <label htmlFor="judul" className="font-semibold text-on-surface">Judul</label>
+              <input
+                id="judul"
+                type="text"
+                value={judul}
+                onChange={(e) => setJudul(e.target.value)}
+                placeholder="Jalan berlubang di Jl. Riau"
+                maxLength={100}
+                className="w-full bg-surface-container-low border border-transparent focus:border-primary px-4 py-3 rounded-xl text-sm text-on-surface placeholder:text-muted-foreground outline-none transition-colors"
+              />
+            </div>
+
+            {/* Deskripsi */}
+            <div className="space-y-2.5">
+              <label htmlFor="deskripsi" className="font-semibold text-on-surface">Cerita singkat</label>
+              <textarea
+                id="deskripsi"
+                value={deskripsi}
+                onChange={(e) => setDeskripsi(e.target.value)}
+                placeholder="Patokan lokasi, tingkat bahaya"
+                maxLength={1000}
+                rows={4}
+                className="w-full bg-surface-container-low border border-transparent focus:border-primary px-4 py-3 rounded-xl text-sm text-on-surface placeholder:text-muted-foreground outline-none transition-colors resize-none leading-relaxed"
+              />
+            </div>
+          </section>
         </div>
 
         {/* KOLOM KANAN (Lokasi & Submit) */}
-        <div className="lg:col-span-5 space-y-8">
-          <div className="lg:sticky lg:top-20 space-y-8">
+        <div className="lg:col-span-5">
+          <div className="space-y-4 sm:space-y-6">
             {/* Lokasi */}
             <section className="space-y-4 bg-surface-container-lowest p-5 sm:p-6 rounded-2xl shadow-ambient">
-              <p className="text-[11px] uppercase tracking-widest text-muted-foreground font-bold border-b border-outline-variant/15 pb-3">
-                Lokasi Kejadian
-              </p>
-              
-              <div className="pt-2">
+              <p className="font-semibold text-on-surface">Lokasi</p>
+
+              <div>
                 <LocationPicker
                   value={lokasi ? { latitude: lokasi.latitude, longitude: lokasi.longitude } : null}
                   onChange={(coords) => setLokasi(coords)}
@@ -309,11 +299,7 @@ export default function BuatLaporanPage() {
               </div>
 
               {lokasi?.alamat && (
-                <div className="mt-4 p-3 bg-surface-container-low rounded-xl">
-                  <p className="text-sm text-on-surface leading-relaxed font-medium">
-                    {lokasi.alamat}
-                  </p>
-                </div>
+                <p className="text-sm text-on-surface leading-relaxed font-medium">{lokasi.alamat}</p>
               )}
             </section>
 
@@ -331,7 +317,7 @@ export default function BuatLaporanPage() {
               ) : (
                 <>
                   <Send className="w-5 h-5" strokeWidth={2} />
-                  Kirim Laporan
+                  Kirim
                 </>
               )}
             </button>

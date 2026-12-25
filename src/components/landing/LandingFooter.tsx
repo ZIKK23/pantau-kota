@@ -21,7 +21,7 @@ export default function LandingFooter() {
           {PINS.map(([x, y, status]) => {
             const [px, py] = onMap(x, y);
             return (
-              <g key={`${x}-${y}`} className={y < 480 ? "hidden lg:block" : undefined} transform={`translate(${px} ${py})`}>
+              <g key={`${x}-${y}`} className={y < 480 ? "hidden lg:block" : y < 600 ? "hidden sm:block" : undefined} transform={`translate(${px} ${py})`}>
                 <ellipse className="footer-ring" rx="30" ry="30" fill={STATUS_CONFIG[status].color} opacity="0.35" />
                 <svg x="-17" y="-44" width="34" height="44" viewBox="0 0 40 52" overflow="visible" className="footer-pin">
                   <MapPinShape color={STATUS_CONFIG[status].color} />
@@ -34,7 +34,7 @@ export default function LandingFooter() {
 
       <div className="relative w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 lg:pt-0 pb-8 flex-1 flex flex-col">
         <div className="lg:my-auto">
-          <h2 className="font-display text-5xl sm:text-7xl font-extrabold tracking-[-0.02em] max-w-2xl text-balance">
+          <h2 className="font-display text-[min(3rem,12vw)] leading-[1.05] sm:text-7xl font-extrabold tracking-[-0.02em] max-w-2xl text-balance">
             Ada yang rusak di jalan Anda?
           </h2>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">

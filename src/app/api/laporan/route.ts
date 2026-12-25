@@ -18,6 +18,8 @@ export async function GET(req: NextRequest) {
     const kategoriId = searchParams.get('kategoriId');
     const search = searchParams.get('search');
     const adminView = searchParams.get('adminView') === 'true';
+    // Halaman kelola laporan butuh arsip lengkap, bukan hanya yang tampil di peta
+    const semua = session?.user?.role === 'ADMIN' && searchParams.get('semua') === 'true';
 
     // Hitung waktu 24 jam yang lalu
     const twentyFourHoursAgo = new Date(Date.now() - 24 * 60 * 60 * 1000);
@@ -79,7 +81,7 @@ export async function GET(req: NextRequest) {
           
           // ✨ AUTO-HIDE: Exclude laporan SELESAI > 24 jam dari peta
           // Logic: Tampilkan jika (BELUM SELESAI) ATAU (SELESAI tapi < 24 jam)
-          {
+          semua ? {} : {
             OR: [
               // Tampilkan semua laporan yang belum selesai
               { status: { not: 'SELESAI' } },

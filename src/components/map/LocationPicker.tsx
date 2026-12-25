@@ -5,7 +5,7 @@ import { MapContainer, TileLayer, Marker, useMapEvents, useMap } from 'react-lea
 import 'leaflet/dist/leaflet.css';
 import { MapPin, LocateFixed, Loader2 } from 'lucide-react';
 import { useGeolocation } from '@/hooks/useGeolocation';
-import { initLeafletIcons, OSM_TILE_URL, OSM_ATTRIBUTION } from '@/lib/map';
+import { initLeafletIcons, OSM_TILE_URL, OSM_ATTRIBUTION, MAP_DEFAULT_CENTER } from '@/lib/map';
 
 // Inisialisasi icon Leaflet (mencegah broken image di Next.js)
 initLeafletIcons();
@@ -96,12 +96,12 @@ export default function LocationPicker({ value, onChange }: LocationPickerProps)
 
   const center: [number, number] = value
     ? [value.latitude, value.longitude]
-    : [-6.2, 106.816];
+    : MAP_DEFAULT_CENTER;
 
   return (
     <div className="space-y-3">
       <div
-        className="relative rounded-[0.375rem] overflow-hidden bg-surface-container-low"
+        className="relative rounded-xl overflow-hidden bg-surface-container-low"
         style={{ height: 320 }}
       >
         <MapContainer
@@ -136,7 +136,7 @@ export default function LocationPicker({ value, onChange }: LocationPickerProps)
           type="button"
           onClick={handleGpsClick}
           disabled={loading}
-          className="absolute bottom-3 right-3 z-[1000] flex items-center gap-1.5 bg-surface-container-lowest text-on-surface px-3 py-2 rounded-[0.375rem] shadow-ambient text-sm font-semibold hover:bg-surface-container-low disabled:opacity-50 transition-colors"
+          className="absolute top-3 right-3 z-[1000] flex items-center gap-1.5 bg-surface-container-lowest text-on-surface px-3 h-10 rounded-xl shadow-ambient text-sm font-semibold hover:bg-surface-container-low disabled:opacity-50 transition-colors"
         >
           {loading ? (
             <Loader2 className="w-4 h-4 animate-spin" strokeWidth={1.5} />
@@ -153,14 +153,9 @@ export default function LocationPicker({ value, onChange }: LocationPickerProps)
           <MapPin className="w-3.5 h-3.5 shrink-0" strokeWidth={1.5} /> {error}
         </p>
       )}
-      {value && (
-        <p className="text-[11px] uppercase tracking-widest text-muted-foreground">
-          {value.latitude.toFixed(6)}, {value.longitude.toFixed(6)}
-        </p>
+      {!value && !loading && (
+        <p className="text-sm text-muted-foreground">Ketuk peta untuk menandai.</p>
       )}
-      <p className="text-sm text-muted-foreground">
-        Klik peta atau seret ikon (marker) untuk menyesuaikan titik lokasi.
-      </p>
     </div>
   );
 }

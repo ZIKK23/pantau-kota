@@ -1,9 +1,11 @@
 import Link from 'next/link';
 import { prisma } from '@/lib/prisma';
-import { DynamicIcon } from '@/components/ui/DynamicIcon';
+import { ArrowRight } from 'lucide-react';
 import DashboardCharts from '@/components/admin/DashboardCharts';
 import DashboardStatCards from '@/components/admin/DashboardStatCards';
-import StatusBadge from '@/components/ui/Badge';
+import PrioritasScore from '@/components/laporan/PrioritasScore';
+import { LaporanPhotoCard, LaporanRow } from '@/components/laporan/LaporanCards';
+import { calculatePriorityScore } from '@/lib/utils';
 import { HOURS_24_MS } from '@/lib/constants';
 import { STATUS_CONFIG } from '@/types/laporan';
 
@@ -23,24 +25,38 @@ async function getDashboardStats() {
     prisma.user.count({ where: { role: 'WARGA' } }),
   ]);
 
-  const laporanTerbaru = await prisma.laporan.findMany({
-    take: 5,
-    orderBy: { createdAt: 'desc' },
-    select: {
-      id: true,
-      judul: true,
-      status: true,
-      createdAt: true,
-      kategori: { select: { nama: true, icon: true } },
-      user: { select: { name: true } },
-    },
-  });
+  const select = {
+    id: true,
+    judul: true,
+    alamat: true,
+    status: true,
+    prioritas: true,
+    voteCount: true,
+    foto: true,
+    createdAt: true,
+    kategori: { select: { nama: true, icon: true } },
+    _count: { select: { komentar: true } },
+  } as const;
+  const [laporanTerbaru, belumDitangani] = await Promise.all([
+    prisma.laporan.findMany({ take: 5, orderBy: { createdAt: 'desc' }, select }),
+    // Skor hanya bergantung pada suara dan umur, jadi tiga teratas pasti ada
+    // di antara tiga puluh paling banyak didukung atau tiga puluh paling lama.
+    Promise.all([
+      prisma.laporan.findMany({ where: { status: 'MENUNGGU' }, take: 30, orderBy: { voteCount: 'desc' }, select }),
+      prisma.laporan.findMany({ where: { status: 'MENUNGGU' }, take: 30, orderBy: { createdAt: 'asc' }, select }),
+    ]),
+  ]);
+  const skor = (l: (typeof laporanTerbaru)[number]) =>
+    calculatePriorityScore(l.voteCount, l.createdAt) + (l.prioritas ? 1e6 : 0);
+  const perluDitangani = Array.from(new Map(belumDitangani.flat().map((l) => [l.id, l])).values())
+    .sort((a, b) => skor(b) - skor(a))
+    .slice(0, 3);
 
   const now = Date.now();
   const [kategori, laporanTrend] = await Promise.all([
     prisma.kategori.findMany({
       where: { laporan: { some: {} } },
-      select: { nama: true, _count: { select: { laporan: true } } },
+      select: { nama: true, icon: true, _count: { select: { laporan: true } } },
       orderBy: { laporan: { _count: 'desc' } },
       take: 6,
     }),
@@ -57,13 +73,13 @@ async function getDashboardStats() {
   }
 
   return {
-    totalLaporan, menunggu, diproses, selesai, totalUser, laporanTerbaru,
+    totalLaporan, menunggu, diproses, selesai, totalUser, laporanTerbaru, perluDitangani,
     statusData: [
       { name: STATUS_CONFIG.MENUNGGU.label, value: menunggu, color: STATUS_CONFIG.MENUNGGU.color },
       { name: STATUS_CONFIG.DIPROSES.label, value: diproses, color: STATUS_CONFIG.DIPROSES.color },
       { name: STATUS_CONFIG.SELESAI.label, value: selesai, color: STATUS_CONFIG.SELESAI.color },
     ],
-    kategoriData: kategori.map((k) => ({ nama: k.nama, total: k._count.laporan })),
+    kategoriData: kategori.map((k) => ({ nama: k.nama, icon: k.icon, total: k._count.laporan })),
     trendData: Array.from({ length: TREND_DAYS }, (_, i) => {
       const label = formatHari(new Date(now - (TREND_DAYS - 1 - i) * HOURS_24_MS));
       return { label, total: perHari.get(label) ?? 0 };
@@ -75,18 +91,9 @@ export default async function DashboardPage() {
   const stats = await getDashboardStats();
 
   return (
-    <div className="p-4 sm:p-8 space-y-8">
-      {/* Header */}
-      <div>
-        <h1 className="text-3xl font-display font-semibold text-on-surface tracking-tight">
-          Dashboard
-        </h1>
-        <p className="text-sm text-[#677177] mt-1">
-          Ringkasan aktivitas pelaporan warga
-        </p>
-      </div>
+    <div className="p-4 sm:p-6 lg:p-8 space-y-8">
+      <h1 className="text-2xl sm:text-3xl font-display font-semibold text-on-surface">Dashboard</h1>
 
-      {/* Stat Cards */}
       <DashboardStatCards
         totalLaporan={stats.totalLaporan}
         menunggu={stats.menunggu}
@@ -95,45 +102,51 @@ export default async function DashboardPage() {
         totalUser={stats.totalUser}
       />
 
+      {stats.perluDitangani.length > 0 && (
+        <section className="space-y-4">
+          <h2 className="font-display font-semibold text-on-surface text-lg">Perlu Ditangani</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:[&>:nth-child(3)]:hidden xl:[&>:nth-child(3)]:flex">
+            {stats.perluDitangani.map((l) => (
+              <LaporanPhotoCard
+                key={l.id}
+                item={l}
+                href={`/dashboard/laporan/${l.id}`}
+                aksi={<PrioritasScore voteCount={l.voteCount} createdAt={l.createdAt.toISOString()} />}
+              />
+            ))}
+          </div>
+        </section>
+      )}
+
       <DashboardCharts
         statusData={stats.statusData}
         kategoriData={stats.kategoriData}
         trendData={stats.trendData}
       />
 
-      {/* Laporan Terbaru */}
-      <div className="bg-surface-container-low rounded-xl p-4 sm:p-6 overflow-hidden">
-        <div className="mb-4 px-2">
-          <h2 className="font-display font-semibold text-on-surface text-lg">
-            Laporan Terbaru
-          </h2>
+      <section className="space-y-4">
+        <div className="flex items-center justify-between">
+          <h2 className="font-display font-semibold text-on-surface text-lg">Terbaru</h2>
+          <Link
+            href="/kelola-laporan"
+            className="inline-flex items-center gap-1 py-2 text-sm font-semibold text-primary hover:text-primary-dim transition-colors"
+          >
+            Semua
+            <ArrowRight className="w-4 h-4" strokeWidth={2} />
+          </Link>
         </div>
-        <div className="space-y-3">
-          {stats.laporanTerbaru.length === 0 && (
-            <p className="py-8 text-sm text-[#677177] text-center bg-surface-container-lowest rounded-xl">
-              Belum ada laporan masuk
-            </p>
-          )}
-          {stats.laporanTerbaru.map((l) => (
-              <Link key={l.id} href={`/dashboard/laporan/${l.id}`} className="p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-4 bg-surface-container-lowest hover:-translate-y-0.5 shadow-[0_8px_30px_rgba(42,52,57,0.04)] transition-all">
-                <div className="flex items-start gap-4 min-w-0">
-                  <div className="mt-0.5 flex-shrink-0 p-2.5 bg-surface-container-low rounded-xl text-[#677177]">
-                    <DynamicIcon iconName={l.kategori.icon} className="w-5 h-5 flex-shrink-0" strokeWidth={1.5} />
-                  </div>
-                  <div className="min-w-0 flex flex-col justify-center">
-                    <p className="text-sm font-bold text-on-surface truncate">{l.judul}</p>
-                    <p className="text-[11px] font-semibold uppercase tracking-widest text-[#677177] mt-1">
-                      {l.user.name} - {l.kategori.nama}
-                    </p>
-                  </div>
-                </div>
-                <div className="flex-shrink-0">
-                  <StatusBadge status={l.status} />
-                </div>
-              </Link>
-          ))}
-        </div>
-      </div>
+        {stats.laporanTerbaru.length === 0 ? (
+          <p className="py-8 text-sm text-muted-foreground text-center bg-surface-container-lowest rounded-2xl">
+            Belum ada laporan
+          </p>
+        ) : (
+          <div className="space-y-3">
+            {stats.laporanTerbaru.map((l) => (
+              <LaporanRow key={l.id} item={l} href={`/dashboard/laporan/${l.id}`} />
+            ))}
+          </div>
+        )}
+      </section>
     </div>
   );
 }

@@ -9,10 +9,8 @@ import {
   BarChart,
   Bar,
   XAxis,
-  YAxis,
-  AreaChart,
-  Area,
 } from 'recharts';
+import { DynamicIcon } from '@/components/ui/DynamicIcon';
 
 interface StatusDatum {
   name: string;
@@ -22,6 +20,7 @@ interface StatusDatum {
 
 interface KategoriDatum {
   nama: string;
+  icon: string | null;
   total: number;
 }
 
@@ -69,11 +68,8 @@ export default function DashboardCharts({
         <div className="bg-surface-container-lowest rounded-2xl p-6 shadow-ambient">
           <div className="mb-4">
             <h3 className="font-display font-semibold text-on-surface text-lg">
-              Distribusi Status
+              Status
             </h3>
-            <p className="text-[11px] font-bold uppercase tracking-widest text-[#677177] mt-1">
-              Sebaran Laporan Berdasarkan Status
-            </p>
           </div>
 
           {totalLaporan === 0 ? (
@@ -156,11 +152,8 @@ export default function DashboardCharts({
         <div className="bg-surface-container-lowest rounded-2xl p-6 shadow-ambient">
           <div className="mb-4">
             <h3 className="font-display font-semibold text-on-surface text-lg">
-              Laporan per Kategori
+              Kategori
             </h3>
-            <p className="text-[11px] font-bold uppercase tracking-widest text-[#677177] mt-1">
-              Top Kategori Paling Banyak Dilaporkan
-            </p>
           </div>
 
           {kategoriData.length === 0 ? (
@@ -168,105 +161,56 @@ export default function DashboardCharts({
               <p className="text-sm text-[#677177]">Belum ada data</p>
             </div>
           ) : (
-            <div className="h-64">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart
-                  data={kategoriData}
-                  layout="vertical"
-                  margin={{ top: 4, right: 16, bottom: 4, left: 0 }}
-                >
-                  <XAxis
-                    type="number"
-                    tick={LABEL_STYLE}
-                    axisLine={false}
-                    tickLine={false}
-                    allowDecimals={false}
-                  />
-                  <YAxis
-                    type="category"
-                    dataKey="nama"
-                    tick={LABEL_STYLE}
-                    axisLine={false}
-                    tickLine={false}
-                    width={100}
-                  />
-                  <Tooltip
-                    cursor={{ fill: '#f0f4f7' }}
-                    contentStyle={TOOLTIP_STYLE}
-                    formatter={(value) => [`${value} laporan`, 'Total']}
-                  />
-                  <Bar
-                    dataKey="total"
-                    fill="#426464"
-                    radius={[0, 6, 6, 0]}
-                    barSize={18}
-                  />
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
+            <ul className="space-y-4">
+              {kategoriData.map((k) => (
+                <li key={k.nama} className="flex items-center gap-3">
+                  <span className="w-9 h-9 shrink-0 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+                    <DynamicIcon iconName={k.icon} className="w-4 h-4" strokeWidth={1.75} />
+                  </span>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex justify-between gap-3 text-sm">
+                      <span className="truncate text-on-surface">{k.nama}</span>
+                      <span className="font-bold tabular-nums text-on-surface">{k.total}</span>
+                    </div>
+                    <div className="mt-1.5 h-2 rounded-full bg-surface-container-low overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-primary"
+                        style={{ width: `${(k.total / kategoriData[0].total) * 100}%` }}
+                      />
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
           )}
         </div>
       </div>
 
       {/* Row 2: Trend 30 Hari — Area Chart Full Width */}
       <div className="bg-surface-container-lowest rounded-2xl p-6 shadow-ambient">
-        <div className="mb-4 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
-          <div>
-            <h3 className="font-display font-semibold text-on-surface text-lg">
-              Trend Laporan Masuk
-            </h3>
-            <p className="text-[11px] font-bold uppercase tracking-widest text-[#677177] mt-1">
-              30 Hari Terakhir
-            </p>
-          </div>
-          <p className="text-sm font-semibold text-[#677177]">
-            Total:{' '}
-            <span className="text-on-surface font-bold">
-              {trendData.reduce((acc, d) => acc + d.total, 0)}
-            </span>{' '}
-            laporan
-          </p>
+        <div className="mb-4 flex items-baseline justify-between gap-2">
+          <h3 className="font-display font-semibold text-on-surface text-lg">Laporan Masuk</h3>
+          <p className="text-sm text-muted-foreground">30 hari</p>
         </div>
 
-        <div className="h-64 sm:h-72">
+        <div className="h-48 sm:h-56">
           <ResponsiveContainer width="100%" height="100%">
-            <AreaChart
-              data={trendData}
-              margin={{ top: 8, right: 16, bottom: 4, left: 0 }}
-            >
-              <defs>
-                <linearGradient id="trendGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#426464" stopOpacity={0.35} />
-                  <stop offset="100%" stopColor="#426464" stopOpacity={0} />
-                </linearGradient>
-              </defs>
+            <BarChart data={trendData} margin={{ top: 4, right: 0, bottom: 0, left: 0 }}>
               <XAxis
                 dataKey="label"
                 tick={LABEL_STYLE}
-                axisLine={false}
+                axisLine={{ stroke: '#d9e1e6' }}
                 tickLine={false}
                 interval="preserveStartEnd"
-                minTickGap={24}
-              />
-              <YAxis
-                tick={LABEL_STYLE}
-                axisLine={false}
-                tickLine={false}
-                allowDecimals={false}
-                width={28}
+                minTickGap={32}
               />
               <Tooltip
+                cursor={{ fill: '#f0f4f7' }}
                 contentStyle={TOOLTIP_STYLE}
                 formatter={(value) => [`${value} laporan`, 'Masuk']}
               />
-              <Area
-                type="monotone"
-                dataKey="total"
-                stroke="#426464"
-                strokeWidth={2}
-                fill="url(#trendGradient)"
-              />
-            </AreaChart>
+              <Bar dataKey="total" fill="#426464" radius={[6, 6, 0, 0]} maxBarSize={24} />
+            </BarChart>
           </ResponsiveContainer>
         </div>
       </div>

@@ -4,7 +4,7 @@ City infrastructure reporting for Bandung. Residents report potholes, broken str
 
 **Live site:** https://pantau-kota.vercel.app
 
-![PantauKota landing page with report pins over a view of Bandung](docs/screenshots/landing.webp)
+![PantauKota landing page with report pins over an illustrated Bandung](docs/screenshots/landing.webp)
 
 ## What it does
 

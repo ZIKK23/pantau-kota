@@ -39,13 +39,35 @@ const SUPPORTERS = [
 const PIN_PATH = "M0 0C0 0 27 -28 27 -47A27 27 0 0 0 -27 -47C-27 -28 0 0 0 0Z";
 const BIRU = STATUS_CONFIG.DIPROSES.color;
 
+/** Kartu laporan yang statusnya ikut berubah; badge ditumpuk dan digilir GSAP. */
+function LaporanStatus() {
+  return (
+    <>
+      <div className="flex items-center justify-between">
+        <div className="grid [&>*]:[grid-area:1/1] justify-items-start">
+          <div className="journey-badge-0 invisible"><StatusBadge status="MENUNGGU" /></div>
+          <div className="journey-badge-1 invisible"><StatusBadge status="DIPROSES" /></div>
+          <div className="journey-badge-2"><StatusBadge status="SELESAI" /></div>
+        </div>
+        <span className="inline-flex items-center gap-1.5 text-base font-semibold text-primary tabular-nums">
+          <ThumbsUp className="w-4 h-4" strokeWidth={2} />
+          <span className="journey-count">{DUKUNGAN}</span>
+        </span>
+      </div>
+      <p className="mt-1.5 lg:mt-2 text-sm lg:text-base font-semibold text-on-surface leading-snug">
+        Aspal retak di Jl. Soekarno-Hatta
+      </p>
+    </>
+  );
+}
+
 /**
- * Markup menampilkan keadaan akhir (Selesai). GSAP yang memundurkannya ke awal,
- * jadi isi tetap utuh tanpa JS atau saat reduced motion.
+ * Markup menampilkan keadaan akhir (Selesai), GSAP yang memundurkannya ke awal.
+ * Di bawah lg, peta dan teks punya area sendiri: teks berganti di panel, tidak lewat di atas peta.
+ * Reduced motion di layar kecil: peta diam, lalu daftar langkah biasa.
  */
 export default function JourneySection() {
   const rootRef = useRef<HTMLElement>(null);
-  const countRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -58,20 +80,25 @@ export default function JourneySection() {
       },
       (context) => {
         const { desktop } = context.conditions as { desktop: boolean };
-        const line = desktop ? "center" : "75%";
+        const counters = gsap.utils.toArray<HTMLElement>(".journey-count", rootRef.current);
         const count = { value: 1 };
         const renderCount = () => {
-          if (countRef.current) countRef.current.textContent = String(Math.round(count.value));
+          counters.forEach((el) => (el.textContent = String(Math.round(count.value))));
         };
         renderCount();
 
         const origin = `${PX} ${PY}`;
         gsap.set(".journey-photo", { autoAlpha: 1 });
 
-        gsap
+        const tl = gsap
           .timeline({
             defaults: { ease: "none" },
-            scrollTrigger: { trigger: ".journey-steps", start: `top ${line}`, end: `bottom ${line}`, scrub: 0.5 },
+            scrollTrigger: {
+              trigger: ".journey-steps",
+              start: desktop ? "top center" : "top top",
+              end: desktop ? "bottom center" : "bottom bottom",
+              scrub: 0.5,
+            },
           })
           // Kamera mundur dari lokasi laporan sampai kotanya terlihat
           .fromTo(".journey-map", { scale: desktop ? 1.7 : 1.15, svgOrigin: origin }, { scale: 1, svgOrigin: origin, duration: 0.45 }, 0.1)
@@ -106,8 +133,16 @@ export default function JourneySection() {
           .from(".journey-note", { autoAlpha: 0, y: 8, duration: 0.05 }, 0.82)
           .set({}, {}, 1);
 
+        // Panel layar kecil: langkah lama hilang dulu, baru yang berikutnya masuk
+        if (!desktop) {
+          [0.26, 0.51, 0.78].forEach((at, i) => {
+            tl.to(`.journey-panel-${i}`, { autoAlpha: 0, y: -10, duration: 0.02 }, at - 0.02)
+              .fromTo(`.journey-panel-${i + 1}`, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.025 }, at);
+          });
+        }
+
         return () => {
-          if (countRef.current) countRef.current.textContent = String(DUKUNGAN);
+          counters.forEach((el) => (el.textContent = String(DUKUNGAN)));
         };
       }
     );
@@ -116,13 +151,21 @@ export default function JourneySection() {
   }, []);
 
   return (
-    <section id="cara-kerja" ref={rootRef} className="relative">
-      {/* Panggung selayar penuh: menempel sementara langkah lewat di atasnya */}
-      <div className="city-stage sticky top-0 h-[100svh] overflow-hidden bg-[#e8eeea]" aria-hidden="true">
-        {/* 66,7% = posisi pin. Di ponsel peta digeser supaya pin jatuh di tengah layar. */}
+    <section id="cara-kerja" ref={rootRef} className="relative bg-surface-container-lowest">
+      <h2 className="lg:hidden bg-primary text-white px-4 sm:px-6 py-16 sm:py-20 font-display text-4xl sm:text-6xl font-extrabold tracking-[-0.02em] text-balance">
+        Ikuti satu laporan sampai selesai
+      </h2>
+
+      {/* Panggung selayar penuh yang menempel selama cerita berjalan */}
+      <div
+        className="city-stage sticky top-0 h-[100svh] overflow-hidden bg-[#e8eeea] flex flex-col max-lg:landscape:flex-row max-lg:motion-reduce:relative max-lg:motion-reduce:h-[60svh]"
+        aria-hidden="true"
+      >
+        <div className="relative flex-1 min-w-0 min-h-0 overflow-hidden lg:static">
+        {/* 66,7% = posisi pin. Di layar kecil peta digeser supaya pin jatuh di tengah areanya. */}
         <svg
           viewBox="0 0 1200 750"
-          className="absolute max-w-none aspect-[8/5] top-1/2 -translate-y-1/2 h-full left-1/2 -translate-x-[66.7%] lg:h-auto lg:w-[max(100vw,160svh)] lg:left-auto lg:right-0 lg:translate-x-0"
+          className="absolute max-w-none aspect-[8/5] top-[58%] lg:top-1/2 -translate-y-1/2 h-[max(125%,94vw)] landscape:h-[max(125%,56vw)] max-lg:motion-reduce:!h-[max(125%,94vw)] left-1/2 -translate-x-[66.7%] lg:!h-auto lg:w-[max(100vw,160svh)] lg:left-auto lg:right-0 lg:translate-x-0"
         >
           <g className="journey-map">
             <CityMap mode="siang">
@@ -166,22 +209,29 @@ export default function JourneySection() {
           </g>
         </svg>
 
-        <div className="absolute left-4 right-4 top-4 lg:left-auto lg:right-8 lg:top-auto lg:bottom-8 lg:w-96 flex flex-col lg:flex-col-reverse gap-3">
-          <div className="bg-surface-container-lowest rounded-2xl shadow-[0_12px_40px_rgba(42,52,57,0.16)] p-4 lg:p-5">
-            <div className="flex items-center justify-between">
-              <div className="grid [&>*]:[grid-area:1/1] justify-items-start">
-                <div className="journey-badge-0 invisible"><StatusBadge status="MENUNGGU" /></div>
-                <div className="journey-badge-1 invisible"><StatusBadge status="DIPROSES" /></div>
-                <div className="journey-badge-2"><StatusBadge status="SELESAI" /></div>
+          <div className="journey-toast invisible lg:hidden absolute top-4 inset-x-4 mx-auto w-fit flex items-center gap-2.5 bg-on-surface text-white rounded-full px-4 py-2.5 shadow-[0_12px_30px_rgba(42,52,57,0.25)]">
+            <Bell className="w-4 h-4 shrink-0" strokeWidth={2} />
+            <p className="text-sm font-semibold">Laporan Anda sedang diproses</p>
+          </div>
+        </div>
+
+        <div className="lg:hidden motion-reduce:hidden shrink-0 landscape:w-[46%] bg-surface-container-lowest px-4 sm:px-6 pt-4 pb-6 sm:pt-6 sm:pb-8 flex flex-col landscape:justify-center">
+          <LaporanStatus />
+          <div className="mt-4 pt-4 sm:mt-5 sm:pt-5 border-t border-outline-variant/40 grid [&>*]:[grid-area:1/1]">
+            {STEPS.map((step, i) => (
+              <div key={step.title} className={`journey-panel-${i} ${i ? "invisible" : ""}`}>
+                <p className="font-display text-xl sm:text-3xl landscape:text-2xl font-bold text-on-surface tracking-tight text-balance">
+                  {i + 1}. {step.title}
+                </p>
+                <p className="mt-2 text-[15px] sm:text-lg landscape:text-base text-muted-foreground leading-relaxed">{step.body}</p>
               </div>
-              <span className="inline-flex items-center gap-1.5 text-base font-semibold text-primary tabular-nums">
-                <ThumbsUp className="w-4 h-4" strokeWidth={2} />
-                <span ref={countRef}>{DUKUNGAN}</span>
-              </span>
-            </div>
-            <p className="mt-2 text-base font-semibold text-on-surface leading-snug">
-              Aspal retak di Jl. Soekarno-Hatta
-            </p>
+            ))}
+          </div>
+        </div>
+
+        <div className="hidden lg:flex absolute right-8 bottom-8 w-96 flex-col-reverse gap-3">
+          <div className="bg-surface-container-lowest rounded-2xl shadow-[0_12px_40px_rgba(42,52,57,0.16)] p-5">
+            <LaporanStatus />
             <p className="journey-note mt-1 text-sm text-tertiary">Catatan: aspal sudah ditambal.</p>
           </div>
           <div className="journey-toast invisible flex items-center gap-3 bg-on-surface text-white rounded-2xl p-3.5 shadow-[0_12px_40px_rgba(42,52,57,0.2)]">
@@ -191,20 +241,21 @@ export default function JourneySection() {
         </div>
       </div>
 
-      <div className="relative -mt-[100svh] max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pointer-events-none">
-        <div className="min-h-[100svh] flex items-end lg:items-center pb-10 lg:pb-0">
-          <h2 className="pointer-events-auto bg-primary text-white rounded-3xl p-7 sm:p-10 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-[-0.02em] max-w-[34rem] text-balance shadow-[0_20px_60px_rgba(42,52,57,0.25)]">
+      {/* Di layar kecil daftar ini hanya memberi panjang scroll dan teks untuk pembaca layar */}
+      <div className="relative -mt-[100svh] max-lg:motion-reduce:mt-0 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pointer-events-none max-lg:motion-safe:opacity-0">
+        <div className="hidden lg:flex min-h-[100svh] items-center">
+          <h2 className="pointer-events-auto bg-primary text-white rounded-3xl p-10 font-display text-6xl font-extrabold tracking-[-0.02em] max-w-[34rem] text-balance shadow-[0_20px_60px_rgba(42,52,57,0.25)]">
             Ikuti satu laporan sampai selesai
           </h2>
         </div>
-        <ol className="journey-steps">
+        <ol className="journey-steps max-lg:motion-reduce:py-8">
           {STEPS.map((step, i) => (
-            <li key={step.title} className="min-h-[100svh] flex items-end lg:items-center pb-10 lg:pb-0">
-              <div className="pointer-events-auto w-full lg:w-[27rem] bg-surface-container-lowest rounded-3xl p-6 sm:p-9 shadow-[0_20px_60px_rgba(42,52,57,0.16)]">
-                <h3 className="font-display text-2xl sm:text-4xl font-bold text-on-surface tracking-tight text-balance">
+            <li key={step.title} className="min-h-[100svh] max-lg:motion-reduce:min-h-0 max-lg:motion-reduce:py-4 flex items-center">
+              <div className="lg:pointer-events-auto w-full lg:w-[27rem] bg-surface-container-lowest lg:rounded-3xl lg:p-9 lg:shadow-[0_20px_60px_rgba(42,52,57,0.16)]">
+                <h3 className="font-display text-2xl lg:text-4xl font-bold text-on-surface tracking-tight text-balance">
                   {i + 1}. {step.title}
                 </h3>
-                <p className="mt-3 text-base sm:text-lg text-muted-foreground leading-relaxed">{step.body}</p>
+                <p className="mt-3 text-base lg:text-lg text-muted-foreground leading-relaxed">{step.body}</p>
               </div>
             </li>
           ))}

@@ -16,16 +16,18 @@ interface Notifikasi {
   createdAt: string;
 }
 
+// Lonceng dan halaman notifikasi memakai hook ini bersamaan
+const EVENT_BERUBAH = 'notifikasi-berubah';
+
 export function useNotifications() {
   const router = useRouter();
   const { data: session } = useSession();
   const [notifikasi, setNotifikasi] = useState<Notifikasi[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   const unreadCount = notifikasi.filter((n) => !n.dibaca).length;
 
   const fetchNotifikasi = useCallback(async () => {
-    setLoading(true);
     try {
       const res = await fetch('/api/notifikasi');
       if (res.ok) {
@@ -36,6 +38,11 @@ export function useNotifications() {
       setLoading(false);
     }
   }, []);
+
+  useEffect(() => {
+    window.addEventListener(EVENT_BERUBAH, fetchNotifikasi);
+    return () => window.removeEventListener(EVENT_BERUBAH, fetchNotifikasi);
+  }, [fetchNotifikasi]);
 
   // Supabase Realtime subscription
   useEffect(() => {
@@ -88,16 +95,19 @@ export function useNotifications() {
   const tandaiBacaSemua = useCallback(async () => {
     await fetch('/api/notifikasi', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({}) });
     setNotifikasi((prev) => prev.map((n) => ({ ...n, dibaca: true })));
+    window.dispatchEvent(new Event(EVENT_BERUBAH));
   }, []);
 
   const tandaiBaca = useCallback(async (id: string) => {
     await fetch('/api/notifikasi', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) });
     setNotifikasi((prev) => prev.map((n) => (n.id === id ? { ...n, dibaca: true } : n)));
+    window.dispatchEvent(new Event(EVENT_BERUBAH));
   }, []);
 
   const hapusNotifikasi = useCallback(async (id: string) => {
     await fetch(`/api/notifikasi?id=${id}`, { method: 'DELETE' });
     setNotifikasi((prev) => prev.filter((n) => n.id !== id));
+    window.dispatchEvent(new Event(EVENT_BERUBAH));
   }, []);
 
   return { notifikasi, unreadCount, loading, tandaiBaca, tandaiBacaSemua, hapusNotifikasi };

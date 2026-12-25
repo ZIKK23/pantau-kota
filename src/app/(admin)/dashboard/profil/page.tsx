@@ -178,11 +178,8 @@ export default function AdminProfilPage() {
             </button>
             <div className="min-w-0">
               <h1 className="text-2xl sm:text-3xl font-display font-semibold text-on-surface tracking-tight truncate">
-                Manajemen Profil
+                Profil
               </h1>
-              <p className="text-xs sm:text-sm text-[#677177] mt-1 truncate">
-                Kelola informasi akun dan keamanan Anda
-              </p>
             </div>
           </div>
 
@@ -209,7 +206,6 @@ export default function AdminProfilPage() {
                   disabled
                   className="w-full px-4 py-3.5 bg-surface-container-low border border-transparent rounded-xl text-on-surface opacity-75 text-sm sm:text-base"
                 />
-                <p className="text-xs text-[#677177] mt-2">Email tidak dapat diubah</p>
               </div>
 
               {/* Name */}
@@ -232,7 +228,7 @@ export default function AdminProfilPage() {
                   Ubah Password
                 </h3>
                 <p className="text-xs text-[#677177]">
-                  Kosongkan jika tidak ingin mengubah password
+                  Opsional
                 </p>
               </div>
 
@@ -247,12 +243,12 @@ export default function AdminProfilPage() {
                     value={formData.currentPassword}
                     onChange={(e) => setFormData(prev => ({ ...prev, currentPassword: e.target.value }))}
                     className="w-full px-4 py-3.5 pr-12 bg-surface-container-low border border-transparent rounded-xl text-on-surface focus:border-primary focus:bg-surface-container-lowest outline-none transition-all text-sm sm:text-base"
-                    placeholder="Masukkan password saat ini"
+                    
                   />
                   <button
                     type="button"
                     onClick={() => setShowCurrentPassword(!showCurrentPassword)}
-                    className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 text-[#677177] hover:text-on-surface transition-colors p-1"
+                    className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 text-[#677177] hover:text-on-surface transition-colors p-2.5 -mr-2"
                     tabIndex={-1}
                   >
                     {showCurrentPassword ? (
@@ -280,7 +276,7 @@ export default function AdminProfilPage() {
                   <button
                     type="button"
                     onClick={() => setShowNewPassword(!showNewPassword)}
-                    className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 text-[#677177] hover:text-on-surface transition-colors p-1"
+                    className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 text-[#677177] hover:text-on-surface transition-colors p-2.5 -mr-2"
                     tabIndex={-1}
                   >
                     {showNewPassword ? (
@@ -303,12 +299,12 @@ export default function AdminProfilPage() {
                     value={formData.confirmPassword}
                     onChange={(e) => setFormData(prev => ({ ...prev, confirmPassword: e.target.value }))}
                     className="w-full px-4 py-3.5 pr-12 bg-surface-container-low border border-transparent rounded-xl text-on-surface focus:border-primary focus:bg-surface-container-lowest outline-none transition-all text-sm sm:text-base"
-                    placeholder="Ulangi password baru"
+                    
                   />
                   <button
                     type="button"
                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                    className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 text-[#677177] hover:text-on-surface transition-colors p-1"
+                    className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 text-[#677177] hover:text-on-surface transition-colors p-2.5 -mr-2"
                     tabIndex={-1}
                   >
                     {showConfirmPassword ? (

@@ -2,134 +2,27 @@
 
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
-import {
-  Search,
-  X,
-  ArrowLeft,
-  Plus,
-  FileSearch,
-  ChevronLeft,
-  ChevronRight,
-  MapPin,
-  ThumbsUp,
-  MessageSquare,
-  Calendar,
-  Trash2,
-} from 'lucide-react';
-import { DynamicIcon } from '@/components/ui/DynamicIcon';
-import { STATUS_CONFIG } from '@/types/laporan';
+import { ArrowLeft, Camera, ChevronLeft, ChevronRight, Plus, Search, X } from 'lucide-react';
+import { LaporanRow } from '@/components/laporan/LaporanCards';
+import StatusCounts, { hitungStatus } from '@/components/laporan/StatusCounts';
+import type { StatusFilter } from '@/components/laporan/StatusCounts';
 import type { LaporanSaya } from '@/types/laporan';
 
 const PAGE_SIZE = 10;
 
-// ─── Format tanggal ─────────────────────────────────────────────────────────
-function formatTanggal(isoString: string): string {
-  return new Date(isoString).toLocaleDateString('id-ID', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  });
-}
-
-// ─── Filter Status Pill ──────────────────────────────────────────────────────
-type FilterStatus = 'SEMUA' | 'MENUNGGU' | 'DIPROSES' | 'SELESAI';
-const STATUS_FILTERS: { value: FilterStatus; label: string }[] = [
-  { value: 'SEMUA', label: 'Semua' },
-  { value: 'MENUNGGU', label: 'Menunggu' },
-  { value: 'DIPROSES', label: 'Diproses' },
-  { value: 'SELESAI', label: 'Selesai' },
-];
-
-// ─── Baris tabel laporan ─────────────────────────────────────────────────────
-function LaporanRow({ item }: { item: LaporanSaya }) {
-  const cfg = STATUS_CONFIG[item.status];
-
-  // Cek apakah bisa dihapus (< 24 jam dan status MENUNGGU)
-  const batasWaktu = new Date(new Date(item.createdAt).getTime() + 24 * 60 * 60 * 1000);
-  const bisaDihapus = item.status === 'MENUNGGU' && new Date() < batasWaktu;
-
-  return (
-    <div className="group grid grid-cols-[1fr_auto] sm:grid-cols-[auto_1fr_auto_auto] items-center gap-x-4 gap-y-2 p-4 sm:p-5 rounded-2xl bg-surface-container-lowest hover:-translate-y-0.5 shadow-[0_2px_8px_rgba(42,52,57,0.06)] transition-all duration-200">
-      {/* Ikon Kategori (hidden pada mobile) */}
-      <div className="hidden sm:flex flex-shrink-0 w-10 h-10 rounded-xl bg-surface-container-low items-center justify-center text-[#677177]">
-        <DynamicIcon iconName={item.kategori.icon} className="w-5 h-5" strokeWidth={1.5} />
-      </div>
-
-      {/* Konten utama */}
-      <div className="min-w-0">
-        <Link
-          href={`/laporan/${item.id}`}
-          className="text-sm font-bold text-on-surface hover:text-primary truncate block leading-snug transition-colors"
-        >
-          {item.judul}
-        </Link>
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1.5">
-          <span className="text-[11px] font-semibold uppercase tracking-widest text-[#677177]">
-            {item.kategori.nama}
-          </span>
-          {item.alamat && (
-            <span className="hidden sm:flex items-center gap-1 text-[11px] text-muted-foreground">
-              <MapPin className="w-3 h-3" strokeWidth={1.5} />
-              <span className="truncate max-w-[200px]">{item.alamat}</span>
-            </span>
-          )}
-          <span className="flex items-center gap-1 text-[11px] text-muted-foreground">
-            <Calendar className="w-3 h-3" strokeWidth={1.5} />
-            {formatTanggal(item.createdAt)}
-          </span>
-          <span className="flex items-center gap-1 text-[11px] text-muted-foreground">
-            <ThumbsUp className="w-3 h-3" strokeWidth={1.5} />
-            {item.voteCount}
-          </span>
-          <span className="flex items-center gap-1 text-[11px] text-muted-foreground">
-            <MessageSquare className="w-3 h-3" strokeWidth={1.5} />
-            {item._count.komentar}
-          </span>
-        </div>
-      </div>
-
-      {/* Status Badge */}
-      <span className={`flex-shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wide ${cfg.bgClass}`}>
-        <span className={`w-1.5 h-1.5 rounded-full ${cfg.dotClass}`} />
-        {cfg.label}
-      </span>
-
-      {/* Aksi */}
-      <div className="flex items-center gap-1.5 col-span-2 sm:col-span-1 justify-end">
-        <Link
-          href={`/laporan/${item.id}`}
-          className="px-3 py-1.5 text-xs font-semibold text-primary bg-primary/10 hover:bg-primary/15 rounded-lg transition-colors"
-        >
-          Detail
-        </Link>
-        {bisaDihapus && (
-          <Link
-            href={`/laporan/${item.id}`}
-            className="p-1.5 text-error bg-error/10 hover:bg-error/15 rounded-lg transition-colors"
-            title="Hapus laporan"
-          >
-            <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} />
-          </Link>
-        )}
-      </div>
-    </div>
-  );
-}
-
 // ─── Komponen utama ──────────────────────────────────────────────────────────
 interface LaporanSayaClientProps {
   laporan: LaporanSaya[];
-  userName: string;
 }
 
-export default function LaporanSayaClient({ laporan, userName }: LaporanSayaClientProps) {
+export default function LaporanSayaClient({ laporan }: LaporanSayaClientProps) {
   const [searchTerm, setSearchTerm] = useState('');
-  const [filterStatus, setFilterStatus] = useState<FilterStatus>('SEMUA');
+  const [filterStatus, setFilterStatus] = useState<StatusFilter>('');
   const [page, setPage] = useState(1);
 
   const filtered = useMemo(() => {
     let result = laporan;
-    if (filterStatus !== 'SEMUA') {
+    if (filterStatus) {
       result = result.filter((l) => l.status === filterStatus);
     }
     if (searchTerm.trim()) {
@@ -147,7 +40,7 @@ export default function LaporanSayaClient({ laporan, userName }: LaporanSayaClie
   const totalPages = Math.ceil(filtered.length / PAGE_SIZE);
   const paginated = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
-  const handleFilterChange = (status: FilterStatus) => {
+  const handleFilterChange = (status: StatusFilter) => {
     setFilterStatus(status);
     setPage(1);
   };
@@ -157,148 +50,82 @@ export default function LaporanSayaClient({ laporan, userName }: LaporanSayaClie
     setPage(1);
   };
 
-  const stats = useMemo(() => ({
-    total: laporan.length,
-    menunggu: laporan.filter((l) => l.status === 'MENUNGGU').length,
-    diproses: laporan.filter((l) => l.status === 'DIPROSES').length,
-    selesai: laporan.filter((l) => l.status === 'SELESAI').length,
-  }), [laporan]);
-
   return (
-    <div className="min-h-screen bg-surface overflow-x-hidden pb-28 sm:pb-8 pt-24">
-      {/* Hero Strip */}
-      <div className="bg-surface-container-low border-b border-[rgba(169,180,185,0.12)]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
-          <div className="flex items-center gap-3 mb-4">
-            <Link
-              href="/beranda"
-              aria-label="Kembali ke beranda"
-              className="w-9 h-9 flex items-center justify-center rounded-full bg-surface-container-lowest hover:bg-surface-container-high text-on-surface shadow-ambient transition-colors"
-            >
-              <ArrowLeft className="w-4 h-4" strokeWidth={2} />
-            </Link>
-            <div>
-              <p className="text-[11px] font-bold uppercase tracking-widest text-[#677177]">
-                {userName.split(' ')[0]}
-              </p>
-              <h1 className="text-2xl sm:text-3xl font-display font-semibold text-on-surface leading-tight">
-                Laporan Saya
-              </h1>
-            </div>
-          </div>
-
-          {/* Stat Strip */}
-          <div className="grid grid-cols-4 gap-3 mt-6">
-            {[
-              { label: 'Total', value: stats.total, color: 'text-on-surface' },
-              { label: 'Menunggu', value: stats.menunggu, color: 'text-amber-500' },
-              { label: 'Diproses', value: stats.diproses, color: 'text-blue-500' },
-              { label: 'Selesai', value: stats.selesai, color: 'text-tertiary' },
-            ].map((s) => (
-              <div key={s.label} className="bg-surface-container-lowest rounded-xl p-3 sm:p-4 shadow-ambient text-center">
-                <p className={`text-2xl sm:text-3xl font-display font-bold leading-none ${s.color}`}>
-                  {s.value}
-                </p>
-                <p className="text-[11px] text-[#677177] mt-1.5 font-semibold uppercase tracking-wide">
-                  {s.label}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Main Content */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6">
-
-        {/* Toolbar: Search + Filter + Tombol Buat */}
-        <div className="flex flex-col sm:flex-row gap-3">
-          {/* Search */}
-          <div className="relative flex-1">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#a9b4b9]" strokeWidth={1.5} />
-            <input
-              type="text"
-              value={searchTerm}
-              onChange={(e) => handleSearchChange(e.target.value)}
-              placeholder="Cari laporan berdasarkan judul, kategori, alamat..."
-              className="w-full pl-10 pr-10 py-2.5 bg-surface-container-lowest border border-[rgba(169,180,185,0.2)] rounded-xl text-sm text-on-surface placeholder:text-[#a9b4b9] focus:outline-none focus:border-primary transition-colors"
-            />
-            {searchTerm && (
-              <button
-                onClick={() => handleSearchChange('')} aria-label="Hapus pencarian"
-                className="absolute right-3 top-1/2 -translate-y-1/2 p-0.5 text-muted-foreground hover:text-on-surface transition-colors"
-              >
-                <X className="w-4 h-4" strokeWidth={1.5} />
-              </button>
-            )}
-          </div>
-
-          {/* Tombol Buat Laporan */}
+    <div className="min-h-screen bg-surface overflow-x-hidden pb-28 sm:pb-12 pt-24 sm:pt-28">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
+        <div className="flex items-center gap-3 sm:gap-4">
+          <Link
+            href="/beranda"
+            aria-label="Kembali ke beranda"
+            className="p-2.5 rounded-full bg-surface-container-lowest hover:bg-surface-container-low text-on-surface shadow-ambient transition-colors"
+          >
+            <ArrowLeft className="w-5 h-5" strokeWidth={2} />
+          </Link>
+          <h1 className="flex-1 text-2xl sm:text-3xl font-display font-semibold text-on-surface">Laporan Saya</h1>
           <Link
             href="/laporan/buat"
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-primary hover:bg-primary-dim text-white text-sm font-semibold rounded-xl transition-colors shadow-ambient whitespace-nowrap"
+            className="hidden sm:inline-flex items-center gap-2 h-12 px-5 bg-primary hover:bg-primary-dim text-white text-sm font-semibold rounded-xl transition-colors"
           >
-            <Plus className="w-4 h-4" strokeWidth={2} />
-            Buat Laporan
+            <Plus className="w-4 h-4" strokeWidth={2.5} />
+            Lapor
           </Link>
         </div>
 
-        {/* Filter Pills */}
-        <div className="flex items-center gap-2 flex-wrap">
-          {STATUS_FILTERS.map((f) => (
+        <StatusCounts counts={hitungStatus(laporan)} value={filterStatus} onChange={handleFilterChange} />
+
+        <div className="relative">
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" strokeWidth={1.5} />
+          <input
+            type="text"
+            value={searchTerm}
+            onChange={(e) => handleSearchChange(e.target.value)}
+            placeholder="Cari..."
+            aria-label="Cari judul, kategori, atau alamat"
+            className="w-full h-12 pl-12 pr-12 bg-surface-container-lowest border border-outline-variant/15 rounded-xl text-sm text-on-surface placeholder:text-muted-foreground focus:outline-none focus:border-primary transition-colors"
+          />
+          {searchTerm && (
             <button
-              key={f.value}
-              onClick={() => handleFilterChange(f.value)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wide transition-all ${
-                filterStatus === f.value
-                  ? 'bg-primary text-white shadow-ambient'
-                  : 'bg-surface-container-low text-[#677177] hover:bg-surface-container-high'
-              }`}
+              onClick={() => handleSearchChange('')}
+              aria-label="Hapus pencarian"
+              className="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-muted-foreground hover:text-on-surface transition-colors"
             >
-              {f.label}
+              <X className="w-4 h-4" strokeWidth={2} />
             </button>
-          ))}
-          <span className="ml-auto text-xs text-muted-foreground">
-            {filtered.length} laporan
-          </span>
+          )}
         </div>
 
         {/* Tabel / Daftar Laporan */}
         {laporan.length === 0 ? (
           <div className="flex flex-col items-center gap-4 py-20 text-center bg-surface-container-lowest rounded-2xl shadow-ambient">
             <div className="w-16 h-16 rounded-2xl bg-surface-container-low flex items-center justify-center">
-              <FileSearch className="w-8 h-8 text-[#a9b4b9]" strokeWidth={1.5} />
+              <Camera className="w-8 h-8 text-primary" strokeWidth={1.5} />
             </div>
             <div>
               <p className="text-base font-bold text-on-surface">Belum ada laporan</p>
-              <p className="text-sm text-[#677177] mt-1">
-                Anda belum pernah membuat laporan. Mulailah berkontribusi sekarang!
-              </p>
             </div>
             <Link
               href="/laporan/buat"
               className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-primary-dim transition-colors shadow-ambient"
             >
               <Plus className="w-4 h-4" strokeWidth={2} />
-              Buat Laporan Pertama
+              Lapor
             </Link>
           </div>
         ) : filtered.length === 0 ? (
           <div className="flex flex-col items-center gap-3 py-16 text-center bg-surface-container-lowest rounded-2xl shadow-ambient">
             <Search className="w-8 h-8 text-[#a9b4b9]" strokeWidth={1.5} />
             <p className="text-sm font-bold text-on-surface">Tidak ada hasil</p>
-            <p className="text-xs text-[#677177]">Coba ubah kata kunci atau filter status.</p>
             <button
-              onClick={() => { handleSearchChange(''); handleFilterChange('SEMUA'); }}
-              className="text-xs font-semibold text-primary hover:text-primary-dim transition-colors"
+              onClick={() => { handleSearchChange(''); handleFilterChange(''); }}
+              className="px-3 py-2 text-sm font-semibold text-primary hover:text-primary-dim transition-colors"
             >
-              Reset Filter
+              Tampilkan semua
             </button>
           </div>
         ) : (
-          <div className="space-y-2.5">
+          <div className="space-y-3">
             {paginated.map((item) => (
-              <LaporanRow key={item.id} item={item} />
+              <LaporanRow key={item.id} item={item} href={`/laporan/${item.id}`} />
             ))}
           </div>
         )}

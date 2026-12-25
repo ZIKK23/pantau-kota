@@ -1,5 +1,7 @@
-export default function Component() {
-  return (
-    <div>page (src/app/(warga)/notifikasi/page.tsx)</div>
-  );
+import NotifikasiClient from './NotifikasiClient';
+
+export const metadata = { title: 'Notifikasi' };
+
+export default function NotifikasiPage() {
+  return <NotifikasiClient />;
 }

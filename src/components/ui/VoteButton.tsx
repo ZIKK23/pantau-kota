@@ -9,7 +9,7 @@ interface VoteButtonProps {
   laporanId: string;
   initialVoteCount: number;
   initialVoted?: boolean;
-  size?: 'sm' | 'md';
+  size?: 'sm' | 'md' | 'lg';
 }
 
 /**
@@ -18,6 +18,7 @@ interface VoteButtonProps {
  * Ukuran:
  * - `sm` — untuk popup peta (compact)
  * - `md` — untuk kartu laporan (default)
+ * - `lg` — aksi utama di halaman detail, dengan label
  * 
  * Desain Editorial Ledger:
  * - Belum vote: ikon outlined, warna muted
@@ -72,6 +73,7 @@ export default function VoteButton({
   };
 
   const isSm = size === 'sm';
+  const isLg = size === 'lg';
 
   return (
     <div className="relative">
@@ -89,11 +91,13 @@ export default function VoteButton({
         }
         className={`
           inline-flex items-center gap-1 font-medium transition-all duration-200 rounded-lg
-          ${isSm ? 'text-xs px-1.5 py-0.5' : 'text-xs px-2.5 py-1.5'}
+          ${isSm ? 'text-xs px-1.5 py-0.5' : isLg ? 'text-sm px-5 h-11 gap-2 font-semibold' : 'text-sm px-3 h-9'}
           ${
             voted
               ? 'text-primary bg-primary/10 hover:bg-primary/15'
-              : 'text-[#677177] hover:text-primary hover:bg-primary/5'
+              : isLg
+                ? 'text-white bg-primary hover:bg-primary-dim'
+                : 'text-[#677177] hover:text-primary hover:bg-primary/5'
           }
           ${isLoading ? 'opacity-60 cursor-wait' : ''}
           ${!isAuthenticated ? 'opacity-50 cursor-default' : 'cursor-pointer'}
@@ -101,10 +105,11 @@ export default function VoteButton({
         `}
       >
         <ThumbsUp
-          className={`${isSm ? 'w-3 h-3' : 'w-3.5 h-3.5'} transition-transform duration-200 ${showBounce ? 'scale-125' : ''}`}
+          className={`${isSm ? 'w-3 h-3' : 'w-4 h-4'} transition-transform duration-200 ${showBounce ? 'scale-125' : ''}`}
           strokeWidth={voted ? 2.5 : 1.5}
           fill={voted ? 'currentColor' : 'none'}
         />
+        {isLg && <span>{voted ? 'Didukung' : 'Dukung'}</span>}
         <span
           key={voteCount}
           className={`tabular-nums ${voteCount !== initialVoteCount ? 'vote-roll' : ''}`}

@@ -20,8 +20,9 @@ export default function LandingMotion({ children }: { children: ReactNode }) {
     });
 
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.to(".hero-photo", {
-        scale: 1.14, yPercent: 7, transformOrigin: "50% 100%", ease: "none",
+      // Lapisan kota yang jauh bergerak lebih lambat
+      gsap.to(".hero-layer", {
+        y: (_, el: SVGElement) => 420 * Number(el.dataset.depth), ease: "none",
         scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true },
       });
 
@@ -31,15 +32,16 @@ export default function LandingMotion({ children }: { children: ReactNode }) {
       gsap.fromTo(".photo-row-0", { x: () => shift() * 0.35 }, { x: () => -shift(), ease: "none", scrollTrigger: { ...wall, invalidateOnRefresh: true } });
       gsap.fromTo(".photo-row-1", { x: () => -shift() * 0.35 }, { x: shift, ease: "none", scrollTrigger: { ...wall, invalidateOnRefresh: true } });
 
-      // Dashboard tegak, ponsel naik, lalu laporan pindah dari ponsel ke dashboard
+      // Dashboard tegak, ponsel naik, lalu laporan pindah dari ponsel ke lonceng notifikasi admin
       const stage = rootRef.current!.querySelector<HTMLElement>(".sides-stage")!;
+      const report = stage.querySelector<HTMLElement>(".sides-report")!;
       gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: stage, start: "top 90%", end: "bottom 85%", scrub: 0.6, invalidateOnRefresh: true } })
         .from(".sides-admin", { rotateX: 32, scale: 0.86, transformOrigin: "50% 100%", duration: 0.55 }, 0)
         .from(".sides-phone", { yPercent: 45, rotate: -7, duration: 0.6 }, 0)
         .set(".sides-report", { autoAlpha: 1 }, 0.62)
         .from(".sides-report", { scale: 0, duration: 0.08 }, 0.62)
-        .to(".sides-report", { x: () => stage.offsetWidth * 0.3, duration: 0.3 }, 0.7)
-        .to(".sides-report", { y: () => -stage.offsetHeight * 0.38, duration: 0.3, ease: "power2.out" }, 0.7);
+        .to(".sides-report", { x: () => stage.offsetWidth - report.offsetLeft - report.offsetWidth - 8, duration: 0.3 }, 0.7)
+        .to(".sides-report", { y: () => -report.offsetTop - report.offsetHeight * 0.6, duration: 0.3, ease: "power2.out" }, 0.7);
 
       gsap.timeline({ scrollTrigger: { trigger: "footer", start: "top 45%" } })
         .from(".footer-pin", { y: -90, autoAlpha: 0, duration: 0.6, ease: "expo.out", stagger: 0.09 })

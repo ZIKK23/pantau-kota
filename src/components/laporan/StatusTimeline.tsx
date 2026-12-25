@@ -1,57 +1,22 @@
-import { CheckCircle, Clock, Wrench, CalendarCheck, MessageSquareText, ImageIcon } from 'lucide-react';
-
-type Status = 'MENUNGGU' | 'DIPROSES' | 'SELESAI';
+import { Check, MessageSquareText } from 'lucide-react';
+import { STATUS_CONFIG } from '@/types/laporan';
+import type { LaporanStatus } from '@/types/laporan';
+import { STATUS_ICON } from './StatusCounts';
 
 interface StatusTimelineProps {
-  status: Status;
+  status: LaporanStatus;
   createdAt: string;
   selesaiAt?: string | null;
   catatanAdmin?: string | null;
   fotoPenyelesaian?: string | null;
 }
 
-const STEPS: { key: Status; label: string; desc: string }[] = [
-  { key: 'MENUNGGU', label: 'Laporan Diterima', desc: 'Laporan Anda sudah masuk dan menunggu tinjauan admin.' },
-  { key: 'DIPROSES', label: 'Sedang Diproses', desc: 'Tim terkait sedang menangani masalah ini.' },
-  { key: 'SELESAI', label: 'Selesai Ditangani', desc: 'Masalah telah berhasil diselesaikan.' },
-];
+const STEPS = ['MENUNGGU', 'DIPROSES', 'SELESAI'] as const;
 
-const STEP_INDEX: Record<Status, number> = {
-  MENUNGGU: 0,
-  DIPROSES: 1,
-  SELESAI: 2,
-};
+const formatTanggal = (iso: string) =>
+  new Date(iso).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', timeZone: 'Asia/Jakarta' });
 
-function formatDateTime(dateStr: string) {
-  const date = new Date(dateStr);
-  const dateFormatted = date.toLocaleDateString('id-ID', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  });
-  const timeFormatted = date.toLocaleTimeString('id-ID', {
-    hour: '2-digit',
-    minute: '2-digit',
-  });
-  return `${dateFormatted}, ${timeFormatted}`;
-}
-
-/**
- * Komponen StatusTimeline untuk PBI-11: Tracking Status Laporan
- * 
- * Fitur:
- * - Timeline visual 3 tahap (MENUNGGU → DIPROSES → SELESAI)
- * - Icon dinamis per status dengan animasi
- * - Warna berbeda per status (amber, blue, green)
- * - Tanggal laporan dibuat dan selesai
- * - Catatan admin + foto penyelesaian (jika SELESAI)
- * - Pesan informatif saat DIPROSES
- * 
- * Desain Editorial Ledger:
- * - No-Line Rule: Garis vertikal tipis sebagai connector, bukan divider
- * - Tonal Layering: Background berbeda untuk catatan admin
- */
+/** Tiga tahap penanganan laporan, plus tanggapan admin saat selesai. */
 export default function StatusTimeline({
   status,
   createdAt,
@@ -59,146 +24,63 @@ export default function StatusTimeline({
   catatanAdmin,
   fotoPenyelesaian,
 }: StatusTimelineProps) {
-  const currentStep = STEP_INDEX[status];
+  const current = STEPS.indexOf(status);
+  const tanggal = [createdAt, null, status === 'SELESAI' ? selesaiAt : null];
 
   return (
     <div className="space-y-6">
-      {/* Timeline Steps */}
-      <div className="relative">
-        <div className="space-y-0">
-          {STEPS.map((step, idx) => {
-            const isDone = idx < currentStep;
-            const isActive = idx === currentStep;
-            const isPending = idx > currentStep;
-
-            let iconBg = 'bg-surface-container-high';
-            let iconColor = 'text-muted-foreground';
-            let labelColor = 'text-muted-foreground';
-            let Icon = Clock;
-
-            if (isDone) {
-              iconBg = 'bg-primary/15';
-              iconColor = 'text-primary';
-              labelColor = 'text-on-surface';
-              Icon = CheckCircle;
-            } else if (isActive) {
-              if (status === 'MENUNGGU') {
-                iconBg = 'bg-amber-100';
-                iconColor = 'text-amber-600';
-                Icon = Clock;
-              } else if (status === 'DIPROSES') {
-                iconBg = 'bg-blue-100';
-                iconColor = 'text-blue-600';
-                Icon = Wrench;
-              } else {
-                iconBg = 'bg-green-100';
-                iconColor = 'text-green-700';
-                Icon = CheckCircle;
-              }
-              labelColor = 'text-on-surface font-semibold';
-            }
-
-            return (
-              <div key={step.key} className="relative flex items-start gap-4 pb-8 last:pb-0">
-                {/* Garis penghubung ke langkah berikutnya */}
-                {idx < STEPS.length - 1 && (
-                  <div className="absolute left-[17px] top-9 bottom-0 w-0.5 bg-surface-container-high">
-                    {isDone && (
-                      <div
-                        className="timeline-fill h-full bg-primary"
-                        style={{ animationDelay: `${idx * 0.3}s` }}
-                      />
-                    )}
-                  </div>
-                )}
-
-                {/* Icon node */}
-                <div
-                  className={`
-                    relative z-10 w-9 h-9 flex-shrink-0 rounded-full flex items-center justify-center
-                    ${iconBg}
-                    ${isActive && status === 'DIPROSES' ? 'ring-2 ring-blue-200' : ''}
-                    ${isActive && status === 'SELESAI' ? 'ring-2 ring-green-200' : ''}
-                    ${isActive && status === 'MENUNGGU' ? 'ring-2 ring-amber-200' : ''}
-                  `}
-                >
-                  <Icon
-                    className={`w-4 h-4 ${iconColor}`}
-                    strokeWidth={2}
-                  />
-                </div>
-
-                {/* Content */}
-                <div className="flex-1 min-w-0 pt-1.5">
-                  <p className={`text-sm ${labelColor}`}>{step.label}</p>
-                  {isActive && (
-                    <p className="text-xs text-muted-foreground mt-0.5">{step.desc}</p>
+      <ol className="grid grid-cols-3">
+        {STEPS.map((step, i) => {
+          const lewat = i < current;
+          const Icon = lewat ? Check : STATUS_ICON[step];
+          return (
+            <li
+              key={step}
+              aria-current={i === current ? 'step' : undefined}
+              className="relative flex flex-col items-center text-center"
+            >
+              {i > 0 && (
+                <span className="absolute top-[22px] right-1/2 w-full h-1 bg-surface-container-high" aria-hidden="true">
+                  {i <= current && (
+                    <span
+                      className="timeline-fill block h-full bg-primary"
+                      style={{ animationDelay: `${(i - 1) * 0.3}s` }}
+                    />
                   )}
+                </span>
+              )}
+              <span
+                className={`relative z-10 w-12 h-12 rounded-full flex items-center justify-center ring-4 ring-surface-container-lowest ${
+                  i === current
+                    ? STATUS_CONFIG[step].bgClass
+                    : lewat
+                      ? 'bg-primary text-white'
+                      : 'bg-surface-container-high text-muted-foreground'
+                }`}
+              >
+                <Icon className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
+              </span>
+              <span className={`mt-2 text-sm ${i === current ? 'font-semibold text-on-surface' : 'text-muted-foreground'}`}>
+                {STATUS_CONFIG[step].label}
+              </span>
+              {tanggal[i] && <span className="text-xs text-muted-foreground">{formatTanggal(tanggal[i]!)}</span>}
+            </li>
+          );
+        })}
+      </ol>
 
-                  {/* Tanggal laporan dibuat (step pertama) */}
-                  {idx === 0 && (
-                    <p className="text-xs text-muted-foreground mt-1 flex items-center gap-1">
-                      <CalendarCheck className="w-3 h-3" />
-                      {formatDateTime(createdAt)}
-                    </p>
-                  )}
-
-                  {/* Tanggal selesai (step terakhir, jika selesai) */}
-                  {idx === 2 && status === 'SELESAI' && selesaiAt && (
-                    <p className="text-xs text-muted-foreground mt-1 flex items-center gap-1">
-                      <CalendarCheck className="w-3 h-3" />
-                      {formatDateTime(selesaiAt)}
-                    </p>
-                  )}
-
-                  {isPending && (
-                    <div className="w-16 h-0.5 bg-surface-container-high rounded mt-2" />
-                  )}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Catatan & Bukti Admin — hanya tampil jika SELESAI */}
       {status === 'SELESAI' && (catatanAdmin || fotoPenyelesaian) && (
-        <div className="bg-green-50 border border-green-100 rounded-xl p-5 space-y-4">
-          <p className="text-xs font-bold uppercase tracking-widest text-green-700">
-            Tanggapan Admin
-          </p>
-
-          {catatanAdmin && (
-            <div className="flex items-start gap-3">
-              <MessageSquareText className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" />
-              <p className="text-sm text-green-900 leading-relaxed">{catatanAdmin}</p>
-            </div>
-          )}
-
+        <div className="overflow-hidden rounded-xl bg-green-50">
           {fotoPenyelesaian && (
-            <div className="space-y-2">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-green-700">
-                <ImageIcon className="w-3.5 h-3.5" />
-                Bukti Penyelesaian
-              </div>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={fotoPenyelesaian}
-                alt="Bukti penyelesaian laporan"
-                className="w-full max-h-64 object-cover rounded-lg border border-green-200"
-              />
-            </div>
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={fotoPenyelesaian} alt="Bukti penyelesaian laporan" className="w-full h-48 object-cover" />
           )}
-        </div>
-      )}
-
-      {/* Catatan saat DIPROSES */}
-      {status === 'DIPROSES' && (
-        <div className="bg-blue-50 border border-blue-100 rounded-xl p-4 flex items-start gap-3">
-          <Wrench className="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" />
-          <p className="text-sm text-blue-800">
-            Laporan Anda sedang ditangani oleh tim terkait. Kami akan memberitahu Anda begitu ada pembaruan.
-          </p>
+          {catatanAdmin && (
+            <p className="flex items-start gap-3 p-4 text-sm text-green-900 leading-relaxed">
+              <MessageSquareText className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
+              <span><span className="sr-only">Tanggapan admin: </span>{catatanAdmin}</span>
+            </p>
+          )}
         </div>
       )}
     </div>

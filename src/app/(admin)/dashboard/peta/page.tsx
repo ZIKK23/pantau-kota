@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import { DynamicIcon } from '@/components/ui/DynamicIcon';
 import StatusBadge from '@/components/ui/Badge';
+import MapLegend from '@/components/map/MapLegend';
 import Spinner from '@/components/ui/Spinner';
 
 const AdminMapView = dynamic(() => import('@/components/map/AdminMapView'), {
@@ -201,7 +202,7 @@ export default function AdminPetaPage() {
             </div>
             <button 
               onClick={refetch} 
-              className="p-1.5 rounded-lg hover:bg-surface-container-low text-[#677177] hover:text-on-surface transition-colors" 
+              className="p-2 rounded-lg hover:bg-surface-container-low text-[#677177] hover:text-on-surface transition-colors" 
               title="Refresh data laporan"
               aria-label="Refresh data laporan"
             >
@@ -214,7 +215,8 @@ export default function AdminPetaPage() {
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" strokeWidth={1.5} />
             <input
               type="text"
-              placeholder="Cari judul atau pelapor..."
+              placeholder="Cari..."
+              aria-label="Cari judul atau pelapor"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full pl-9 pr-8 py-2 rounded-xl bg-surface-container-low text-sm text-on-surface placeholder-[#8a969c] outline-none focus:ring-1 focus:ring-primary transition-all"
@@ -233,7 +235,6 @@ export default function AdminPetaPage() {
 
           {/* ── Filter Kategori ── */}
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-widest text-[#677177] mb-1.5">Kategori</p>
             {isKategoriLoading ? (
               <p className="text-xs text-[#677177]">Memuat kategori...</p>
             ) : (
@@ -241,7 +242,7 @@ export default function AdminPetaPage() {
                 {/* Tombol Geser Kiri */}
                 <button
                   onClick={() => kategoriScrollRef.current?.scrollBy({ left: -120, behavior: 'smooth' })}
-                  className="shrink-0 w-6 h-6 flex items-center justify-center rounded-full bg-surface-container-low hover:bg-surface-container-high text-[#677177] hover:text-on-surface transition-colors"
+                  className="shrink-0 w-8 h-8 flex items-center justify-center rounded-full bg-surface-container-low hover:bg-surface-container-high text-[#677177] hover:text-on-surface transition-colors"
                   aria-label="Geser kategori ke kiri"
                   title="Geser ke kiri"
                 >
@@ -256,7 +257,7 @@ export default function AdminPetaPage() {
                 >
                   <button
                     onClick={() => setFilterKategoriId('')}
-                    className={`shrink-0 px-2.5 py-1 rounded-full text-xs font-semibold transition-all ${
+                    className={`shrink-0 px-3 h-8 rounded-full text-xs font-semibold transition-all ${
                       filterKategoriId === ''
                         ? 'bg-primary text-white'
                         : 'bg-surface-container-low text-[#677177] hover:bg-surface-container-high'
@@ -268,7 +269,7 @@ export default function AdminPetaPage() {
                     <button
                       key={kat.id}
                       onClick={() => setFilterKategoriId(filterKategoriId === kat.id ? '' : kat.id)}
-                      className={`shrink-0 flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold transition-all ${
+                      className={`shrink-0 flex items-center gap-1 px-3 h-8 rounded-full text-xs font-semibold transition-all ${
                         filterKategoriId === kat.id
                           ? 'bg-primary text-white'
                           : 'bg-surface-container-low text-[#677177] hover:bg-surface-container-high'
@@ -283,7 +284,7 @@ export default function AdminPetaPage() {
                 {/* Tombol Geser Kanan */}
                 <button
                   onClick={() => kategoriScrollRef.current?.scrollBy({ left: 120, behavior: 'smooth' })} aria-label="Geser kategori ke kanan"
-                  className="shrink-0 w-6 h-6 flex items-center justify-center rounded-full bg-surface-container-low hover:bg-surface-container-high text-[#677177] hover:text-on-surface transition-colors"
+                  className="shrink-0 w-8 h-8 flex items-center justify-center rounded-full bg-surface-container-low hover:bg-surface-container-high text-[#677177] hover:text-on-surface transition-colors"
                 >
                   <ChevronRightIcon className="w-3.5 h-3.5" strokeWidth={2} />
                 </button>
@@ -293,7 +294,6 @@ export default function AdminPetaPage() {
 
           {/* ── Filter Status ── */}
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-widest text-[#677177] mb-1.5">Status</p>
             <div className="grid grid-cols-3 gap-2">
               {([['MENUNGGU', stats.menunggu], ['DIPROSES', stats.diproses], ['SELESAI', stats.selesai]] as const).map(([status, count]) => {
                 const cfg = STATUS_CONFIG[status];
@@ -325,7 +325,7 @@ export default function AdminPetaPage() {
             <div className="flex items-center gap-2 px-3 py-2 bg-red-50 rounded-xl border border-red-100">
               <AlertTriangle className="w-4 h-4 text-red-500 flex-shrink-0" strokeWidth={2} />
               <p className="text-xs text-red-700 font-medium">
-                {stats.urgent} laporan darurat menunggu tindakan
+                {stats.urgent} perlu ditangani
               </p>
             </div>
           )}
@@ -377,7 +377,7 @@ export default function AdminPetaPage() {
       {/* ── Toggle Panel ──────────────────────────────────────────────── */}
       <button
         onClick={() => setIsPanelOpen(!isPanelOpen)}
-        className={`absolute top-1/2 -translate-y-1/2 z-20 bg-surface-container-lowest hover:bg-surface-container-low shadow-ambient border border-[rgba(169,180,185,0.2)] rounded-r-lg p-1.5 transition-all duration-300 ${isPanelOpen ? 'left-80 xl:left-96' : 'left-0'}`}
+        className={`absolute top-1/2 -translate-y-1/2 z-20 bg-surface-container-lowest hover:bg-surface-container-low shadow-ambient border border-[rgba(169,180,185,0.2)] rounded-r-xl px-2 py-5 transition-all duration-300 ${isPanelOpen ? 'left-80 xl:left-96' : 'left-0'}`}
         aria-label={isPanelOpen ? 'Tutup panel daftar laporan' : 'Buka panel daftar laporan'}
         aria-expanded={isPanelOpen}
         title={isPanelOpen ? 'Tutup panel' : 'Buka panel'}
@@ -396,33 +396,8 @@ export default function AdminPetaPage() {
           onStatusUpdate={handleStatusUpdate}
         />
 
-        {/* Legenda — z-[5] agar bisa tertutup sidebar jika layar tidak cukup */}
-        <div className="absolute top-4 right-4 z-[5] bg-surface-container-lowest border border-[rgba(169,180,185,0.2)] rounded-xl p-3 shadow-ambient space-y-1.5">
-          <p className="text-[11px] font-bold uppercase tracking-widest text-[#677177] mb-2">
-            Status Laporan
-          </p>
-          
-          {/* Prioritas Darurat - Ditampilkan pertama */}
-          <div className="flex items-center gap-2">
-            <span className="w-3 h-3 rounded-full flex-shrink-0" style={{ backgroundColor: '#dc2626' }} />
-            <span className="text-xs text-on-surface font-semibold">Prioritas Darurat</span>
-          </div>
-          
-          <div className="border-t border-[rgba(169,180,185,0.1)] my-1.5" />
-          
-          {/* Status Normal */}
-          {(Object.entries(STATUS_CONFIG) as [keyof typeof STATUS_CONFIG, typeof STATUS_CONFIG[keyof typeof STATUS_CONFIG]][]).map(([key, cfg]) => (
-            <div key={key} className="flex items-center gap-2">
-              <span className="w-3 h-3 rounded-full flex-shrink-0" style={{ backgroundColor: cfg.color }} />
-              <span className="text-xs text-on-surface">{cfg.label}</span>
-            </div>
-          ))}
-          
-          <div className="border-t border-[rgba(169,180,185,0.1)] mt-2 pt-2">
-            <p className="text-[11px] text-muted-foreground leading-tight">
-              Prioritas: Skor ≥50
-            </p>
-          </div>
+        <div className="absolute top-4 right-4 z-[5]">
+          <MapLegend />
         </div>
       </div>
     </div>

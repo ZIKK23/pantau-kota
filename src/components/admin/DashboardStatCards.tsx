@@ -1,15 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import {
-  CheckCircle,
-  Clock,
-  FileText,
-  Loader,
-  LucideIcon,
-  TrendingUp,
-  Users,
-} from 'lucide-react';
+import { Layers, LucideIcon, TrendingUp, Users } from 'lucide-react';
+import { STATUS_ICON } from '@/components/laporan/StatusCounts';
 import { STATUS_CONFIG } from '@/types/laporan';
 
 interface DashboardStatCardsProps {
@@ -94,47 +87,16 @@ export default function DashboardStatCards({
     totalLaporan > 0 ? Math.round((selesai / totalLaporan) * 100) : 0;
 
   const cards: StatCard[] = [
-    {
-      label: 'Total Laporan',
-      value: totalLaporan,
-      icon: FileText,
-      color: 'text-primary-dim',
-    },
-    {
-      label: 'Menunggu',
-      value: menunggu,
-      icon: Clock,
-      color: STATUS_CONFIG.MENUNGGU.bgClass,
-    },
-    {
-      label: 'Diproses',
-      value: diproses,
-      icon: Loader,
-      color: STATUS_CONFIG.DIPROSES.bgClass,
-    },
-    {
-      label: 'Selesai',
-      value: selesai,
-      icon: CheckCircle,
-      color: STATUS_CONFIG.SELESAI.bgClass,
-    },
-    {
-      label: 'Total Warga',
-      value: totalUser,
-      icon: Users,
-      color: 'text-primary-dim',
-    },
-    {
-      label: 'Tingkat Penyelesaian',
-      value: completionRate,
-      suffix: '%',
-      icon: TrendingUp,
-      color: 'bg-primary/10 text-primary',
-    },
+    { label: 'Laporan', value: totalLaporan, icon: Layers, color: 'bg-primary/10 text-primary' },
+    { label: 'Menunggu', value: menunggu, icon: STATUS_ICON.MENUNGGU, color: STATUS_CONFIG.MENUNGGU.bgClass },
+    { label: 'Diproses', value: diproses, icon: STATUS_ICON.DIPROSES, color: STATUS_CONFIG.DIPROSES.bgClass },
+    { label: 'Selesai', value: selesai, icon: STATUS_ICON.SELESAI, color: STATUS_CONFIG.SELESAI.bgClass },
+    { label: 'Tuntas', value: completionRate, suffix: '%', icon: TrendingUp, color: 'bg-primary/10 text-primary' },
+    { label: 'Warga', value: totalUser, icon: Users, color: 'bg-primary/10 text-primary' },
   ];
 
   return (
-    <div className="grid grid-cols-2 xl:grid-cols-3 gap-4">
+    <div className="grid grid-cols-3 xl:grid-cols-6 gap-2 sm:gap-4">
       {cards.map((card, index) => {
         const Icon = card.icon;
         const delay = index * 90;
@@ -142,31 +104,19 @@ export default function DashboardStatCards({
         return (
           <div
             key={card.label}
-            className="bg-surface-container-lowest rounded-xl p-5 shadow-ambient border border-[rgba(169,180,185,0.1)] animate-in fade-in slide-in-from-bottom-2 duration-500"
+            className="flex flex-col items-center gap-2 bg-surface-container-lowest rounded-2xl px-2 py-4 sm:p-5 text-center shadow-ambient animate-in fade-in slide-in-from-bottom-2 duration-500 motion-reduce:animate-none"
             style={{
               animationDelay: `${delay}ms`,
               animationFillMode: 'both',
             }}
           >
-            <div className="flex items-start justify-between">
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-widest text-[#677177]">
-                  {card.label}
-                </p>
-                <p className="text-4xl font-display font-bold text-on-surface mt-2 tabular-nums">
-                  <AnimatedNumber
-                    value={card.value}
-                    suffix={card.suffix}
-                    delay={delay}
-                  />
-                </p>
-              </div>
-              <div
-                className={`w-10 h-10 rounded-lg hidden sm:flex items-center justify-center ${card.color}`}
-              >
-                <Icon className="w-5 h-5" strokeWidth={1.5} />
-              </div>
-            </div>
+            <span className={`w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center ${card.color}`}>
+              <Icon className="w-5 h-5" strokeWidth={2} />
+            </span>
+            <p className="text-2xl sm:text-3xl font-display font-bold leading-none text-on-surface tabular-nums">
+              <AnimatedNumber value={card.value} suffix={card.suffix} delay={delay} />
+            </p>
+            <p className="text-xs sm:text-sm font-medium text-muted-foreground">{card.label}</p>
           </div>
         );
       })}
