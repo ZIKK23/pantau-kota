@@ -66,8 +66,8 @@ Open http://localhost:3000.
 
 Then run `prisma/supabase-security.sql` in the Supabase SQL editor. It sets up row-level security, realtime and the photo bucket.
 
-`npm run seed` adds demo reports and accounts. **It first deletes every report, vote, comment and notification in the target database**, so only run it on a database you can reset.
+`npm run seed` adds the categories and one admin account. Change that account's password right away, because the starting one is public in `prisma/seed.ts`.
 
-`npm run seed:demo` adds only the read-only demo accounts and their reports. It deletes nothing, so it is safe on a live database.
+`npm run seed:demo` adds the read-only demo accounts and their reports. Neither command deletes anything.
 
 On Vercel, the schedule in `vercel.json` calls `/api/cron` four times a day. It keeps a free Supabase project from pausing after a quiet week and keeps the demo dates recent.

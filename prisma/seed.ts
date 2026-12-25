@@ -3,7 +3,7 @@ import { PrismaClient, Role } from '@prisma/client';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { Pool } from 'pg';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
-import { buatDataContoh, buatKategori } from './data-contoh';
+import { buatKategori } from './data-contoh';
 
 const databaseUrl = process.env.DIRECT_URL ?? process.env.DATABASE_URL;
 
@@ -26,15 +26,6 @@ const supabaseAdmin =
         },
       })
     : null;
-
-async function resetDummyData() {
-  await prisma.$transaction([
-    prisma.vote.deleteMany(),
-    prisma.komentar.deleteMany(),
-    prisma.notifikasi.deleteMany(),
-    prisma.laporan.deleteMany(),
-  ]);
-}
 
 async function ensureSupabaseAuthUser(
   supabase: SupabaseClient | null,
@@ -63,16 +54,8 @@ async function ensureSupabaseAuthUser(
 
   const existing = listData.users.find((user) => user.email?.toLowerCase() === email.toLowerCase());
 
-  if (existing) {
-    const { error } = await supabase.auth.admin.updateUserById(existing.id, {
-      password,
-      email_confirm: true,
-      user_metadata: { name, role },
-    });
-
-    if (error) throw error;
-    return;
-  }
+  // Sandi akun yang sudah ada tidak ditimpa: sandi awal di berkas ini publik
+  if (existing) return;
 
   const { error } = await supabase.auth.admin.createUser({
     email,
@@ -96,34 +79,14 @@ async function syncSupabaseAuthUsers() {
   }
 
   try {
-    await Promise.all([
-      ensureSupabaseAuthUser(supabaseAdmin, {
-        email: 'admin@pantaukota.id',
-        password: 'password123',
-        name: 'Admin PantauKota',
-        role: Role.ADMIN,
-      }),
-      ensureSupabaseAuthUser(supabaseAdmin, {
-        email: 'budi@warga.id',
-        password: 'password123',
-        name: 'Budi Santoso',
-        role: Role.WARGA,
-      }),
-      ensureSupabaseAuthUser(supabaseAdmin, {
-        email: 'siti@warga.id',
-        password: 'password123',
-        name: 'Siti Rahayu',
-        role: Role.WARGA,
-      }),
-      ensureSupabaseAuthUser(supabaseAdmin, {
-        email: 'dewi@warga.id',
-        password: 'password123',
-        name: 'Dewi Anggraini',
-        role: Role.WARGA,
-      }),
-    ]);
+    await ensureSupabaseAuthUser(supabaseAdmin, {
+      email: 'admin@pantaukota.id',
+      password: 'password123',
+      name: 'Admin PantauKota',
+      role: Role.ADMIN,
+    });
 
-    console.log('4 akun Supabase Auth siap digunakan');
+    console.log('Akun admin Supabase Auth siap digunakan');
     return true;
   } catch (error) {
     console.warn('Sinkronisasi Supabase Auth dilewati karena service role key tidak valid atau tidak punya akses admin.');
@@ -140,7 +103,7 @@ async function main() {
 
   const authSynced = await syncSupabaseAuthUsers();
 
-  const admin = await prisma.user.upsert({
+  await prisma.user.upsert({
     where: { email: 'admin@pantaukota.id' },
     update: {
       name: 'Admin PantauKota',
@@ -155,69 +118,12 @@ async function main() {
     },
   });
 
-  const warga1 = await prisma.user.upsert({
-    where: { email: 'budi@warga.id' },
-    update: {
-      name: 'Budi Santoso',
-      role: Role.WARGA,
-      isActive: true,
-    },
-    create: {
-      name: 'Budi Santoso',
-      email: 'budi@warga.id',
-      role: Role.WARGA,
-      isActive: true,
-    },
-  });
-
-  const warga2 = await prisma.user.upsert({
-    where: { email: 'siti@warga.id' },
-    update: {
-      name: 'Siti Rahayu',
-      role: Role.WARGA,
-      isActive: true,
-    },
-    create: {
-      name: 'Siti Rahayu',
-      email: 'siti@warga.id',
-      role: Role.WARGA,
-      isActive: true,
-    },
-  });
-
-  const warga3 = await prisma.user.upsert({
-    where: { email: 'dewi@warga.id' },
-    update: {
-      name: 'Dewi Anggraini',
-      role: Role.WARGA,
-      isActive: true,
-    },
-    create: {
-      name: 'Dewi Anggraini',
-      email: 'dewi@warga.id',
-      role: Role.WARGA,
-      isActive: true,
-    },
-  });
-
-  await prisma.user.deleteMany({
-    where: { email: 'andi@warga.id' },
-  });
-
-  console.log('1 Admin dan 3 Warga siap digunakan');
-
-  await resetDummyData();
-
-  await buatDataContoh(prisma, { admin: admin.id, warga: [warga1.id, warga2.id, warga3.id] });
-  console.log('Data contoh dibuat');
+  console.log('Admin siap digunakan');
 
   console.log('');
   console.log('Seeding selesai.');
-  console.log('Akun testing:');
-  console.log('  Admin: admin@pantaukota.id / password123');
-  console.log('  Warga: budi@warga.id / password123');
-  console.log('  Warga: siti@warga.id / password123');
-  console.log('  Warga: dewi@warga.id / password123');
+  console.log('Akun admin, segera ganti sandinya:');
+  console.log('  admin@pantaukota.id / password123');
   if (!authSynced) {
     console.log('');
     console.log('Catatan: akun di tabel User sudah dibuat, tetapi akun Supabase Auth belum tersinkron.');
