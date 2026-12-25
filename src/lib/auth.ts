@@ -25,14 +25,6 @@ function getMetadataName(authUser: { email?: string; user_metadata?: Record<stri
 }
 
 export async function getCurrentUser(): Promise<CurrentUser | null> {
-  const demo = emailDemo((await cookies()).get(DEMO_COOKIE)?.value);
-  if (demo) {
-    return prisma.user.findUnique({
-      where: { email: demo, isActive: true },
-      select: { id: true, name: true, email: true, role: true, isActive: true },
-    });
-  }
-
   const supabase = await createSupabaseServerClient();
   const {
     data: { user: authUser },
@@ -40,7 +32,7 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
 
   if (!authUser?.email) return null;
   const email = authUser.email.toLowerCase();
-  // Akun demo hanya boleh lewat cookie di atas, yang tidak bisa mengubah data
+  // Akun demo hanya boleh lewat getViewSession
   if (isEmailDemo(email)) return null;
 
   let user = await prisma.user.findUnique({
@@ -77,8 +69,21 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
   return user;
 }
 
+/** Sesi akun asli. Pakai ini untuk semua yang mengubah data: mode demo selalu null. */
 export async function getCurrentSession(): Promise<CurrentSession | null> {
   const user = await getCurrentUser();
+  return user ? { user } : null;
+}
+
+/** Sesi untuk melihat saja (halaman dan GET), termasuk mode demo. */
+export async function getViewSession(): Promise<CurrentSession | null> {
+  const demo = emailDemo((await cookies()).get(DEMO_COOKIE)?.value);
+  if (!demo) return getCurrentSession();
+
+  const user = await prisma.user.findUnique({
+    where: { email: demo, isActive: true },
+    select: { id: true, name: true, email: true, role: true, isActive: true },
+  });
   return user ? { user } : null;
 }
 

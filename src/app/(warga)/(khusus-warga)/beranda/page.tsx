@@ -1,4 +1,4 @@
-import { getCurrentSession } from '@/lib/auth';
+import { getViewSession } from '@/lib/auth';
 import { redirect } from 'next/navigation';
 import { prisma } from '@/lib/prisma';
 import DashboardClient from './DashboardClient';
@@ -12,7 +12,7 @@ export const metadata = {
 // Server Component — fetch data langsung dari DB, bukan via API route.
 // Lebih efisien karena tidak ada round-trip HTTP.
 export default async function RiwayatPage() {
-  const session = await getCurrentSession();
+  const session = await getViewSession();
 
   if (!session?.user?.id) {
     redirect('/login');

@@ -1,4 +1,4 @@
-import { getCurrentSession } from '@/lib/auth';
+import { getViewSession } from '@/lib/auth';
 import { redirect } from 'next/navigation';
 import DemoBar from '@/components/layout/DemoBar';
 import WargaNavbar from '@/components/layout/WargaNavbar';
@@ -12,7 +12,7 @@ export default async function WargaLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const session = await getCurrentSession();
+  const session = await getViewSession();
 
   // Server-side guard: belum login → ke halaman login
   if (!session) {

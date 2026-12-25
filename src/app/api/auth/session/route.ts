@@ -1,10 +1,10 @@
 import { NextResponse } from 'next/server';
-import { getCurrentSession } from '@/lib/auth';
+import { getViewSession } from '@/lib/auth';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
-  const session = await getCurrentSession();
+  const session = await getViewSession();
 
   if (!session) {
     return NextResponse.json(null, { status: 401 });

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getCurrentSession } from '@/lib/auth';
+import { getCurrentSession, getViewSession } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 
 export const dynamic = 'force-dynamic';
@@ -15,7 +15,7 @@ export async function GET(req: NextRequest) {
 
     // ?all=true hanya untuk admin — validasi sesi
     if (all) {
-      const session = await getCurrentSession();
+      const session = await getViewSession();
       if (!session || session.user.role !== 'ADMIN') {
         return NextResponse.json({ error: 'Tidak diizinkan.' }, { status: 403 });
       }

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getCurrentSession } from '@/lib/auth';
+import { getCurrentSession, getViewSession } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 import { kirimNotifikasi } from '@/lib/notifications';
 
@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 
 // GET /api/komentar?laporanId=xxx
 export async function GET(req: NextRequest) {
-  const session = await getCurrentSession();
+  const session = await getViewSession();
   if (!session?.user?.id) {
     return NextResponse.json({ error: 'Tidak terautentikasi.' }, { status: 401 });
   }

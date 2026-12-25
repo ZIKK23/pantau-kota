@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { getCurrentSession } from '@/lib/auth';
+import { getViewSession } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 import { ArrowLeft, MapPin } from 'lucide-react';
 import { DynamicIcon } from '@/components/ui/DynamicIcon';
@@ -19,7 +19,7 @@ interface Props {
 
 export default async function AdminDetailLaporanPage({ params }: Props) {
   const { id } = await params;
-  const session = await getCurrentSession();
+  const session = await getViewSession();
 
   if (!session || session.user.role !== 'ADMIN') {
     notFound();

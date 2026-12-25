@@ -1,4 +1,4 @@
-import { getCurrentSession } from '@/lib/auth';
+import { getViewSession } from '@/lib/auth';
 import { redirect } from 'next/navigation';
 import { prisma } from '@/lib/prisma';
 import LaporanSayaClient from './LaporanSayaClient';
@@ -10,7 +10,7 @@ export const metadata = {
 };
 
 export default async function LaporanSayaPage() {
-  const session = await getCurrentSession();
+  const session = await getViewSession();
 
   if (!session?.user?.id) {
     redirect('/login');

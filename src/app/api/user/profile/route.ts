@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getCurrentSession } from '@/lib/auth';
+import { getCurrentSession, getViewSession } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { z } from 'zod';
@@ -16,7 +16,7 @@ const updateProfileSchema = z.object({
 // GET - Ambil data profil user
 export async function GET() {
   try {
-    const session = await getCurrentSession();
+    const session = await getViewSession();
     
     if (!session?.user?.id) {
       return NextResponse.json({ message: 'Unauthorized' }, { status: 401 });

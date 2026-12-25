@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getCurrentSession } from '@/lib/auth';
+import { getCurrentSession, getViewSession } from '@/lib/auth';
 import { isFotoUrl } from '@/lib/storage';
 import { prisma } from '@/lib/prisma';
 import { kirimNotifikasi } from '@/lib/notifications';
@@ -13,7 +13,7 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params;
-  const session = await getCurrentSession();
+  const session = await getViewSession();
   if (!session?.user?.id) {
     return NextResponse.json({ error: 'Tidak terautentikasi.' }, { status: 401 });
   }

@@ -1,5 +1,5 @@
 import { notFound, redirect } from 'next/navigation';
-import { getCurrentSession } from '@/lib/auth';
+import { getViewSession } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 import { ArrowLeft, MapPin } from 'lucide-react';
 import FotoGaleri from '@/components/laporan/FotoGaleri';
@@ -17,7 +17,7 @@ interface Props {
 
 export default async function DetailLaporanPage({ params }: Props) {
   const { id } = await params;
-  const session = await getCurrentSession();
+  const session = await getViewSession();
   const userId = session?.user?.id;
 
   // ── Smart Redirect: Admin → Admin Dashboard ──────────────────────────────

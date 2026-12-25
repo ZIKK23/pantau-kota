@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getCurrentSession } from '@/lib/auth';
+import { getViewSession } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 
 export const dynamic = 'force-dynamic';
@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic';
 // Memerlukan autentikasi (session aktif).
 export async function GET() {
   try {
-    const session = await getCurrentSession();
+    const session = await getViewSession();
 
     if (!session?.user?.id) {
       return NextResponse.json(

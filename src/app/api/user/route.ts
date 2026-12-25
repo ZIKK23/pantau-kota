@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
-import { getCurrentSession } from '@/lib/auth';
+import { getViewSession } from '@/lib/auth';
 import { isEmailDemo } from '@/lib/demo';
 import { prisma } from "@/lib/prisma";
 
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
-  const session = await getCurrentSession();
+  const session = await getViewSession();
 
   if (!session) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

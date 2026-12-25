@@ -1,4 +1,4 @@
-import { getCurrentSession } from '@/lib/auth';
+import { getViewSession } from '@/lib/auth';
 import { redirect } from 'next/navigation';
 import AdminLayoutClient from '@/components/layout/AdminLayoutClient';
 import DemoBar from '@/components/layout/DemoBar';
@@ -12,7 +12,7 @@ export default async function AdminLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const session = await getCurrentSession();
+  const session = await getViewSession();
 
   if (!session) redirect('/login');
   if (session.user.role !== 'ADMIN') redirect('/profil'); // Redirect warga ke profil warga
