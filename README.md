@@ -46,7 +46,8 @@ flowchart TB
   end
   API -- Prisma --> DB
   API -- photo re-encoded with sharp --> Storage
-  subgraph Supabase
+  %% Blank characters move the label off the arrow. GitHub trims normal spaces.
+  subgraph Supabase["⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀Supabase"]
     Auth[Auth]
     DB[(PostgreSQL)] --> Realtime[Realtime]
     Storage[Storage]
